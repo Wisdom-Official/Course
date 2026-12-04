@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>വിസ്ഡം ഓൺലൈൻ അക്കാദമി | സമ്പൂർണ്ണ പ്രൊഫഷണൽ കോഴ്സ്</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
+      <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
+        <a href="index.html" class="nav-link active">ഹോം & വിവരങ്ങൾ</a>
+        <a href="signup.html" class="nav-link">രജിസ്റ്റർ ചെയ്യുക</a>
+        <a href="course.html" class="nav-link">കോഴ്സ് പേജ്</a>
+        <a href="controller.html" class="nav-link">കൺട്രോളർ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">പുതിയ ബാച്ച് അഡ്മിഷൻ ആരംഭിച്ചു • 100% മലയാളം പഠനം</span>
+        <h1>പ്രായോഗിക നൈപുണ്യവും കരിയർ വളർച്ചയും ലക്ഷ്യമാക്കിയുള്ള സമ്പൂർണ്ണ ഓൺലൈൻ കോഴ്സ്</h1>
+        <p>
+          തുടക്കക്കാർക്കും പ്രൊഫഷണലുകൾക്കും ഒരുപോലെ എളുപ്പത്തിൽ മനസ്സിലാകുന്ന രീതിയിൽ ഘട്ടം ഘട്ടമായി തയ്യാറാക്കിയ വീഡിയോ ക്ലാസുകൾ, ലെസൺ അധിഷ്ഠിത ക്വിസുകൾ, പ്രായോഗിക അസൈൻമെന്റുകൾ എന്നിവയിലൂടെ നിങ്ങളുടെ അറിവ് ഉയർത്തൂ.
+        </p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-white">ഇപ്പോൾ ചേരുക / രജിസ്റ്റർ ചെയ്യുക</a>
+          <a href="course.html" class="btn btn-outline-white">കോഴ്സ് പേജിലേക്ക് പോകുക</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Check Widget -->
+    <section class="card" id="status-check-section">
+      <div class="card-header">
+        <h2 class="card-title">🔍 എന്റെ അപേക്ഷാ നില പരിശോധിക്കുക</h2>
+        <span class="badge badge-info">തത്സമയ Firestore പരിശോധന</span>
+      </div>
+      <p class="text-muted mb-2">
+        നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെങ്കിൽ, അപേക്ഷയുടെ നിലവിലെ അവസ്ഥ അറിയാൻ നിങ്ങളുടെ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ താഴെ നൽകുക.
+      </p>
+      <form id="status-check-form" class="grid-2" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="status-identifier" class="form-label">രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ</label>
+          <input
+            type="text"
+            id="status-identifier"
+            class="form-control"
+            placeholder="ഉദാ: student@example.com അല്ലെങ്കിൽ 9876543210"
+            required
+          />
+        </div>
+        <div>
+          <button type="submit" id="status-check-btn" class="btn btn-primary" style="width: 100%;">
+            അപേക്ഷാ നില പരിശോധിക്കുക
+          </button>
+        </div>
+      </form>
+      <div id="status-result" class="mt-2 hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Course Overview & Outcomes -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📘 കോഴ്സിനെക്കുറിച്ച് (Course Overview)</h2>
+        </div>
+        <p class="mb-2">
+          ആധുനിക തൊഴിൽ മേഖലയിൽ ആവശ്യമായ അടിസ്ഥാന തത്വങ്ങൾ മുതൽ നൂതന സാങ്കേതിക വിദ്യകൾ വരെ ലളിതമായ മലയാളത്തിൽ വിശദീകരിക്കുന്ന സമഗ്രമായ പഠന പരിപാടിയാണിത്.
+        </p>
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem;">നിങ്ങൾ എന്തെല്ലാം പഠിക്കും:</h3>
+        <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+          <li class="mb-1">അടിസ്ഥാന ആശയങ്ങളുടെ വ്യക്തമായ അവതരണവും പ്രായോഗിക ഉദാഹരണങ്ങളും.</li>
+          <li class="mb-1">ഓരോ ലെസണിനും ശേഷമുള്ള സ്വയം വിലയിരുത്തൽ ക്വിസുകൾ (Interactive Quizzes).</li>
+          <li class="mb-1">യഥാർത്ഥ പ്രോജക്റ്റുകളിൽ നേരിടുന്ന വെല്ലുവിളികളും അവയുടെ പരിഹാരങ്ങളും.</li>
+          <li class="mb-1">എപ്പോൾ വേണമെങ്കിലും എവിടെ നിന്നും പഠിക്കാവുന്ന ഫ്ലെക്സിബിൾ വീഡിയോ ക്ലാസുകൾ.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 ആർക്കൊക്കെ ഈ കോഴ്സിൽ ചേരാം?</h2>
+        </div>
+        <ul style="padding-left: 1.25rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          <li class="mb-1"><strong>വിദ്യാർത്ഥികൾ:</strong> പാഠ്യപദ്ധതിക്ക് പുറമെ പ്രായോഗിക നൈപുണ്യം നേടാൻ ആഗ്രഹിക്കുന്നവർ.</li>
+          <li class="mb-1"><strong>ഉദ്യോഗാർത്ഥികൾ:</strong> മികച്ച കരിയർ അവസരങ്ങൾക്കായി തയ്യാറെടുക്കുന്നവർ.</li>
+          <li class="mb-1"><strong>പ്രൊഫഷണലുകൾ:</strong> പുതിയ സാങ്കേതിക അറിവുകൾ സ്വായത്തമാക്കാൻ ആഗ്രഹിക്കുന്നവർ.</li>
+          <li class="mb-1"><strong>തുടക്കക്കാർ:</strong> മുൻപരിചയമില്ലാതെ ആദ്യം മുതൽ പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ഏതൊരാൾക്കും.</li>
+        </ul>
+        <div class="alert alert-info" style="margin-bottom: 0;">
+          <strong>പ്രത്യേക ശ്രദ്ധയ്ക്ക്:</strong> രജിസ്ട്രേഷന് ശേഷം ടീം വെരിഫിക്കേഷൻ പൂർത്തിയായാലുടൻ കോഴ്സ് ആക്‌സസ് ലഭിക്കുന്നതാണ്.
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Preview (Metadata Only - No Video URLs or Quiz Answers Exposed) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📚 പാഠ്യപദ്ധതി വിവരണം (Curriculum Preview)</h2>
+        <span id="lesson-count-badge" class="badge badge-info">ലോഡ് ചെയ്യുന്നു...</span>
+      </div>
+      <p class="text-muted mb-2">
+        കോഴ്സിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്ന ലെസണുകളുടെ ക്രമവും വിവരങ്ങളും താഴെ കാണാം. രജിസ്റ്റർ ചെയ്ത് അക്കൗണ്ട് ആക്റ്റീവ് ആയ ശേഷം എല്ലാ വീഡിയോകളും ക്വിസുകളും ലഭ്യമാകും.
+      </p>
+      <div id="curriculum-preview-container">
+        <p class="text-muted">ലെസൺ വിവരങ്ങൾ ശേഖരിക്കുന്നു...</p>
+      </div>
+    </section>
+
+    <!-- Pricing & Enrollment Options -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">💳 ഫീസ് വിവരങ്ങളും എൻറോൾമെന്റ് രീതികളും</h2>
+      </div>
+      <div class="grid-2">
+        <div style="border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.35rem; background: var(--primary-light);">
+          <span class="badge badge-info mb-1">ഏറ്റവും ജനപ്രിയം</span>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">പെയ്ഡ് കോഴ്സ് (Paid Track)</h3>
+          <p style="font-size: 1.85rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;">₹499 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ സമ്പൂർണ്ണ കോഴ്സ്</span></p>
+          <ul style="padding-left: 1.2rem; margin-bottom: 1.25rem; font-size: 0.95rem;">
+            <li class="mb-1">എല്ലാ HD വീഡിയോ ലെസണുകളിലേക്കും പൂർണ്ണ ആക്‌സസ്</li>
+            <li class="mb-1">ഓരോ ലെസണിനും ശേഷമുള്ള ക്വിസുകളും സ്കോർ വിലയിരുത്തലും</li>
+            <li class="mb-1">UPI QR വഴി എളുപ്പത്തിൽ പേയ്‌മെന്റ് നടത്താം</li>
+            <li class="mb-1">24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധനയ്ക്ക് ശേഷം ആക്റ്റിവേഷൻ</li>
+          </ul>
+          <a href="signup.html?mode=paid" class="btn btn-primary" style="width: 100%;">പെയ്ഡ് കോഴ്സിൽ ചേരുക</a>
+        </div>
+
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; background: #ffffff;">
+          <span class="badge badge-success mb-1">സ്കോളർഷിപ്പ് / സൗജന്യ ട്രാക്ക്</span>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">ഫ്രീ കോഴ്സ് (Free Track)</h3>
+          <p style="font-size: 1.85rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem;">₹0 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ ഡോക്യുമെന്റ് വെരിഫിക്കേഷൻ</span></p>
+          <ul style="padding-left: 1.2rem; margin-bottom: 1.25rem; font-size: 0.95rem;">
+            <li class="mb-1">അർഹരായ വിദ്യാർത്ഥികൾക്ക് സൗജന്യ പഠന അവസരം</li>
+            <li class="mb-1">ആവശ്യമായ തിരിച്ചറിയൽ / യോഗ്യതാ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യണം</li>
+            <li class="mb-1">എല്ലാ വീഡിയോ ലെസണുകളും ക്വിസുകളും ലഭ്യമാകും</li>
+            <li class="mb-1">24 മണിക്കൂറിനുള്ളിൽ ടീം ഡോക്യുമെന്റ് പരിശോധിച്ച് ആക്റ്റീവ് ആക്കും</li>
+          </ul>
+          <a href="signup.html?mode=free" class="btn btn-secondary" style="width: 100%;">ഫ്രീ കോഴ്സിന് അപേക്ഷിക്കുക</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. | <a href="controller.html" style="color: var(--primary);">കൺട്രോളർ ലോഗിൻ</a></p>
+  </footer>
+
+  <script type="module">
+    import {
+      fetchLessonsMetadata,
+      findEnrollmentByIdentifier
+    } from "./db-helpers.js";
+
+    const curriculumContainer = document.getElementById("curriculum-preview-container");
+    const lessonCountBadge = document.getElementById("lesson-count-badge");
+    const statusForm = document.getElementById("status-check-form");
+    const statusInput = document.getElementById("status-identifier");
+    const statusBtn = document.getElementById("status-check-btn");
+    const statusResult = document.getElementById("status-result");
+
+    // Load lightweight curriculum preview (only title, order, duration - no video URLs)
+    async function loadCurriculumPreview() {
+      try {
+        const lessons = await fetchLessonsMetadata();
+        if (!lessons.length) {
+          lessonCountBadge.textContent = "1 പ്രാരംഭ ലെസൺ";
+          curriculumContainer.innerHTML = "";
+          const fallbackDiv = document.createElement("div");
+          fallbackDiv.className = "lesson-item";
+          fallbackDiv.style.cursor = "default";
+
+          const left = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = "ലെസൺ 1: കോഴ്സ് ആമുഖവും അടിസ്ഥാന പാഠങ്ങളും";
+          const sub = document.createElement("div");
+          sub.className = "text-muted";
+          sub.style.fontSize = "0.86rem";
+          sub.textContent = "ദൈർഘ്യം: 15 മിനിറ്റ് • വീഡിയോ & ക്വിസ്";
+          left.append(title, sub);
+
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "badge badge-warning";
+          lockBadge.textContent = "🔒 രജിസ്ട്രേഷൻ ആവശ്യമാണ്";
+
+          fallbackDiv.append(left, lockBadge);
+          curriculumContainer.appendChild(fallbackDiv);
+          return;
+        }
+
+        lessonCountBadge.textContent = `ആകെ ${lessons.length} ലെസണുകൾ`;
+        curriculumContainer.innerHTML = "";
+
+        const list = document.createElement("div");
+        list.className = "lesson-list";
+
+        lessons.forEach((lesson) => {
+          const item = document.createElement("div");
+          item.className = "lesson-item";
+          item.style.cursor = "default";
+
+          const infoDiv = document.createElement("div");
+          const titleEl = document.createElement("strong");
+          titleEl.textContent = `ലെസൺ ${lesson.order}: ${lesson.title}`;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "text-muted";
+          metaEl.style.fontSize = "0.86rem";
+          metaEl.textContent = `ദൈർഘ്യം: ${lesson.duration}${lesson.hasQuiz ? " • ലെസൺ ക്വിസ് ഉൾപ്പെടുന്നു" : ""}`;
+
+          infoDiv.append(titleEl, metaEl);
+
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "badge badge-info";
+          badgeEl.textContent = "🔒 ആക്റ്റീവ് അംഗങ്ങൾക്ക്";
+
+          item.append(infoDiv, badgeEl);
+          list.appendChild(item);
+        });
+
+        curriculumContainer.appendChild(list);
+      } catch (error) {
+        console.error("Curriculum preview error:", error);
+        lessonCountBadge.textContent = "വിവരങ്ങൾ ലഭ്യമാണ്";
+        curriculumContainer.innerHTML = "";
+        const errP = document.createElement("p");
+        errP.className = "text-muted";
+        errP.textContent = "പാഠ്യപദ്ധതി വിവരങ്ങൾ ഇപ്പോൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. അല്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.";
+        curriculumContainer.appendChild(errP);
+      }
+    }
+
+    // Status Check Handler
+    statusForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const identifier = statusInput.value.trim();
+      if (!identifier) return;
+
+      statusBtn.disabled = true;
+      statusBtn.textContent = "പരിശോധിക്കുന്നു...";
+      statusResult.className = "mt-2 alert alert-info";
+      statusResult.textContent = "Firestore ഡാറ്റാബേസിൽ നിങ്ങളുടെ വിവരങ്ങൾ പരിശോധിക്കുന്നു...";
+
+      try {
+        const record = await findEnrollmentByIdentifier(identifier);
+        statusResult.innerHTML = "";
+
+        if (!record) {
+          statusResult.className = "mt-2 alert alert-danger";
+          const msg = document.createElement("p");
+          msg.textContent = "ഈ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ ഉപയോഗിച്ച് രജിസ്ട്രേഷൻ ഒന്നും കണ്ടെത്താനായില്ല.";
+          const link = document.createElement("a");
+          link.href = "signup.html";
+          link.className = "btn btn-primary btn-sm mt-1";
+          link.textContent = "ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക";
+          statusResult.append(msg, link);
+        } else if (record.status === "active") {
+          localStorage.setItem("student_identifier", record.email || record.phone);
+          statusResult.className = "mt-2 alert alert-success";
+          const heading = document.createElement("strong");
+          heading.textContent = `അഭിനന്ദനങ്ങൾ ${record.fullName}! നിങ്ങളുടെ കോഴ്സ് അക്കൗണ്ട് ആക്റ്റീവ് (Active) ആണ്.`;
+          const desc = document.createElement("p");
+          desc.className = "mt-1";
+          desc.textContent = "നിങ്ങൾക്ക് ഇപ്പോൾ തന്നെ കോഴ്സ് പേജിൽ പ്രവേശിച്ച് വീഡിയോ ക്ലാസുകളും ക്വിസുകളും ആരംഭിക്കാവുന്നതാണ്.";
+          const goBtn = document.createElement("a");
+          goBtn.href = "course.html";
+          goBtn.className = "btn btn-secondary btn-sm mt-1";
+          goBtn.textContent = "കോഴ്സ് പേജിലേക്ക് പോകുക →";
+          statusResult.append(heading, desc, goBtn);
+        } else {
+          statusResult.className = "mt-2 alert alert-warning";
+          const heading = document.createElement("strong");
+          heading.textContent = `നമസ്കാരം ${record.fullName}, നിങ്ങളുടെ അപേക്ഷ പരിശോധനയിലാണ് (Pending Review).`;
+          const desc = document.createElement("p");
+          desc.className = "mt-1";
+          desc.textContent = "24 മണിക്കൂറിനുള്ളിൽ ഞങ്ങളുടെ ടീം വിവരങ്ങൾ പരിശോധിച്ച് നിങ്ങളുടെ കോഴ്സ് ആക്റ്റീവ് ആക്കുന്നതാണ്. ദയവായി കാത്തിരിക്കുക.";
+          statusResult.append(heading, desc);
+        }
+      } catch (err) {
+        console.error("Status check failed:", err);
+        statusResult.className = "mt-2 alert alert-danger";
+        statusResult.textContent = "പരിശോധനയ്ക്കിടെ സാങ്കേതിക തകരാർ സംഭവിച്ചു. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.";
+      } finally {
+        statusBtn.disabled = false;
+        statusBtn.textContent = "അപേക്ഷാ നില പരിശോധിക്കുക";
+      }
+    });
+
+    loadCurriculumPreview();
+  </script>
+</body>
+</html>
