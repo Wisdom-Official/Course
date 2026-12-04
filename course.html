@@ -6,8 +6,286 @@
   <title>കോഴ്സ് ലേണിംഗ് പ്ലെയർ | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-vibrant: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+      font-size: 0.93rem;
+    }
+    .nav-link:hover { color: var(--primary-vibrant); background: var(--primary-light); }
+    .nav-link.active { color: #ffffff; background: var(--primary-vibrant); }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title { font-size: 1.22rem; font-weight: 800; }
+
+    .form-group { margin-bottom: 1.15rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-vibrant);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-vibrant); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary); }
+    .btn-secondary { background: var(--accent); color: #ffffff; }
+    .btn-secondary:hover:not(:disabled) { background: #0f766e; }
+    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.85rem; }
+
+    /* Course Studio Layout */
+    .course-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .course-layout { grid-template-columns: 1fr; } }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .lesson-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .lesson-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .lesson-item.active {
+      border-color: var(--primary-vibrant);
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .video-wrapper {
+      width: 100%;
+      background: #020617;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.25);
+    }
+    .video-wrapper video { width: 100%; height: 100%; display: block; }
+
+    .notes-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Quiz Styling */
+    .quiz-question-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: #f8fafc;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.68rem 0.95rem;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      margin-top: 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .quiz-option:hover { border-color: #93c5fd; }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-bg); font-weight: 600; }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-info { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .alert {
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid transparent;
+      font-size: 0.95rem;
+    }
+    .alert-info { background: var(--primary-light); color: #1e3a8a; border-left-color: var(--primary-vibrant); }
+    .alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
+    .alert-warning { background: var(--warning-bg); color: #78350f; border-left-color: var(--warning); }
+    .alert-danger { background: var(--danger-bg); color: #7f1d1d; border-left-color: var(--danger); }
+
+    .pro-toast {
+      position: fixed;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 9999;
+      font-size: 0.94rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .pro-toast.visible { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-secondary); }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1.15rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1.15rem; }
+
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) { .card { padding: 1.2rem; } }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -24,7 +302,7 @@
 
   <main class="container">
     <!-- ENROLLMENT ACCESS GATE -->
-    <section id="access-gate-section" class="card" style="max-width: 620px; margin: 1.5rem auto;">
+    <section id="access-gate-section" class="card" style="max-width: 620px; margin: 1.75rem auto;">
       <div class="card-header">
         <h1 class="card-title">🔐 വിദ്യാർത്ഥി പ്രവേശന പരിശോധന</h1>
         <span class="badge badge-info">Firestore ആക്‌സസ് ഗേറ്റ്</span>
@@ -54,10 +332,9 @@
 
     <!-- UNLOCKED COURSE WORKSPACE -->
     <section id="course-workspace" class="hidden">
-      <!-- Student Top Bar -->
-      <div class="card" style="padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div class="card" style="padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem;">
         <div>
-          <strong id="welcome-student-name">സ്വാഗതം!</strong>
+          <strong id="welcome-student-name" style="font-size: 1.1rem;">സ്വാഗതം!</strong>
           <span class="badge badge-success" style="margin-left: 0.5rem;">അക്കൗണ്ട് ആക്റ്റീവ് (Active)</span>
           <div id="student-progress-summary" class="text-muted" style="font-size: 0.88rem; margin-top: 0.2rem;">
             പൂർത്തിയാക്കിയ ലെസണുകൾ: 0
@@ -69,10 +346,10 @@
       </div>
 
       <div class="course-layout">
-        <!-- Sidebar: Lightweight Lesson List (No videos preloaded) -->
+        <!-- Sidebar: Lightweight Lesson List -->
         <aside class="card" style="margin-bottom: 0;">
           <div class="card-header">
-            <h2 class="card-title" style="font-size: 1.08rem;">📚 ലെസൺ ലിസ്റ്റ്</h2>
+            <h2 class="card-title" style="font-size: 1.1rem;">📚 ലെസൺ ലിസ്റ്റ്</h2>
           </div>
           <p class="text-muted mb-1" style="font-size: 0.85rem;">
             പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ലെസൺ തിരഞ്ഞെടുക്കുക:
@@ -82,15 +359,13 @@
 
         <!-- Main Player & Lazy Quiz Area -->
         <div>
-          <!-- Initial Placeholder Before Selecting a Lesson -->
-          <div id="lesson-empty-prompt" class="card" style="text-align: center; padding: 3rem 1.5rem;">
-            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">👈 ഇടതുവശത്തുള്ള ലിസ്റ്റിൽ നിന്ന് ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക</h2>
+          <div id="lesson-empty-prompt" class="card" style="text-align: center; padding: 3.5rem 1.5rem;">
+            <h2 style="font-size: 1.32rem; margin-bottom: 0.5rem;">👈 ഇടതുവശത്തുള്ള ലിസ്റ്റിൽ നിന്ന് ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക</h2>
             <p class="text-muted">
               നിങ്ങൾ ഒരു ലെസൺ തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രമേ അതിന്റെ വീഡിയോയും വിവരണവും ലോഡ് ആവുകയുള്ളൂ.
             </p>
           </div>
 
-          <!-- Active Lesson Player View -->
           <div id="active-lesson-card" class="card hidden">
             <div class="card-header">
               <div>
@@ -100,21 +375,18 @@
               <span id="lesson-completed-pill" class="badge badge-success hidden">✓ ലെസൺ പൂർത്തിയായി</span>
             </div>
 
-            <!-- Lazy-Loaded HTML5 Video Player -->
             <div class="video-wrapper">
               <video id="lesson-video-player" controls playsinline preload="metadata"></video>
             </div>
 
             <div id="video-loading-status" class="text-muted mb-2" style="font-size: 0.9rem;"></div>
 
-            <!-- Lesson Notes / Description -->
-            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
+            <div class="notes-box">
               <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">📝 ലെസൺ വിവരണം (Lesson Notes)</h3>
-              <p id="active-lesson-description" style="white-space: pre-line; color: var(--text-muted); font-size: 0.95rem;"></p>
+              <p id="active-lesson-description" style="white-space: pre-line; color: var(--text-secondary); font-size: 0.95rem;"></p>
             </div>
 
-            <!-- Complete Lesson CTA (Triggers Lazy Quiz Load) -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; border-top: 1px solid var(--border); padding-top: 1rem;">
               <span class="text-muted" style="font-size: 0.9rem;">
                 വീഡിയോ കണ്ടുകഴിഞ്ഞാൽ താഴെയുള്ള ബട്ടൺ അമർത്തി ക്വിസ് ആരംഭിക്കുക.
               </span>
@@ -124,7 +396,7 @@
             </div>
           </div>
 
-          <!-- Lazy-Loaded Quiz Section (Hidden until lesson is finished) -->
+          <!-- Lazy-Loaded Quiz Section -->
           <div id="lesson-quiz-card" class="card hidden">
             <div class="card-header">
               <h3 class="card-title">🧠 ലെസൺ ക്വിസ് (Self-Assessment)</h3>
@@ -183,7 +455,6 @@
     let currentStudent = null;
     let lessonsMeta = [];
     let currentLessonId = null;
-    let currentQuizData = null;
 
     function showGateAlert(type, text, showLinks = false) {
       gateMessage.className = `mt-2 alert alert-${type}`;
@@ -239,7 +510,6 @@
           return false;
         }
 
-        // Student is ACTIVE in Firestore
         currentStudent = student;
         localStorage.setItem("student_identifier", student.email || student.phone);
         await unlockCourseWorkspace();
@@ -266,11 +536,9 @@
       courseWorkspace.classList.remove("hidden");
       welcomeNameEl.textContent = `സ്വാഗതം, ${currentStudent.fullName}`;
 
-      // Fetch ONLY lightweight lesson metadata for sidebar (no video URLs loaded yet)
       try {
         lessonsMeta = await fetchLessonsMetadata();
         if (!lessonsMeta.length) {
-          // Built-in starter lesson fallback if controller hasn't added custom lessons yet
           lessonsMeta = [
             {
               id: "starter_cls001",
@@ -299,9 +567,7 @@
       lessonsMeta.forEach((lesson) => {
         const li = document.createElement("li");
         li.className = "lesson-item";
-        if (lesson.id === currentLessonId) {
-          li.classList.add("active");
-        }
+        if (lesson.id === currentLessonId) li.classList.add("active");
 
         const left = document.createElement("div");
         const title = document.createElement("strong");
@@ -331,16 +597,8 @@
       });
     }
 
-    /**
-     * LAZY LOADING STEP 1:
-     * Fetch full lesson document (videoUrl + description) ONLY when user clicks that lesson.
-     * Quiz is strictly NOT fetched or rendered here.
-     */
     async function openLessonOnDemand(lessonMeta) {
       currentLessonId = lessonMeta.id;
-      currentQuizData = null;
-
-      // Reset & hide quiz section until lesson is completed
       quizCard.classList.add("hidden");
       quizContainer.innerHTML = "";
 
@@ -356,13 +614,8 @@
       const completed = Array.isArray(currentStudent?.completedLessons)
         ? currentStudent.completedLessons
         : [];
-      if (completed.includes(lessonMeta.id)) {
-        lessonCompletedPill.classList.remove("hidden");
-      } else {
-        lessonCompletedPill.classList.add("hidden");
-      }
+      lessonCompletedPill.classList.toggle("hidden", !completed.includes(lessonMeta.id));
 
-      // Stop previous playback before assigning new src
       videoPlayer.pause();
       videoPlayer.removeAttribute("src");
       videoPlayer.load();
@@ -388,10 +641,7 @@
         }
 
         activeLessonDesc.textContent = fullLesson.description || "ഈ ലെസണിന് പ്രത്യേക കുറിപ്പുകൾ നൽകിയിട്ടില്ല.";
-        const targetVideoUrl = fullLesson.videoUrl || STARTER_VIDEO_URL;
-
-        // Assign video src ONLY now and call video.load()
-        videoPlayer.src = targetVideoUrl;
+        videoPlayer.src = fullLesson.videoUrl || STARTER_VIDEO_URL;
         videoPlayer.load();
         videoStatusEl.textContent = "വീഡിയോ ലോഡ് ചെയ്തു. പ്ലേ ബട്ടൺ അമർത്തി ക്ലാസ് കാണാം.";
       } catch (err) {
@@ -401,11 +651,6 @@
       }
     }
 
-    /**
-     * LAZY LOADING STEP 2:
-     * Fetch and render the lesson's quiz ONLY AFTER the student completes the lesson
-     * (either via <video> ended event OR clicking "ലെസൺ പൂർത്തിയായി / ക്വിസ് ആരംഭിക്കുക").
-     */
     async function handleLessonFinishedAndLoadQuiz() {
       if (!currentLessonId || !currentStudent) return;
 
@@ -413,7 +658,6 @@
       completeLessonBtn.textContent = "ക്വിസ് ലോഡ് ചെയ്യുന്നു...";
 
       try {
-        // Save lesson completion progress in Firestore
         const existingCompleted = Array.isArray(currentStudent.completedLessons)
           ? [...currentStudent.completedLessons]
           : [];
@@ -429,7 +673,6 @@
         }
         lessonCompletedPill.classList.remove("hidden");
 
-        // Now fetch quiz from Firestore on demand
         quizCard.classList.remove("hidden");
         quizContainer.innerHTML = "";
         const loadingMsg = document.createElement("p");
@@ -439,7 +682,6 @@
 
         let quizDoc = await fetchQuizForLesson(currentLessonId);
 
-        // Provide a default starter quiz if starter fallback lesson is used and no DB quiz exists yet
         if (!quizDoc && currentLessonId === "starter_cls001") {
           quizDoc = {
             lessonId: "starter_cls001",
@@ -454,7 +696,6 @@
           };
         }
 
-        currentQuizData = quizDoc;
         renderInteractiveQuiz(quizDoc);
         quizCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
@@ -545,11 +786,8 @@
           optionLabels.forEach((lbl) => {
             lbl.classList.remove("correct", "wrong");
             const idx = Number(lbl.dataset.optIndex);
-            if (idx === correctIdx) {
-              lbl.classList.add("correct");
-            } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
-              lbl.classList.add("wrong");
-            }
+            if (idx === correctIdx) lbl.classList.add("correct");
+            else if (idx === selectedIdx && selectedIdx !== correctIdx) lbl.classList.add("wrong");
           });
 
           const fb = qCard.querySelector(".q-feedback");
@@ -568,18 +806,11 @@
         resultBanner.className = "mt-2 alert alert-info";
         resultBanner.textContent = `നിങ്ങളുടെ ക്വിസ് സ്കോർ: ${total}-ൽ ${score} മാർക്ക് (${Math.round((score / total) * 100)}%)`;
 
-        // Persist quiz score to Firestore
         try {
           const existingScores = currentStudent.quizScores || {};
-          existingScores[currentLessonId] = {
-            score,
-            total,
-            updatedAt: new Date().toISOString()
-          };
+          existingScores[currentLessonId] = { score, total, updatedAt: new Date().toISOString() };
           currentStudent.quizScores = existingScores;
-          await updateDoc(doc(db, "enrollments", currentStudent.id), {
-            quizScores: existingScores
-          });
+          await updateDoc(doc(db, "enrollments", currentStudent.id), { quizScores: existingScores });
           showToast("ക്വിസ് സ്കോർ വിജയകരമായി സേവ് ചെയ്തു!");
         } catch (err) {
           console.error("Failed to save quiz score:", err);
@@ -589,16 +820,12 @@
       quizContainer.appendChild(form);
     }
 
-    // Video Ended Event -> Automatically trigger lesson completion & quiz lazy-loading
     videoPlayer.addEventListener("ended", () => {
       showToast("വീഡിയോ പൂർത്തിയായി! ക്വിസ് ലോഡ് ചെയ്യുന്നു...");
       handleLessonFinishedAndLoadQuiz();
     });
 
-    // Manual "Complete Lesson & Load Quiz" button
-    completeLessonBtn.addEventListener("click", () => {
-      handleLessonFinishedAndLoadQuiz();
-    });
+    completeLessonBtn.addEventListener("click", handleLessonFinishedAndLoadQuiz);
 
     gateForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -619,7 +846,6 @@
       gateMessage.className = "hidden";
     });
 
-    // Auto-verify against Firestore if identifier is saved in localStorage
     const savedIdentifier = localStorage.getItem("student_identifier");
     if (savedIdentifier) {
       gateInput.value = savedIdentifier;
