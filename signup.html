@@ -1,50 +1,122 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>കോഴ്സ് രജിസ്ട്രേഷൻ | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
+  <title>Course Registration | NM SOLUTION Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e40af;
+      --primary: #1d4ed8;
       --primary-vibrant: #2563eb;
-      --primary-light: #eff6ff;
+      --primary-light: rgba(239, 246, 255, 0.85);
       --accent: #0d9488;
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
+      --accent-light: rgba(240, 253, 250, 0.85);
+      --bg-fallback: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.54);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --border: #e2e8f0;
+      --text-secondary: #334155;
+      --border: rgba(203, 213, 225, 0.7);
       --success: #15803d;
-      --success-bg: #dcfce7;
+      --success-bg: rgba(220, 252, 231, 0.9);
       --warning: #b45309;
-      --warning-bg: #fef3c7;
+      --warning-bg: rgba(254, 243, 199, 0.9);
       --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --danger-bg: rgba(254, 226, 226, 0.9);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      --shadow-glass-hover: 0 16px 40px -8px rgba(30, 58, 138, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-fallback);
+      background-image:
+        radial-gradient(at 10% 12%, rgba(96, 165, 250, 0.36) 0px, transparent 50%),
+        radial-gradient(at 88% 18%, rgba(45, 212, 191, 0.32) 0px, transparent 48%),
+        radial-gradient(at 78% 78%, rgba(129, 140, 248, 0.3) 0px, transparent 52%),
+        radial-gradient(at 18% 85%, rgba(56, 189, 248, 0.28) 0px, transparent 50%),
+        linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f0fdfa 100%);
+      background-attachment: fixed;
       color: var(--text-primary);
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 460px;
+      height: 460px;
+      background: rgba(59, 130, 246, 0.22);
+      top: -120px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 420px;
+      height: 420px;
+      background: rgba(20, 184, 166, 0.2);
+      bottom: -100px;
+      right: -80px;
+    }
+
+    @supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.96);
+        --glass-bg-strong: rgba(255, 255, 255, 0.98);
+        --glass-bg-subtle: rgba(248, 250, 252, 0.96);
+      }
+      .navbar,
+      .card,
+      .mode-option,
+      .upi-box,
+      .upi-id-pill,
+      .form-control,
+      .alert,
+      .badge,
+      .footer {
+        background: #ffffff;
+      }
     }
 
     .navbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -53,7 +125,7 @@
     .nav-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -62,85 +134,176 @@
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text-primary);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
     }
 
-    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--accent));
+      color: #ffffff;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
     .nav-link {
       text-decoration: none;
       color: var(--text-secondary);
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       border-radius: var(--radius-md);
-      transition: all 0.2s;
-      font-size: 0.93rem;
+      transition: all 0.22s ease;
+      font-size: 0.92rem;
     }
-    .nav-link:hover { color: var(--primary-vibrant); background: var(--primary-light); }
-    .nav-link.active { color: #ffffff; background: var(--primary-vibrant); }
+
+    .nav-link:hover {
+      color: var(--primary-vibrant);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       width: 100%;
       margin: 0 auto;
-      padding: 2rem 1.25rem;
+      padding: 2rem 1.25rem 2.5rem;
       flex: 1;
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.35rem, 3.5vw, 2.25rem);
+      box-shadow: var(--shadow-glass);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-glass-hover);
     }
 
     .card-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }
 
-    .card-title { font-size: 1.3rem; font-weight: 800; }
+    .card-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 1.15rem;
     }
 
-    .form-group { margin-bottom: 1.2rem; }
-    .form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
 
     .form-control {
       width: 100%;
+      min-height: 46px;
       padding: 0.72rem 1rem;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
       border-radius: var(--radius-md);
       font-size: 0.98rem;
       font-family: inherit;
-      background: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text-primary);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
+
+    .form-control::placeholder {
+      color: #64748b;
+    }
+
     .form-control:focus {
       outline: none;
+      background: #ffffff;
       border-color: var(--primary-vibrant);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
+
+    .form-control[type="file"] {
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+    }
+
+    .form-control[type="file"]::file-selector-button {
+      margin-right: 0.85rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: rgba(241, 245, 249, 0.95);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .form-control[type="file"]::file-selector-button:hover {
+      background: #e2e8f0;
     }
 
     .form-hint {
       display: block;
       font-size: 0.84rem;
       color: var(--text-secondary);
-      margin-top: 0.35rem;
+      margin-top: 0.38rem;
     }
 
     /* Mode Selector Cards */
@@ -150,45 +313,78 @@
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
-    @media (max-width: 580px) { .mode-selector { grid-template-columns: 1fr; } }
+
+    @media (max-width: 580px) {
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .mode-option {
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 1.25rem;
+      padding: 1.3rem;
       cursor: pointer;
-      transition: all 0.2s ease;
-      background: #f8fafc;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       position: relative;
+      min-height: 44px;
     }
-    .mode-option:hover { border-color: #93c5fd; }
+
+    .mode-option:hover {
+      border-color: rgba(147, 197, 253, 0.95);
+      background: var(--glass-bg-strong);
+      transform: translateY(-2px);
+    }
+
+    .mode-option:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+    }
+
     .mode-option.selected {
       border-color: var(--primary-vibrant);
-      background: var(--primary-light);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+      background: linear-gradient(145deg, rgba(239, 246, 255, 0.92), rgba(255, 255, 255, 0.85));
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .mode-option h4 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--text-primary); }
-    .mode-option p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    .mode-option h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .mode-option p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
 
     /* UPI Payment Card */
     .upi-box {
-      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
-      border: 1.5px dashed #60a5fa;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.78) 0%, rgba(239, 246, 255, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px dashed rgba(59, 130, 246, 0.65);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
       text-align: center;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.4rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .qr-frame {
-      width: 195px;
-      height: 195px;
-      margin: 0.9rem auto;
+      width: 196px;
+      height: 196px;
+      margin: 1rem auto;
       background: #ffffff;
       padding: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(203, 213, 225, 0.9);
       border-radius: var(--radius-md);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,14 +393,21 @@
     .upi-id-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 0.65rem;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 0.45rem 1rem;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      padding: 0.45rem 0.6rem 0.45rem 1rem;
       border-radius: 999px;
-      font-family: monospace;
-      font-size: 0.96rem;
-      margin-top: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.75rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .btn {
@@ -212,92 +415,206 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.45rem;
+      padding: 0.78rem 1.5rem;
+      min-height: 46px;
       border-radius: var(--radius-md);
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       border: 1px solid transparent;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
       font-family: inherit;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary-vibrant); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-    .btn-primary:hover:not(:disabled) { background: var(--primary); }
-    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: #cbd5e1; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.85rem; }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(30, 64, 175, 0.38);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: rgba(203, 213, 225, 0.95);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.95rem;
+      min-height: 44px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+    }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 0.75rem;
+      padding: 0.34rem 0.82rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
 
     .alert {
       padding: 1.1rem 1.25rem;
       border-radius: var(--radius-md);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-left: 4px solid transparent;
-      font-size: 0.96rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.95rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-    .alert-info { background: var(--primary-light); color: #1e3a8a; border-left-color: var(--primary-vibrant); }
-    .alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
-    .alert-warning { background: var(--warning-bg); color: #78350f; border-left-color: var(--warning); }
-    .alert-danger { background: var(--danger-bg); color: #7f1d1d; border-left-color: var(--danger); }
+
+    .alert-info {
+      background: var(--primary-light);
+      color: #1e3a8a;
+      border-left-color: var(--primary-vibrant);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: #14532d;
+      border-left-color: var(--success);
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      color: #78350f;
+      border-left-color: var(--warning);
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border-left-color: var(--danger);
+    }
 
     /* Toast */
     .pro-toast {
       position: fixed;
       bottom: 1.35rem;
       right: 1.35rem;
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       padding: 0.9rem 1.35rem;
       border-radius: var(--radius-md);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       z-index: 9999;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
       transition: all 0.25s ease;
     }
-    .pro-toast.visible { opacity: 1; transform: translateY(0); }
 
-    .hidden { display: none !important; }
-    .text-muted { color: var(--text-secondary); }
-    .mt-1 { margin-top: 0.5rem; }
-    .mt-2 { margin-top: 1.15rem; }
-    .mb-2 { margin-bottom: 1.15rem; }
-
-    .footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
+    .pro-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    @media (max-width: 600px) { .card { padding: 1.3rem; } }
+    .hidden {
+      display: none !important;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .mt-1 {
+      margin-top: 0.65rem;
+    }
+
+    .mt-2 {
+      margin-top: 1.15rem;
+    }
+
+    .mb-2 {
+      margin-bottom: 1.15rem;
+    }
+
+    .footer {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--glass-border);
+      padding: 1.65rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem 0.9rem 2rem;
+      }
+      .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.86rem;
+        padding: 0.5rem 0.7rem;
+      }
+      .upi-id-pill {
+        border-radius: var(--radius-md);
+        padding: 0.65rem 0.85rem;
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
-      <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
-        <a href="index.html" class="nav-link">ഹോം & വിവരങ്ങൾ</a>
-        <a href="signup.html" class="nav-link active">രജിസ്റ്റർ ചെയ്യുക</a>
-        <a href="course.html" class="nav-link">കോഴ്സ് പേജ്</a>
-        <a href="controller.html" class="nav-link">കൺട്രോളർ</a>
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>NM SOLUTION Academy</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="signup.html" class="nav-link active">Register</a>
+        <a href="course.html" class="nav-link">Course</a>
       </nav>
     </div>
   </header>
@@ -305,44 +622,44 @@
   <main class="container">
     <section class="card">
       <div class="card-header">
-        <h1 class="card-title">📝 കോഴ്സ് രജിസ്ട്രേഷൻ & വെരിഫിക്കേഷൻ</h1>
-        <span class="badge badge-warning">ടീം വെരിഫിക്കേഷൻ നിർബന്ധം</span>
+        <h1 class="card-title">Course Registration & Verification</h1>
+        <span class="badge badge-warning">Admissions Verification Required</span>
       </div>
 
       <p class="text-muted mb-2">
-        കോഴ്സിൽ ചേരുന്നതിനായി നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ നൽകുകയും എൻറോൾമെന്റ് രീതി (പെയ്ഡ് അല്ലെങ്കിൽ ഫ്രീ) തിരഞ്ഞെടുക്കുകയും ചെയ്യുക.
+        Complete the registration form below with your contact details and select your preferred enrollment track (Paid or Free) to initiate your admissions review.
       </p>
 
       <div id="submission-feedback" class="hidden" role="alert" aria-live="polite"></div>
 
       <form id="signup-form" novalidate>
         <div class="form-group">
-          <label for="full-name" class="form-label">മുഴുവൻ പേര് (Full Name) *</label>
-          <input type="text" id="full-name" class="form-control" placeholder="നിങ്ങളുടെ മുഴുവൻ പേര് നൽകുക" required />
+          <label for="full-name" class="form-label">Full Name *</label>
+          <input type="text" id="full-name" class="form-control" placeholder="Enter your full legal name" required />
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label for="email" class="form-label">ഇമെയിൽ വിലാസം (Email) *</label>
-            <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required />
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="student@example.com" required />
           </div>
 
           <div class="form-group">
-            <label for="phone" class="form-label">ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ *</label>
-            <input type="tel" id="phone" class="form-control" placeholder="10 അക്ക മൊബൈൽ നമ്പർ" required />
+            <label for="phone" class="form-label">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phone" class="form-control" placeholder="10-digit mobile number" required />
           </div>
         </div>
 
         <div class="form-group mt-2">
-          <label class="form-label">എൻറോൾമെന്റ് രീതി തിരഞ്ഞെടുക്കുക (Enrollment Mode) *</label>
-          <div class="mode-selector" role="radiogroup" aria-label="എൻറോൾമെന്റ് രീതി">
+          <label class="form-label">Select Enrollment Track *</label>
+          <div class="mode-selector" role="radiogroup" aria-label="Enrollment Track">
             <div class="mode-option selected" id="mode-card-paid" tabindex="0" role="radio" aria-checked="true">
-              <h4>💳 പെയ്ഡ് കോഴ്സ് (Paid Course)</h4>
-              <p>₹499 UPI വഴി അടച്ച് ട്രാൻസാക്ഷൻ നമ്പറോ സ്ക്രീൻഷോട്ടോ സമർപ്പിക്കുക.</p>
+              <h4>Paid Course Track</h4>
+              <p>Remit ₹499 via UPI and submit your transaction reference number or payment receipt.</p>
             </div>
             <div class="mode-option" id="mode-card-free" tabindex="0" role="radio" aria-checked="false">
-              <h4>📄 ഫ്രീ കോഴ്സ് (Free Course)</h4>
-              <p>സൗജന്യ പ്രവേശനത്തിനായി ആവശ്യമായ യോഗ്യതാ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യുക.</p>
+              <h4>Free Course Track</h4>
+              <p>Upload a valid academic identification or eligibility document for fee-exempt admission.</p>
             </div>
           </div>
           <input type="hidden" id="enrollment-mode" value="paid" />
@@ -351,10 +668,10 @@
         <!-- PAID COURSE FLOW -->
         <div id="paid-flow-section">
           <div class="upi-box">
-            <h3 style="font-size: 1.12rem; color: var(--primary);">UPI പേയ്‌മെന്റ് വിശദാംശങ്ങൾ</h3>
-            <p class="text-muted" style="font-size: 0.9rem;">ഏതെങ്കിലും UPI ആപ്പ് (GPay, PhonePe, Paytm) വഴി ₹499 അടയ്ക്കുക</p>
+            <h3 style="font-size: 1.12rem; font-weight: 700; color: var(--primary);">UPI Payment Instructions</h3>
+            <p class="text-muted" style="font-size: 0.92rem;">Transfer ₹499 using any supported UPI application (Google Pay, PhonePe, Paytm, or BHIM)</p>
 
-            <div class="qr-frame" aria-label="UPI QR കോഡ്">
+            <div class="qr-frame" aria-label="UPI QR Code">
               <svg viewBox="0 0 120 120" width="168" height="168" xmlns="http://www.w3.org/2000/svg">
                 <rect width="120" height="120" fill="#ffffff"/>
                 <rect x="8" y="8" width="32" height="32" fill="none" stroke="#0f172a" stroke-width="5"/>
@@ -383,51 +700,51 @@
               </svg>
             </div>
 
-            <div style="font-size: 0.94rem;">
-              <strong>സ്വീകർത്താവ്:</strong> Wisdom Online Academy • <strong>തുക:</strong> ₹499
+            <div style="font-size: 0.94rem; color: var(--text-primary);">
+              <strong>Payee:</strong> NM SOLUTION Academy &bull; <strong>Amount:</strong> ₹499
             </div>
 
             <div class="upi-id-pill">
               <span id="upi-id-text">wisdomacademy@upi</span>
-              <button type="button" id="copy-upi-btn" class="btn btn-outline btn-sm">UPI ID പകർത്തുക</button>
+              <button type="button" id="copy-upi-btn" class="btn btn-outline btn-sm">Copy UPI ID</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="upi-ref" class="form-label">UPI ട്രാൻസാക്ഷൻ / റഫറൻസ് നമ്പർ (UTR)</label>
-            <input type="text" id="upi-ref" class="form-control" placeholder="ഉദാ: 412345678901 (12 അക്ക നമ്പർ)" />
-            <span class="form-hint">ട്രാൻസാക്ഷൻ നമ്പർ അല്ലെങ്കിൽ താഴെ പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് എന്നിവയിലൊന്ന് നിർബന്ധമാണ്.</span>
+            <label for="upi-ref" class="form-label">UPI Transaction / Reference Number (UTR)</label>
+            <input type="text" id="upi-ref" class="form-control" placeholder="e.g., 412345678901 (12-digit UTR number)" />
+            <span class="form-hint">Please provide either the 12-digit UPI transaction reference number above or upload a payment screenshot below.</span>
           </div>
 
           <div class="form-group">
-            <label for="payment-screenshot" class="form-label">പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക (ഓപ്ഷണൽ / ഇതര തെളിവ്)</label>
+            <label for="payment-screenshot" class="form-label">Upload Payment Screenshot (Optional / Alternative Proof)</label>
             <input type="file" id="payment-screenshot" class="form-control" accept="image/*" />
-            <span class="form-hint">JPG, PNG ചിത്രങ്ങൾ സ്വീകരിക്കുന്നതാണ് (ചിത്രം സ്വയമേവ ഒപ്റ്റിമൈസ് ചെയ്യപ്പെടും).</span>
+            <span class="form-hint">Accepted formats: JPG, PNG. Uploaded images are automatically optimized for verification.</span>
           </div>
         </div>
 
         <!-- FREE COURSE FLOW -->
         <div id="free-flow-section" class="hidden">
           <div class="alert alert-info">
-            <strong>ഫ്രീ കോഴ്സ് വെരിഫിക്കേഷൻ:</strong> സൗജന്യ പ്രവേശനത്തിനായി നിങ്ങളുടെ സ്റ്റുഡന്റ് ഐഡി കാർഡ് അല്ലെങ്കിൽ യോഗ്യതാ രേഖ (ചിത്രം / PDF) അപ്‌ലോഡ് ചെയ്യുക.
+            <strong>Free Track Verification:</strong> Please upload a valid institutional student ID card or supporting eligibility document (Image or PDF) for scholarship review.
           </div>
 
           <div class="form-group">
-            <label for="free-document" class="form-label">ആവശ്യമായ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യുക *</label>
+            <label for="free-document" class="form-label">Upload Supporting Document *</label>
             <input type="file" id="free-document" class="form-control" accept="image/*,.pdf" />
-            <span class="form-hint">ചിത്രങ്ങൾ (JPG/PNG) അല്ലെങ്കിൽ 700 KB-യിൽ താഴെയുള്ള PDF ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യാം.</span>
+            <span class="form-hint">Accepted formats: JPG, PNG images or PDF documents under 700 KB.</span>
           </div>
         </div>
 
         <button type="submit" id="submit-signup-btn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-          രജിസ്ട്രേഷൻ സമർപ്പിക്കുക
+          Submit Registration
         </button>
       </form>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+    <p>© 2026 NM SOLUTION Academy. All rights reserved.</p>
   </footer>
 
   <script type="module">
@@ -491,7 +808,7 @@
     copyUpiBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(upiIdText);
-        showToast("UPI ID ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി!");
+        showToast("UPI ID copied to clipboard.");
       } catch {
         showToast("UPI ID: " + upiIdText);
       }
@@ -515,12 +832,12 @@
         const homeLink = document.createElement("a");
         homeLink.href = "index.html";
         homeLink.className = "btn btn-outline btn-sm";
-        homeLink.textContent = "ഹോം പേജിലേക്ക് മടങ്ങുക";
+        homeLink.textContent = "Return to Home";
 
         const courseLink = document.createElement("a");
         courseLink.href = "course.html";
         courseLink.className = "btn btn-primary btn-sm";
-        courseLink.textContent = "കോഴ്സ് പേജ് സന്ദർശിക്കുക";
+        courseLink.textContent = "Go to Course Portal";
 
         actions.append(homeLink, courseLink);
         feedbackBox.appendChild(actions);
@@ -539,20 +856,20 @@
       const mode = modeInput.value;
 
       if (!fullName) {
-        showFeedback("danger", "ദയവായി നിങ്ങളുടെ മുഴുവൻ പേര് നൽകുക.");
+        showFeedback("danger", "Please enter your full name.");
         return;
       }
       if (!email || !email.includes("@")) {
-        showFeedback("danger", "ദയവായി സാധുവായ ഒരു ഇമെയിൽ വിലാസം നൽകുക.");
+        showFeedback("danger", "Please enter a valid email address.");
         return;
       }
       if (normalizePhone(phone).length < 10) {
-        showFeedback("danger", "ദയവായി 10 അക്ക ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ നൽകുക.");
+        showFeedback("danger", "Please enter a valid 10-digit phone or WhatsApp number.");
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "വിവരങ്ങൾ പരിശോധിച്ചു സമർപ്പിക്കുന്നു...";
+      submitBtn.textContent = "Validating & Submitting...";
 
       try {
         const existingEmail = await findEnrollmentByIdentifier(email);
@@ -560,7 +877,7 @@
         if (existingEmail || existingPhone) {
           showFeedback(
             "warning",
-            "ഈ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ ഉപയോഗിച്ച് ഇതിനകം ഒരു അപേക്ഷ സമർപ്പിച്ചിട്ടുണ്ട്. ഹോം പേജിൽ അപേക്ഷാ നില പരിശോധിക്കുക.",
+            "An enrollment application with this email address or phone number has already been submitted. Please check your application status on the Home page.",
             true
           );
           return;
@@ -584,7 +901,7 @@
           if (!upiRef && !screenshotFile) {
             showFeedback(
               "danger",
-              "പെയ്ഡ് കോഴ്സിനായി UPI ട്രാൻസാക്ഷൻ നമ്പർ നൽകുകയോ പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുകയോ ചെയ്യേണ്ടതാണ്."
+              "For the Paid Course Track, please enter your UPI transaction reference number or upload a payment screenshot."
             );
             return;
           }
@@ -593,12 +910,12 @@
 
           if (screenshotFile) {
             if (!screenshotFile.type.startsWith("image/")) {
-              showFeedback("danger", "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ടായി ഒരു ഇമേജ് ഫയൽ (JPG/PNG) മാത്രം തിരഞ്ഞെടുക്കുക.");
+              showFeedback("danger", "Please upload a valid image file (JPG or PNG) for the payment screenshot.");
               return;
             }
             const compressedImg = await compressImageToDataURL(screenshotFile, 850, 0.7);
             if (compressedImg.length > 900000) {
-              showFeedback("danger", "ചിത്രത്തിന്റെ വലുപ്പം വളരെ കൂടുതലാണ്. ചെറിയ ഒരു സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കുക.");
+              showFeedback("danger", "The selected image file is too large. Please upload a smaller payment screenshot.");
               return;
             }
             payload.proofDataUrl = compressedImg;
@@ -612,20 +929,20 @@
           setEnrollmentMode("paid");
           showFeedback(
             "success",
-            "പേയ്‌മെന്റ് വിവരങ്ങൾ ലഭിച്ചു. 24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധിച്ച് (Team Review) കോഴ്സ് ആക്റ്റീവ് ആക്കുന്നതാണ്.",
+            "Your payment details have been received. Our admissions team will verify your submission and activate your course access within 24 hours.",
             true
           );
         } else {
           const docFile = document.getElementById("free-document").files[0];
           if (!docFile) {
-            showFeedback("danger", "ഫ്രീ കോഴ്സിനായി ആവശ്യമായ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യേണ്ടതാണ്.");
+            showFeedback("danger", "Please upload the required supporting document for the Free Course Track.");
             return;
           }
 
           if (docFile.type.startsWith("image/")) {
             const compressedDocImg = await compressImageToDataURL(docFile, 900, 0.72);
             if (compressedDocImg.length > 900000) {
-              showFeedback("danger", "ഡോക്യുമെന്റ് ചിത്രത്തിന്റെ വലുപ്പം വളരെ കൂടുതലാണ്.");
+              showFeedback("danger", "The uploaded document image exceeds the maximum permitted file size.");
               return;
             }
             payload.documentDataUrl = compressedDocImg;
@@ -644,16 +961,16 @@
           setEnrollmentMode("free");
           showFeedback(
             "success",
-            "ഡോക്യുമെന്റ് ലഭിച്ചു. 24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധിച്ച് (Team Review) കോഴ്സ് ആക്റ്റീവ് ആക്കുന്നതാണ്.",
+            "Your supporting document has been received. Our admissions team will verify your submission and activate your course access within 24 hours.",
             true
           );
         }
       } catch (err) {
         console.error("Signup submission error:", err);
-        showFeedback("danger", err.message || "രജിസ്ട്രേഷൻ സമർപ്പിക്കുന്നതിനിടെ തകരാർ സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.");
+        showFeedback("danger", err.message || "An error occurred while submitting your registration. Please try again.");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
+        submitBtn.textContent = "Submit Registration";
       }
     });
   </script>
