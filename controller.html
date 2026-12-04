@@ -6,8 +6,273 @@
   <title>കൺട്രോളർ അഡ്മിൻ ഡാഷ്‌ബോർഡ് | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-vibrant: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+      font-size: 0.93rem;
+    }
+    .nav-link:hover { color: var(--primary-vibrant); background: var(--primary-light); }
+    .nav-link.active { color: #ffffff; background: var(--primary-vibrant); }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .card-title { font-size: 1.22rem; font-weight: 800; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .form-group { margin-bottom: 1.15rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.94rem; }
+
+    .form-control {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-vibrant);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    textarea.form-control { min-height: 105px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-vibrant); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary); }
+    .btn-secondary { background: var(--accent); color: #ffffff; }
+    .btn-secondary:hover:not(:disabled) { background: #0f766e; }
+    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger:hover:not(:disabled) { background: #991b1b; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.84rem; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      padding: 0.45rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.2rem;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #f8fafc; color: var(--text-primary); }
+    .tab-btn.active { background: var(--primary-vibrant); color: #ffffff; }
+
+    /* Data Table */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 0.9rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .lesson-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: #f8fafc;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-question-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-info { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--danger);
+      margin-bottom: 1.15rem;
+    }
+
+    .pro-toast {
+      position: fixed;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 9999;
+      font-size: 0.94rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .pro-toast.visible { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-secondary); }
+    .mt-1 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1.15rem; }
+
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -24,7 +289,7 @@
 
   <main class="container">
     <!-- CONTROLLER PASSWORD GATE -->
-    <section id="controller-login-card" class="card" style="max-width: 480px; margin: 2rem auto;">
+    <section id="controller-login-card" class="card" style="max-width: 480px; margin: 2.25rem auto;">
       <div class="card-header">
         <h1 class="card-title">🛡️ കൺട്രോളർ അഡ്മിൻ ലോഗിൻ</h1>
       </div>
@@ -34,15 +299,9 @@
       <form id="controller-login-form">
         <div class="form-group">
           <label for="controller-password" class="form-label">കൺട്രോളർ പാസ്‌വേഡ്</label>
-          <input
-            type="password"
-            id="controller-password"
-            class="form-control"
-            placeholder="പാസ്‌വേഡ് നൽകുക"
-            required
-          />
+          <input type="password" id="controller-password" class="form-control" placeholder="പാസ്‌വേഡ് നൽകുക" required />
         </div>
-        <div id="login-error-alert" class="alert alert-danger hidden" role="alert">
+        <div id="login-error-alert" class="alert-danger hidden" role="alert">
           തെറ്റായ പാസ്‌വേഡ് ആണ് നൽകിയത്. ദയവായി ശരിയായ പാസ്‌വേഡ് നൽകി വീണ്ടും ശ്രമിക്കുക.
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;">
@@ -53,9 +312,9 @@
 
     <!-- UNLOCKED CONTROLLER WORKSPACE -->
     <section id="controller-workspace" class="hidden">
-      <div class="card" style="padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div class="card" style="padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
         <div>
-          <strong style="font-size: 1.1rem;">⚙️ കൺട്രോളർ മാനേജ്‌മെന്റ് പാനൽ</strong>
+          <strong style="font-size: 1.12rem;">⚙️ കൺട്രോളർ മാനേജ്‌മെന്റ് പാനൽ</strong>
           <span class="badge badge-success" style="margin-left: 0.5rem;">അഡ്മിൻ സെഷൻ സജീവം</span>
         </div>
         <button type="button" id="controller-logout-btn" class="btn btn-danger btn-sm">
@@ -63,27 +322,18 @@
         </button>
       </div>
 
-      <!-- Navigation Tabs -->
       <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tab-enrollments">
-          👥 വിദ്യാർത്ഥി എൻറോൾമെന്റുകൾ
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab-lessons">
-          🎬 ലെസൺ മാനേജ്‌മെന്റ്
-        </button>
-        <button type="button" class="tab-btn" data-tab="tab-quizzes">
-          ❓ ക്വിസ് മാനേജ്‌മെന്റ്
-        </button>
+        <button type="button" class="tab-btn active" data-tab="tab-enrollments">👥 വിദ്യാർത്ഥി എൻറോൾമെന്റുകൾ</button>
+        <button type="button" class="tab-btn" data-tab="tab-lessons">🎬 ലെസൺ മാനേജ്‌മെന്റ്</button>
+        <button type="button" class="tab-btn" data-tab="tab-quizzes">❓ ക്വിസ് മാനേജ്‌മെന്റ്</button>
       </div>
 
-      <!-- TAB 1: ENROLLMENTS MANAGEMENT -->
+      <!-- TAB 1: ENROLLMENTS -->
       <div id="tab-enrollments" class="tab-panel">
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകളും വെരിഫിക്കേഷനും</h2>
-            <button type="button" id="refresh-enrollments-btn" class="btn btn-outline btn-sm">
-              🔄 പുതുക്കുക
-            </button>
+            <button type="button" id="refresh-enrollments-btn" class="btn btn-outline btn-sm">🔄 പുതുക്കുക</button>
           </div>
           <div class="table-responsive">
             <table>
@@ -98,24 +348,20 @@
                 </tr>
               </thead>
               <tbody id="enrollments-tbody">
-                <tr>
-                  <td colspan="6" class="text-muted">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</td>
-                </tr>
+                <tr><td colspan="6" class="text-muted">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: LESSONS MANAGEMENT -->
+      <!-- TAB 2: LESSONS -->
       <div id="tab-lessons" class="tab-panel hidden">
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
               <h2 class="card-title" id="lesson-form-heading">➕ പുതിയ ലെസൺ ചേർക്കുക</h2>
-              <button type="button" id="reset-lesson-form-btn" class="btn btn-outline btn-sm hidden">
-                റദ്ദാക്കുക
-              </button>
+              <button type="button" id="reset-lesson-form-btn" class="btn btn-outline btn-sm hidden">റദ്ദാക്കുക</button>
             </div>
             <form id="lesson-form">
               <input type="hidden" id="edit-lesson-id" value="" />
@@ -166,9 +412,9 @@
         </div>
       </div>
 
-      <!-- TAB 3: QUIZZES MANAGEMENT -->
+      <!-- TAB 3: QUIZZES -->
       <div id="tab-quizzes" class="tab-panel hidden">
-        <div class="card" style="max-width: 820px;">
+        <div class="card" style="max-width: 840px;">
           <div class="card-header">
             <h2 class="card-title">❓ ലെസൺ ക്വിസ് തയ്യാറാക്കുക / എഡിറ്റ് ചെയ്യുക</h2>
           </div>
@@ -184,15 +430,9 @@
             <div id="quiz-questions-builder-list"></div>
 
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
-              <button type="button" id="add-question-block-btn" class="btn btn-outline">
-                ➕ പുതിയ ചോദ്യം ചേർക്കുക
-              </button>
-              <button type="button" id="save-quiz-btn" class="btn btn-primary">
-                💾 ക്വിസ് Firestore-ലേക്ക് സേവ് ചെയ്യുക
-              </button>
-              <button type="button" id="delete-quiz-btn" class="btn btn-danger">
-                🗑️ ഈ ലെസണിന്റെ ക്വിസ് നീക്കം ചെയ്യുക
-              </button>
+              <button type="button" id="add-question-block-btn" class="btn btn-outline">➕ പുതിയ ചോദ്യം ചേർക്കുക</button>
+              <button type="button" id="save-quiz-btn" class="btn btn-primary">💾 ക്വിസ് Firestore-ലേക്ക് സേവ് ചെയ്യുക</button>
+              <button type="button" id="delete-quiz-btn" class="btn btn-danger">🗑️ ഈ ലെസണിന്റെ ക്വിസ് നീക്കം ചെയ്യുക</button>
             </div>
           </div>
         </div>
@@ -209,7 +449,6 @@
       db,
       collection,
       doc,
-      getDoc,
       getDocs,
       addDoc,
       setDoc,
@@ -231,7 +470,6 @@
     const workspace = document.getElementById("controller-workspace");
     const logoutBtn = document.getElementById("controller-logout-btn");
 
-    // Password Gate ("controller")
     function unlockController() {
       sessionStorage.setItem("controller_authenticated", "true");
       loginCard.classList.add("hidden");
@@ -262,7 +500,6 @@
       showToast("കൺട്രോളർ സെഷൻ ലോക്ക് ചെയ്തു.");
     });
 
-    // Tab Navigation
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
     tabBtns.forEach((btn) => {
@@ -274,21 +511,12 @@
       });
     });
 
-    // ==========================================
-    // 1. STUDENT ENROLLMENTS MANAGEMENT
-    // ==========================================
+    // 1. ENROLLMENTS MANAGEMENT
     const enrollmentsTbody = document.getElementById("enrollments-tbody");
     document.getElementById("refresh-enrollments-btn").addEventListener("click", loadEnrollments);
 
     async function loadEnrollments() {
-      enrollmentsTbody.innerHTML = "";
-      const loadingRow = document.createElement("tr");
-      const loadingTd = document.createElement("td");
-      loadingTd.colSpan = 6;
-      loadingTd.className = "text-muted";
-      loadingTd.textContent = "വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
-      loadingRow.appendChild(loadingTd);
-      enrollmentsTbody.appendChild(loadingRow);
+      enrollmentsTbody.innerHTML = '<tr><td colspan="6" class="text-muted">വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</td></tr>';
 
       try {
         const q = query(collection(db, "enrollments"), orderBy("createdAt", "desc"));
@@ -296,13 +524,7 @@
         enrollmentsTbody.innerHTML = "";
 
         if (snap.empty) {
-          const emptyRow = document.createElement("tr");
-          const emptyTd = document.createElement("td");
-          emptyTd.colSpan = 6;
-          emptyTd.className = "text-muted";
-          emptyTd.textContent = "ഇതുവരെ വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകൾ ഒന്നും ലഭിച്ചിട്ടില്ല.";
-          emptyRow.appendChild(emptyTd);
-          enrollmentsTbody.appendChild(emptyRow);
+          enrollmentsTbody.innerHTML = '<tr><td colspan="6" class="text-muted">ഇതുവരെ വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകൾ ഒന്നും ലഭിച്ചിട്ടില്ല.</td></tr>';
           return;
         }
 
@@ -311,7 +533,6 @@
           const id = docSnap.id;
           const tr = document.createElement("tr");
 
-          // Col 1: Name & Contact
           const tdUser = document.createElement("td");
           const nameStrong = document.createElement("strong");
           nameStrong.textContent = data.fullName || "പേരില്ല";
@@ -324,7 +545,6 @@
           phoneDiv.textContent = `ഫോൺ: ${data.phone || ""}`;
           tdUser.append(nameStrong, emailDiv, phoneDiv);
 
-          // Col 2: Mode
           const tdMode = document.createElement("td");
           const modeBadge = document.createElement("span");
           if (data.mode === "paid") {
@@ -336,7 +556,6 @@
           }
           tdMode.appendChild(modeBadge);
 
-          // Col 3: Proof / Document
           const tdProof = document.createElement("td");
           if (data.mode === "paid") {
             if (data.upiReference) {
@@ -354,9 +573,7 @@
               viewLink.textContent = "🖼️ സ്ക്രീൻഷോട്ട് കാണുക";
               tdProof.appendChild(viewLink);
             }
-            if (!data.upiReference && !data.proofDataUrl) {
-              tdProof.textContent = "തെളിവ് ലഭ്യമല്ല";
-            }
+            if (!data.upiReference && !data.proofDataUrl) tdProof.textContent = "തെളിവ് ലഭ്യമല്ല";
           } else {
             if (data.documentDataUrl) {
               const docLink = document.createElement("a");
@@ -371,12 +588,10 @@
             }
           }
 
-          // Col 4: Date
           const tdDate = document.createElement("td");
           tdDate.style.fontSize = "0.84rem";
           tdDate.textContent = formatMalayalamDate(data.createdAt);
 
-          // Col 5: Status
           const tdStatus = document.createElement("td");
           const stBadge = document.createElement("span");
           if (data.status === "active") {
@@ -388,7 +603,6 @@
           }
           tdStatus.appendChild(stBadge);
 
-          // Col 6: Actions
           const tdActions = document.createElement("td");
           tdActions.style.display = "flex";
           tdActions.style.gap = "0.45rem";
@@ -422,14 +636,7 @@
         });
       } catch (err) {
         console.error("Load enrollments error:", err);
-        enrollmentsTbody.innerHTML = "";
-        const errRow = document.createElement("tr");
-        const errTd = document.createElement("td");
-        errTd.colSpan = 6;
-        errTd.style.color = "var(--danger)";
-        errTd.textContent = "വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.";
-        errRow.appendChild(errTd);
-        enrollmentsTbody.appendChild(errRow);
+        enrollmentsTbody.innerHTML = '<tr><td colspan="6" style="color:var(--danger);">വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.</td></tr>';
       }
     }
 
@@ -439,11 +646,7 @@
           status: newStatus,
           reviewedAt: serverTimestamp()
         });
-        showToast(
-          newStatus === "active"
-            ? "വിദ്യാർത്ഥിയുടെ കോഴ്സ് അക്കൗണ്ട് ആക്റ്റീവ് ആക്കി!"
-            : "അവസ്ഥ Pending Review ആയി മാറ്റി."
-        );
+        showToast(newStatus === "active" ? "വിദ്യാർത്ഥിയുടെ കോഴ്സ് അക്കൗണ്ട് ആക്റ്റീവ് ആക്കി!" : "അവസ്ഥ Pending Review ആയി മാറ്റി.");
         await loadEnrollments();
       } catch (err) {
         console.error("Status update error:", err);
@@ -463,9 +666,7 @@
       }
     }
 
-    // ==========================================
-    // 2. LESSONS MANAGEMENT (ADD / EDIT / DELETE)
-    // ==========================================
+    // 2. LESSONS MANAGEMENT
     const lessonForm = document.getElementById("lesson-form");
     const lessonFormHeading = document.getElementById("lesson-form-heading");
     const editLessonIdInput = document.getElementById("edit-lesson-id");
@@ -530,47 +731,31 @@
     });
 
     async function loadControllerLessons() {
-      controllerLessonsList.innerHTML = "";
-      const p = document.createElement("p");
-      p.className = "text-muted";
-      p.textContent = "ലെസണുകൾ ലോഡ് ചെയ്യുന്നു...";
-      controllerLessonsList.appendChild(p);
+      controllerLessonsList.innerHTML = '<p class="text-muted">ലെസണുകൾ ലോഡ് ചെയ്യുന്നു...</p>';
 
       try {
         const q = query(collection(db, "lessons"), orderBy("order", "asc"));
         const snap = await getDocs(q);
         controllerLessonsList.innerHTML = "";
 
-        // Also update Quiz target lesson dropdown
         const prevSelectedLesson = quizTargetLessonSelect.value;
         quizTargetLessonSelect.innerHTML = '<option value="">-- ആദ്യം ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക --</option>';
 
         if (snap.empty) {
-          const emptyMsg = document.createElement("p");
-          emptyMsg.className = "text-muted";
-          emptyMsg.textContent = "ഇതുവരെ ലെസണുകൾ ഒന്നും ചേർത്തിട്ടില്ല. ഇടതുവശത്തെ ഫോം ഉപയോഗിച്ച് ആദ്യ ലെസൺ ചേർക്കുക.";
-          controllerLessonsList.appendChild(emptyMsg);
+          controllerLessonsList.innerHTML = '<p class="text-muted">ഇതുവരെ ലെസണുകൾ ഒന്നും ചേർത്തിട്ടില്ല. ഇടതുവശത്തെ ഫോം ഉപയോഗിച്ച് ആദ്യ ലെസൺ ചേർക്കുക.</p>';
           return;
         }
-
-        const list = document.createElement("div");
-        list.className = "lesson-list";
 
         snap.forEach((docSnap) => {
           const lesson = { id: docSnap.id, ...docSnap.data() };
 
-          // Add to quiz dropdown
           const opt = document.createElement("option");
           opt.value = lesson.id;
           opt.textContent = `ലെസൺ ${lesson.order}: ${lesson.title}`;
           quizTargetLessonSelect.appendChild(opt);
 
-          // Render lesson management item
           const item = document.createElement("div");
           item.className = "lesson-item";
-          item.style.cursor = "default";
-          item.style.flexDirection = "column";
-          item.style.alignItems = "stretch";
 
           const topRow = document.createElement("div");
           topRow.style.display = "flex";
@@ -589,14 +774,14 @@
 
           const urlSmall = document.createElement("div");
           urlSmall.className = "text-muted";
-          urlSmall.style.fontSize = "0.8rem";
+          urlSmall.style.fontSize = "0.82rem";
           urlSmall.style.wordBreak = "break-all";
           urlSmall.textContent = `വീഡിയോ: ${lesson.videoUrl}`;
 
           const btnRow = document.createElement("div");
           btnRow.style.display = "flex";
           btnRow.style.gap = "0.5rem";
-          btnRow.style.marginTop = "0.5rem";
+          btnRow.style.marginTop = "0.6rem";
 
           const editBtn = document.createElement("button");
           editBtn.type = "button";
@@ -632,27 +817,17 @@
 
           btnRow.append(editBtn, delBtn);
           item.append(topRow, urlSmall, btnRow);
-          list.appendChild(item);
+          controllerLessonsList.appendChild(item);
         });
 
-        controllerLessonsList.appendChild(list);
-
-        if (prevSelectedLesson) {
-          quizTargetLessonSelect.value = prevSelectedLesson;
-        }
+        if (prevSelectedLesson) quizTargetLessonSelect.value = prevSelectedLesson;
       } catch (err) {
         console.error("Load lessons error:", err);
-        controllerLessonsList.innerHTML = "";
-        const errP = document.createElement("p");
-        errP.style.color = "var(--danger)";
-        errP.textContent = "ലെസണുകൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.";
-        controllerLessonsList.appendChild(errP);
+        controllerLessonsList.innerHTML = '<p style="color:var(--danger);">ലെസണുകൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.</p>';
       }
     }
 
-    // ==========================================
-    // 3. QUIZZES MANAGEMENT (ADD / EDIT / DELETE)
-    // ==========================================
+    // 3. QUIZZES MANAGEMENT
     const quizBuilderArea = document.getElementById("quiz-builder-area");
     const questionsBuilderList = document.getElementById("quiz-questions-builder-list");
     const addQuestionBlockBtn = document.getElementById("add-question-block-btn");
@@ -689,7 +864,6 @@
       const optionsGrid = document.createElement("div");
       optionsGrid.className = "grid-2";
 
-      const optInputs = [];
       for (let i = 0; i < 4; i++) {
         const fg = document.createElement("div");
         fg.className = "form-group";
@@ -706,7 +880,6 @@
         optIn.placeholder = `ഓപ്ഷൻ ${i + 1} നൽകുക`;
         optIn.value = qData?.options?.[i] || "";
 
-        optInputs.push(optIn);
         fg.append(optLbl, optIn);
         optionsGrid.appendChild(fg);
       }
@@ -758,11 +931,7 @@
       }
 
       quizBuilderArea.classList.remove("hidden");
-      questionsBuilderList.innerHTML = "";
-      const loadingP = document.createElement("p");
-      loadingP.className = "text-muted";
-      loadingP.textContent = "നിലവിലുള്ള ക്വിസ് പരിശോധിക്കുന്നു...";
-      questionsBuilderList.appendChild(loadingP);
+      questionsBuilderList.innerHTML = '<p class="text-muted">നിലവിലുള്ള ക്വിസ് പരിശോധിക്കുന്നു...</p>';
 
       try {
         const existingQuiz = await fetchQuizForLesson(lessonId);
@@ -807,12 +976,7 @@
           return;
         }
 
-        questions.push({
-          question: qText,
-          options,
-          correctIndex,
-          explanation
-        });
+        questions.push({ question: qText, options, correctIndex, explanation });
       }
 
       if (questions.length === 0) {
@@ -829,11 +993,7 @@
           questions,
           updatedAt: serverTimestamp()
         });
-
-        await updateDoc(doc(db, "lessons", lessonId), {
-          hasQuiz: true
-        });
-
+        await updateDoc(doc(db, "lessons", lessonId), { hasQuiz: true });
         showToast("ക്വിസ് വിജയകരമായി Firestore-ലേക്ക് സേവ് ചെയ്തു!");
         await loadControllerLessons();
       } catch (err) {
@@ -852,9 +1012,7 @@
 
       try {
         await deleteDoc(doc(db, "quizzes", `quiz_${lessonId}`));
-        await updateDoc(doc(db, "lessons", lessonId), {
-          hasQuiz: false
-        });
+        await updateDoc(doc(db, "lessons", lessonId), { hasQuiz: false });
         questionsBuilderList.innerHTML = "";
         questionsBuilderList.appendChild(createQuestionEditorBlock());
         showToast("ക്വിസ് നീക്കം ചെയ്തു.");
