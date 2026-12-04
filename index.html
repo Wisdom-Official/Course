@@ -3,11 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>വിസ്ഡം ഓൺലൈൻ അക്കാദമി | സമ്പൂർണ്ണ പ്രൊഫഷണൽ കോഴ്സ്</title>
+  <title>വിസ്ഡം ഓൺലൈൻ അക്കാദമി | പ്രൊഫഷണൽ ഓൺലൈൻ കോഴ്സ്</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-vibrant: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(30, 64, 175, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Glass Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      font-size: 0.93rem;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-vibrant);
+      background: var(--primary-light);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background: var(--primary-vibrant);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .container {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      flex: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 4rem 2.25rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 780px; position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary-vibrant);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary);
+      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.35);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .btn-white:hover { background: #f8fafc; transform: translateY(-1px); }
+
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #0f766e; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-sm { padding: 0.45rem 0.95rem; font-size: 0.88rem; }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.75rem;
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Forms */
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-vibrant);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Badges & Alerts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-info { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .alert {
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid transparent;
+      font-size: 0.96rem;
+    }
+    .alert-info { background: var(--primary-light); color: #1e3a8a; border-left-color: var(--primary-vibrant); }
+    .alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
+    .alert-warning { background: var(--warning-bg); color: #78350f; border-left-color: var(--warning); }
+    .alert-danger { background: var(--danger-bg); color: #7f1d1d; border-left-color: var(--danger); }
+
+    /* Curriculum List */
+    .curriculum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .curriculum-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .curriculum-item:hover {
+      border-color: #93c5fd;
+      background: #ffffff;
+    }
+
+    .pricing-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--primary-vibrant);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .feature-list li {
+      padding: 0.35rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-secondary); }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1.15rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1.15rem; }
+
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 1.65rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.5rem 1.35rem; }
+      .card { padding: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -26,10 +414,10 @@
     <!-- Hero Banner -->
     <section class="hero">
       <div class="hero-content">
-        <span class="hero-badge">പുതിയ ബാച്ച് അഡ്മിഷൻ ആരംഭിച്ചു • 100% മലയാളം പഠനം</span>
+        <span class="hero-badge">✨ പുതിയ ബാച്ച് അഡ്മിഷൻ ആരംഭിച്ചു • 100% മലയാളം പഠനം</span>
         <h1>പ്രായോഗിക നൈപുണ്യവും കരിയർ വളർച്ചയും ലക്ഷ്യമാക്കിയുള്ള സമ്പൂർണ്ണ ഓൺലൈൻ കോഴ്സ്</h1>
         <p>
-          തുടക്കക്കാർക്കും പ്രൊഫഷണലുകൾക്കും ഒരുപോലെ എളുപ്പത്തിൽ മനസ്സിലാകുന്ന രീതിയിൽ ഘട്ടം ഘട്ടമായി തയ്യാറാക്കിയ വീഡിയോ ക്ലാസുകൾ, ലെസൺ അധിഷ്ഠിത ക്വിസുകൾ, പ്രായോഗിക അസൈൻമെന്റുകൾ എന്നിവയിലൂടെ നിങ്ങളുടെ അറിവ് ഉയർത്തൂ.
+          തുടക്കക്കാർക്കും പ്രൊഫഷണലുകൾക്കും ഒരുപോലെ എളുപ്പത്തിൽ മനസ്സിലാകുന്ന രീതിയിൽ ഘട്ടം ഘട്ടമായി തയ്യാറാക്കിയ വീഡിയോ ക്ലാസുകൾ, ലെസൺ അധിഷ്ഠിത ക്വിസുകൾ, പ്രായോഗിക കുറിപ്പുകൾ എന്നിവയിലൂടെ നിങ്ങളുടെ അറിവ് ഉയർത്തൂ.
         </p>
         <div class="hero-actions">
           <a href="signup.html" class="btn btn-white">ഇപ്പോൾ ചേരുക / രജിസ്റ്റർ ചെയ്യുക</a>
@@ -48,7 +436,7 @@
         നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെങ്കിൽ, അപേക്ഷയുടെ നിലവിലെ അവസ്ഥ അറിയാൻ നിങ്ങളുടെ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ താഴെ നൽകുക.
       </p>
       <form id="status-check-form" class="grid-2" style="align-items: end;">
-        <div class="form-group" style="margin-bottom: 0;">
+        <div>
           <label for="status-identifier" class="form-label">രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ</label>
           <input
             type="text"
@@ -67,21 +455,21 @@
       <div id="status-result" class="mt-2 hidden" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- Course Overview & Outcomes -->
+    <!-- Overview & Target Audience -->
     <section class="grid-2">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">📘 കോഴ്സിനെക്കുറിച്ച് (Course Overview)</h2>
         </div>
-        <p class="mb-2">
+        <p class="mb-2 text-muted">
           ആധുനിക തൊഴിൽ മേഖലയിൽ ആവശ്യമായ അടിസ്ഥാന തത്വങ്ങൾ മുതൽ നൂതന സാങ്കേതിക വിദ്യകൾ വരെ ലളിതമായ മലയാളത്തിൽ വിശദീകരിക്കുന്ന സമഗ്രമായ പഠന പരിപാടിയാണിത്.
         </p>
-        <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem;">നിങ്ങൾ എന്തെല്ലാം പഠിക്കും:</h3>
-        <ul style="padding-left: 1.25rem; color: var(--text-muted);">
-          <li class="mb-1">അടിസ്ഥാന ആശയങ്ങളുടെ വ്യക്തമായ അവതരണവും പ്രായോഗിക ഉദാഹരണങ്ങളും.</li>
-          <li class="mb-1">ഓരോ ലെസണിനും ശേഷമുള്ള സ്വയം വിലയിരുത്തൽ ക്വിസുകൾ (Interactive Quizzes).</li>
-          <li class="mb-1">യഥാർത്ഥ പ്രോജക്റ്റുകളിൽ നേരിടുന്ന വെല്ലുവിളികളും അവയുടെ പരിഹാരങ്ങളും.</li>
-          <li class="mb-1">എപ്പോൾ വേണമെങ്കിലും എവിടെ നിന്നും പഠിക്കാവുന്ന ഫ്ലെക്സിബിൾ വീഡിയോ ക്ലാസുകൾ.</li>
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">പ്രധാന പഠന നേട്ടങ്ങൾ (Learning Outcomes):</h3>
+        <ul class="feature-list">
+          <li>അടിസ്ഥാന ആശയങ്ങളുടെ വ്യക്തമായ അവതരണവും പ്രായോഗിക ഉദാഹരണങ്ങളും.</li>
+          <li>ഓരോ ലെസണിനും ശേഷമുള്ള സ്വയം വിലയിരുത്തൽ ക്വിസുകൾ (Interactive Quizzes).</li>
+          <li>യഥാർത്ഥ പ്രോജക്റ്റുകളിൽ നേരിടുന്ന വെല്ലുവിളികളും അവയുടെ പരിഹാരങ്ങളും.</li>
+          <li>എപ്പോൾ വേണമെങ്കിലും മൊബൈലിലോ കമ്പ്യൂട്ടറിലോ പഠിക്കാവുന്ന HD വീഡിയോ ക്ലാസുകൾ.</li>
         </ul>
       </div>
 
@@ -89,19 +477,19 @@
         <div class="card-header">
           <h2 class="card-title">🎯 ആർക്കൊക്കെ ഈ കോഴ്സിൽ ചേരാം?</h2>
         </div>
-        <ul style="padding-left: 1.25rem; color: var(--text-muted); margin-bottom: 1.25rem;">
-          <li class="mb-1"><strong>വിദ്യാർത്ഥികൾ:</strong> പാഠ്യപദ്ധതിക്ക് പുറമെ പ്രായോഗിക നൈപുണ്യം നേടാൻ ആഗ്രഹിക്കുന്നവർ.</li>
-          <li class="mb-1"><strong>ഉദ്യോഗാർത്ഥികൾ:</strong> മികച്ച കരിയർ അവസരങ്ങൾക്കായി തയ്യാറെടുക്കുന്നവർ.</li>
-          <li class="mb-1"><strong>പ്രൊഫഷണലുകൾ:</strong> പുതിയ സാങ്കേതിക അറിവുകൾ സ്വായത്തമാക്കാൻ ആഗ്രഹിക്കുന്നവർ.</li>
-          <li class="mb-1"><strong>തുടക്കക്കാർ:</strong> മുൻപരിചയമില്ലാതെ ആദ്യം മുതൽ പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ഏതൊരാൾക്കും.</li>
+        <ul class="feature-list">
+          <li><strong>വിദ്യാർത്ഥികൾ:</strong> പാഠ്യപദ്ധതിക്ക് പുറമെ പ്രായോഗിക നൈപുണ്യം നേടാൻ ആഗ്രഹിക്കുന്നവർ.</li>
+          <li><strong>ഉദ്യോഗാർത്ഥികൾ:</strong> മികച്ച കരിയർ അവസരങ്ങൾക്കായി തയ്യാറെടുക്കുന്നവർ.</li>
+          <li><strong>പ്രൊഫഷണലുകൾ:</strong> പുതിയ സാങ്കേതിക അറിവുകൾ സ്വായത്തമാക്കാൻ ആഗ്രഹിക്കുന്നവർ.</li>
+          <li><strong>തുടക്കക്കാർ:</strong> മുൻപരിചയമില്ലാതെ ആദ്യം മുതൽ പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ഏതൊരാൾക്കും.</li>
         </ul>
-        <div class="alert alert-info" style="margin-bottom: 0;">
-          <strong>പ്രത്യേക ശ്രദ്ധയ്ക്ക്:</strong> രജിസ്ട്രേഷന് ശേഷം ടീം വെരിഫിക്കേഷൻ പൂർത്തിയായാലുടൻ കോഴ്സ് ആക്‌സസ് ലഭിക്കുന്നതാണ്.
+        <div class="alert alert-info">
+          <strong>പ്രത്യേക ശ്രദ്ധയ്ക്ക്:</strong> രജിസ്ട്രേഷന് ശേഷം ടീം വെരിഫിക്കേഷൻ (24 മണിക്കൂറിനുള്ളിൽ) പൂർത്തിയായാലുടൻ കോഴ്സ് ആക്‌സസ് ലഭിക്കുന്നതാണ്.
         </div>
       </div>
     </section>
 
-    <!-- Curriculum Preview (Metadata Only - No Video URLs or Quiz Answers Exposed) -->
+    <!-- Curriculum Preview (Metadata Only) -->
     <section class="card">
       <div class="card-header">
         <h2 class="card-title">📚 പാഠ്യപദ്ധതി വിവരണം (Curriculum Preview)</h2>
@@ -121,29 +509,33 @@
         <h2 class="card-title">💳 ഫീസ് വിവരങ്ങളും എൻറോൾമെന്റ് രീതികളും</h2>
       </div>
       <div class="grid-2">
-        <div style="border: 2px solid var(--primary); border-radius: var(--radius); padding: 1.35rem; background: var(--primary-light);">
-          <span class="badge badge-info mb-1">ഏറ്റവും ജനപ്രിയം</span>
-          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">പെയ്ഡ് കോഴ്സ് (Paid Track)</h3>
-          <p style="font-size: 1.85rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;">₹499 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ സമ്പൂർണ്ണ കോഴ്സ്</span></p>
-          <ul style="padding-left: 1.2rem; margin-bottom: 1.25rem; font-size: 0.95rem;">
-            <li class="mb-1">എല്ലാ HD വീഡിയോ ലെസണുകളിലേക്കും പൂർണ്ണ ആക്‌സസ്</li>
-            <li class="mb-1">ഓരോ ലെസണിനും ശേഷമുള്ള ക്വിസുകളും സ്കോർ വിലയിരുത്തലും</li>
-            <li class="mb-1">UPI QR വഴി എളുപ്പത്തിൽ പേയ്‌മെന്റ് നടത്താം</li>
-            <li class="mb-1">24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധനയ്ക്ക് ശേഷം ആക്റ്റിവേഷൻ</li>
-          </ul>
+        <div class="pricing-card featured">
+          <div>
+            <span class="badge badge-info mb-1">ഏറ്റവും ജനപ്രിയം</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">പെയ്ഡ് കോഴ്സ് (Paid Track)</h3>
+            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">₹499 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ സമ്പൂർണ്ണ കോഴ്സ്</span></p>
+            <ul class="feature-list">
+              <li>എല്ലാ HD വീഡിയോ ലെസണുകളിലേക്കും പൂർണ്ണ ആക്‌സസ്</li>
+              <li>ഓരോ ലെസണിനും ശേഷമുള്ള ക്വിസുകളും സ്കോർ വിലയിരുത്തലും</li>
+              <li>UPI QR വഴി എളുപ്പത്തിൽ പേയ്‌മെന്റ് നടത്താം</li>
+              <li>24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധനയ്ക്ക് ശേഷം ആക്റ്റിവേഷൻ</li>
+            </ul>
+          </div>
           <a href="signup.html?mode=paid" class="btn btn-primary" style="width: 100%;">പെയ്ഡ് കോഴ്സിൽ ചേരുക</a>
         </div>
 
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; background: #ffffff;">
-          <span class="badge badge-success mb-1">സ്കോളർഷിപ്പ് / സൗജന്യ ട്രാക്ക്</span>
-          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">ഫ്രീ കോഴ്സ് (Free Track)</h3>
-          <p style="font-size: 1.85rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem;">₹0 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ ഡോക്യുമെന്റ് വെരിഫിക്കേഷൻ</span></p>
-          <ul style="padding-left: 1.2rem; margin-bottom: 1.25rem; font-size: 0.95rem;">
-            <li class="mb-1">അർഹരായ വിദ്യാർത്ഥികൾക്ക് സൗജന്യ പഠന അവസരം</li>
-            <li class="mb-1">ആവശ്യമായ തിരിച്ചറിയൽ / യോഗ്യതാ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യണം</li>
-            <li class="mb-1">എല്ലാ വീഡിയോ ലെസണുകളും ക്വിസുകളും ലഭ്യമാകും</li>
-            <li class="mb-1">24 മണിക്കൂറിനുള്ളിൽ ടീം ഡോക്യുമെന്റ് പരിശോധിച്ച് ആക്റ്റീവ് ആക്കും</li>
-          </ul>
+        <div class="pricing-card">
+          <div>
+            <span class="badge badge-success mb-1">സ്കോളർഷിപ്പ് / സൗജന്യ ട്രാക്ക്</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">ഫ്രീ കോഴ്സ് (Free Track)</h3>
+            <p style="font-size: 2rem; font-weight: 800; color: var(--accent);">₹0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ ഡോക്യുമെന്റ് വെരിഫിക്കേഷൻ</span></p>
+            <ul class="feature-list">
+              <li>അർഹരായ വിദ്യാർത്ഥികൾക്ക് സൗജന്യ പഠന അവസരം</li>
+              <li>ആവശ്യമായ തിരിച്ചറിയൽ / യോഗ്യതാ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യണം</li>
+              <li>എല്ലാ വീഡിയോ ലെസണുകളും ക്വിസുകളും ലഭ്യമാകും</li>
+              <li>24 മണിക്കൂറിനുള്ളിൽ ടീം ഡോക്യുമെന്റ് പരിശോധിച്ച് ആക്റ്റീവ് ആക്കും</li>
+            </ul>
+          </div>
           <a href="signup.html?mode=free" class="btn btn-secondary" style="width: 100%;">ഫ്രീ കോഴ്സിന് അപേക്ഷിക്കുക</a>
         </div>
       </div>
@@ -151,7 +543,7 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. | <a href="controller.html" style="color: var(--primary);">കൺട്രോളർ ലോഗിൻ</a></p>
+    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. | <a href="controller.html" style="color: var(--primary-vibrant); font-weight: 600;">കൺട്രോളർ ലോഗിൻ</a></p>
   </footer>
 
   <script type="module">
@@ -167,23 +559,22 @@
     const statusBtn = document.getElementById("status-check-btn");
     const statusResult = document.getElementById("status-result");
 
-    // Load lightweight curriculum preview (only title, order, duration - no video URLs)
     async function loadCurriculumPreview() {
       try {
         const lessons = await fetchLessonsMetadata();
+        curriculumContainer.innerHTML = "";
+
         if (!lessons.length) {
           lessonCountBadge.textContent = "1 പ്രാരംഭ ലെസൺ";
-          curriculumContainer.innerHTML = "";
           const fallbackDiv = document.createElement("div");
-          fallbackDiv.className = "lesson-item";
-          fallbackDiv.style.cursor = "default";
+          fallbackDiv.className = "curriculum-item";
 
           const left = document.createElement("div");
           const title = document.createElement("strong");
           title.textContent = "ലെസൺ 1: കോഴ്സ് ആമുഖവും അടിസ്ഥാന പാഠങ്ങളും";
           const sub = document.createElement("div");
           sub.className = "text-muted";
-          sub.style.fontSize = "0.86rem";
+          sub.style.fontSize = "0.88rem";
           sub.textContent = "ദൈർഘ്യം: 15 മിനിറ്റ് • വീഡിയോ & ക്വിസ്";
           left.append(title, sub);
 
@@ -197,15 +588,12 @@
         }
 
         lessonCountBadge.textContent = `ആകെ ${lessons.length} ലെസണുകൾ`;
-        curriculumContainer.innerHTML = "";
-
         const list = document.createElement("div");
-        list.className = "lesson-list";
+        list.className = "curriculum-list";
 
         lessons.forEach((lesson) => {
           const item = document.createElement("div");
-          item.className = "lesson-item";
-          item.style.cursor = "default";
+          item.className = "curriculum-item";
 
           const infoDiv = document.createElement("div");
           const titleEl = document.createElement("strong");
@@ -213,7 +601,7 @@
 
           const metaEl = document.createElement("div");
           metaEl.className = "text-muted";
-          metaEl.style.fontSize = "0.86rem";
+          metaEl.style.fontSize = "0.88rem";
           metaEl.textContent = `ദൈർഘ്യം: ${lesson.duration}${lesson.hasQuiz ? " • ലെസൺ ക്വിസ് ഉൾപ്പെടുന്നു" : ""}`;
 
           infoDiv.append(titleEl, metaEl);
@@ -238,7 +626,6 @@
       }
     }
 
-    // Status Check Handler
     statusForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const identifier = statusInput.value.trim();
