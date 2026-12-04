@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>കൺട്രോളർ അഡ്മിൻ ഡാഷ്‌ബോർഡ് | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
+      <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
+        <a href="index.html" class="nav-link">ഹോം & വിവരങ്ങൾ</a>
+        <a href="signup.html" class="nav-link">രജിസ്റ്റർ ചെയ്യുക</a>
+        <a href="course.html" class="nav-link">കോഴ്സ് പേജ്</a>
+        <a href="controller.html" class="nav-link active">കൺട്രോളർ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CONTROLLER PASSWORD GATE -->
+    <section id="controller-login-card" class="card" style="max-width: 480px; margin: 2rem auto;">
+      <div class="card-header">
+        <h1 class="card-title">🛡️ കൺട്രോളർ അഡ്മിൻ ലോഗിൻ</h1>
+      </div>
+      <p class="text-muted mb-2">
+        കൺട്രോളർ ഡാഷ്‌ബോർഡിൽ പ്രവേശിക്കുന്നതിനായി അഡ്മിൻ പാസ്‌വേഡ് നൽകുക.
+      </p>
+      <form id="controller-login-form">
+        <div class="form-group">
+          <label for="controller-password" class="form-label">കൺട്രോളർ പാസ്‌വേഡ്</label>
+          <input
+            type="password"
+            id="controller-password"
+            class="form-control"
+            placeholder="പാസ്‌വേഡ് നൽകുക"
+            required
+          />
+        </div>
+        <div id="login-error-alert" class="alert alert-danger hidden" role="alert">
+          തെറ്റായ പാസ്‌വേഡ് ആണ് നൽകിയത്. ദയവായി ശരിയായ പാസ്‌വേഡ് നൽകി വീണ്ടും ശ്രമിക്കുക.
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          ഡാഷ്‌ബോർഡ് തുറക്കുക
+        </button>
+      </form>
+    </section>
+
+    <!-- UNLOCKED CONTROLLER WORKSPACE -->
+    <section id="controller-workspace" class="hidden">
+      <div class="card" style="padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <strong style="font-size: 1.1rem;">⚙️ കൺട്രോളർ മാനേജ്‌മെന്റ് പാനൽ</strong>
+          <span class="badge badge-success" style="margin-left: 0.5rem;">അഡ്മിൻ സെഷൻ സജീവം</span>
+        </div>
+        <button type="button" id="controller-logout-btn" class="btn btn-danger btn-sm">
+          🔒 ലോക്ക് / ലോഗൗട്ട്
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-enrollments">
+          👥 വിദ്യാർത്ഥി എൻറോൾമെന്റുകൾ
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-lessons">
+          🎬 ലെസൺ മാനേജ്‌മെന്റ്
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-quizzes">
+          ❓ ക്വിസ് മാനേജ്‌മെന്റ്
+        </button>
+      </div>
+
+      <!-- TAB 1: ENROLLMENTS MANAGEMENT -->
+      <div id="tab-enrollments" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകളും വെരിഫിക്കേഷനും</h2>
+            <button type="button" id="refresh-enrollments-btn" class="btn btn-outline btn-sm">
+              🔄 പുതുക്കുക
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>പേര് & കോൺടാക്റ്റ്</th>
+                  <th>രീതി (Mode)</th>
+                  <th>തെളിവ് / ഡോക്യുമെന്റ്</th>
+                  <th>തീയതി</th>
+                  <th>നിലവിലെ അവസ്ഥ</th>
+                  <th>നടപടികൾ</th>
+                </tr>
+              </thead>
+              <tbody id="enrollments-tbody">
+                <tr>
+                  <td colspan="6" class="text-muted">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LESSONS MANAGEMENT -->
+      <div id="tab-lessons" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="lesson-form-heading">➕ പുതിയ ലെസൺ ചേർക്കുക</h2>
+              <button type="button" id="reset-lesson-form-btn" class="btn btn-outline btn-sm hidden">
+                റദ്ദാക്കുക
+              </button>
+            </div>
+            <form id="lesson-form">
+              <input type="hidden" id="edit-lesson-id" value="" />
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="lesson-order" class="form-label">ലെസൺ ക്രമം (നമ്പർ) *</label>
+                  <input type="number" id="lesson-order" class="form-control" min="1" value="1" required />
+                </div>
+                <div class="form-group">
+                  <label for="lesson-duration" class="form-label">ദൈർഘ്യം (Duration)</label>
+                  <input type="text" id="lesson-duration" class="form-control" placeholder="ഉദാ: 15 മിനിറ്റ്" value="15 മിനിറ്റ്" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="lesson-title" class="form-label">ലെസൺ തലക്കെട്ട് (Title) *</label>
+                <input type="text" id="lesson-title" class="form-control" placeholder="ഉദാ: കോഴ്സ് ആമുഖവും അടിസ്ഥാന പാഠങ്ങളും" required />
+              </div>
+
+              <div class="form-group">
+                <label for="lesson-video-url" class="form-label">വീഡിയോ ലിങ്ക് (MP4 / Direct Video URL) *</label>
+                <input type="url" id="lesson-video-url" class="form-control" placeholder="https://..." required />
+                <button type="button" id="fill-starter-video-btn" class="btn btn-outline btn-sm mt-1">
+                  ⚡ സ്റ്റാർട്ടർ വീഡിയോ ലിങ്ക് (cls001/first.mp4) ചേർക്കുക
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="lesson-description" class="form-label">ലെസൺ വിവരണം (Description & Notes) *</label>
+                <textarea id="lesson-description" class="form-control" placeholder="ഈ ലെസണിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്ന പ്രധാന ആശയങ്ങൾ ഇവിടെ എഴുതുക..." required></textarea>
+              </div>
+
+              <button type="submit" id="save-lesson-btn" class="btn btn-primary" style="width: 100%;">
+                ലെസൺ സേവ് ചെയ്യുക
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📚 നിലവിലുള്ള ലെസണുകൾ</h2>
+              <button type="button" id="refresh-lessons-btn" class="btn btn-outline btn-sm">🔄 പുതുക്കുക</button>
+            </div>
+            <div id="controller-lessons-list">
+              <p class="text-muted">ലെസണുകൾ ലോഡ് ചെയ്യുന്നു...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUIZZES MANAGEMENT -->
+      <div id="tab-quizzes" class="tab-panel hidden">
+        <div class="card" style="max-width: 820px;">
+          <div class="card-header">
+            <h2 class="card-title">❓ ലെസൺ ക്വിസ് തയ്യാറാക്കുക / എഡിറ്റ് ചെയ്യുക</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="quiz-target-lesson" class="form-label">ക്വിസ് ചേർക്കേണ്ട ലെസൺ തിരഞ്ഞെടുക്കുക *</label>
+            <select id="quiz-target-lesson" class="form-control">
+              <option value="">-- ആദ്യം ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക --</option>
+            </select>
+          </div>
+
+          <div id="quiz-builder-area" class="hidden">
+            <div id="quiz-questions-builder-list"></div>
+
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+              <button type="button" id="add-question-block-btn" class="btn btn-outline">
+                ➕ പുതിയ ചോദ്യം ചേർക്കുക
+              </button>
+              <button type="button" id="save-quiz-btn" class="btn btn-primary">
+                💾 ക്വിസ് Firestore-ലേക്ക് സേവ് ചെയ്യുക
+              </button>
+              <button type="button" id="delete-quiz-btn" class="btn btn-danger">
+                🗑️ ഈ ലെസണിന്റെ ക്വിസ് നീക്കം ചെയ്യുക
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി • അഡ്മിൻ കൺട്രോളർ പാനൽ</p>
+  </footer>
+
+  <script type="module">
+    import {
+      db,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp,
+      STARTER_VIDEO_URL,
+      formatMalayalamDate,
+      fetchQuizForLesson,
+      showToast
+    } from "./db-helpers.js";
+
+    const loginCard = document.getElementById("controller-login-card");
+    const loginForm = document.getElementById("controller-login-form");
+    const passwordInput = document.getElementById("controller-password");
+    const loginErrorAlert = document.getElementById("login-error-alert");
+    const workspace = document.getElementById("controller-workspace");
+    const logoutBtn = document.getElementById("controller-logout-btn");
+
+    // Password Gate ("controller")
+    function unlockController() {
+      sessionStorage.setItem("controller_authenticated", "true");
+      loginCard.classList.add("hidden");
+      workspace.classList.remove("hidden");
+      loadAllControllerData();
+    }
+
+    if (sessionStorage.getItem("controller_authenticated") === "true") {
+      unlockController();
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passwordInput.value === "controller") {
+        loginErrorAlert.classList.add("hidden");
+        passwordInput.value = "";
+        unlockController();
+        showToast("കൺട്രോളർ പാനലിലേക്ക് സ്വാഗതം!");
+      } else {
+        loginErrorAlert.classList.remove("hidden");
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("controller_authenticated");
+      workspace.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+      showToast("കൺട്രോളർ സെഷൻ ലോക്ക് ചെയ്തു.");
+    });
+
+    // Tab Navigation
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    // ==========================================
+    // 1. STUDENT ENROLLMENTS MANAGEMENT
+    // ==========================================
+    const enrollmentsTbody = document.getElementById("enrollments-tbody");
+    document.getElementById("refresh-enrollments-btn").addEventListener("click", loadEnrollments);
+
+    async function loadEnrollments() {
+      enrollmentsTbody.innerHTML = "";
+      const loadingRow = document.createElement("tr");
+      const loadingTd = document.createElement("td");
+      loadingTd.colSpan = 6;
+      loadingTd.className = "text-muted";
+      loadingTd.textContent = "വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
+      loadingRow.appendChild(loadingTd);
+      enrollmentsTbody.appendChild(loadingRow);
+
+      try {
+        const q = query(collection(db, "enrollments"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        enrollmentsTbody.innerHTML = "";
+
+        if (snap.empty) {
+          const emptyRow = document.createElement("tr");
+          const emptyTd = document.createElement("td");
+          emptyTd.colSpan = 6;
+          emptyTd.className = "text-muted";
+          emptyTd.textContent = "ഇതുവരെ വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകൾ ഒന്നും ലഭിച്ചിട്ടില്ല.";
+          emptyRow.appendChild(emptyTd);
+          enrollmentsTbody.appendChild(emptyRow);
+          return;
+        }
+
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          const id = docSnap.id;
+          const tr = document.createElement("tr");
+
+          // Col 1: Name & Contact
+          const tdUser = document.createElement("td");
+          const nameStrong = document.createElement("strong");
+          nameStrong.textContent = data.fullName || "പേരില്ല";
+          const emailDiv = document.createElement("div");
+          emailDiv.style.fontSize = "0.85rem";
+          emailDiv.textContent = data.email || "";
+          const phoneDiv = document.createElement("div");
+          phoneDiv.style.fontSize = "0.85rem";
+          phoneDiv.className = "text-muted";
+          phoneDiv.textContent = `ഫോൺ: ${data.phone || ""}`;
+          tdUser.append(nameStrong, emailDiv, phoneDiv);
+
+          // Col 2: Mode
+          const tdMode = document.createElement("td");
+          const modeBadge = document.createElement("span");
+          if (data.mode === "paid") {
+            modeBadge.className = "badge badge-info";
+            modeBadge.textContent = "പെയ്ഡ് (Paid)";
+          } else {
+            modeBadge.className = "badge badge-success";
+            modeBadge.textContent = "ഫ്രീ (Free)";
+          }
+          tdMode.appendChild(modeBadge);
+
+          // Col 3: Proof / Document
+          const tdProof = document.createElement("td");
+          if (data.mode === "paid") {
+            if (data.upiReference) {
+              const refP = document.createElement("div");
+              refP.style.fontSize = "0.85rem";
+              refP.textContent = `UTR: ${data.upiReference}`;
+              tdProof.appendChild(refP);
+            }
+            if (data.proofDataUrl) {
+              const viewLink = document.createElement("a");
+              viewLink.href = data.proofDataUrl;
+              viewLink.download = data.proofFileName || "payment_proof.jpg";
+              viewLink.target = "_blank";
+              viewLink.className = "btn btn-outline btn-sm mt-1";
+              viewLink.textContent = "🖼️ സ്ക്രീൻഷോട്ട് കാണുക";
+              tdProof.appendChild(viewLink);
+            }
+            if (!data.upiReference && !data.proofDataUrl) {
+              tdProof.textContent = "തെളിവ് ലഭ്യമല്ല";
+            }
+          } else {
+            if (data.documentDataUrl) {
+              const docLink = document.createElement("a");
+              docLink.href = data.documentDataUrl;
+              docLink.download = data.documentFileName || "student_document";
+              docLink.target = "_blank";
+              docLink.className = "btn btn-outline btn-sm";
+              docLink.textContent = `📄 ${data.documentFileName || "ഡോക്യുമെന്റ് കാണുക"}`;
+              tdProof.appendChild(docLink);
+            } else {
+              tdProof.textContent = "ഡോക്യുമെന്റ് ഇല്ല";
+            }
+          }
+
+          // Col 4: Date
+          const tdDate = document.createElement("td");
+          tdDate.style.fontSize = "0.84rem";
+          tdDate.textContent = formatMalayalamDate(data.createdAt);
+
+          // Col 5: Status
+          const tdStatus = document.createElement("td");
+          const stBadge = document.createElement("span");
+          if (data.status === "active") {
+            stBadge.className = "badge badge-success";
+            stBadge.textContent = "ആക്റ്റീവ് (Active)";
+          } else {
+            stBadge.className = "badge badge-warning";
+            stBadge.textContent = "പരിശോധനയിൽ (Pending)";
+          }
+          tdStatus.appendChild(stBadge);
+
+          // Col 6: Actions
+          const tdActions = document.createElement("td");
+          tdActions.style.display = "flex";
+          tdActions.style.gap = "0.45rem";
+          tdActions.style.flexWrap = "wrap";
+
+          if (data.status !== "active") {
+            const approveBtn = document.createElement("button");
+            approveBtn.type = "button";
+            approveBtn.className = "btn btn-secondary btn-sm";
+            approveBtn.textContent = "✓ ആക്റ്റീവ് ആക്കുക";
+            approveBtn.addEventListener("click", () => updateEnrollmentStatus(id, "active"));
+            tdActions.appendChild(approveBtn);
+          } else {
+            const pendingBtn = document.createElement("button");
+            pendingBtn.type = "button";
+            pendingBtn.className = "btn btn-outline btn-sm";
+            pendingBtn.textContent = "⏸ പെൻഡിംഗ് ആക്കുക";
+            pendingBtn.addEventListener("click", () => updateEnrollmentStatus(id, "pending_review"));
+            tdActions.appendChild(pendingBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "നീക്കം ചെയ്യുക";
+          delBtn.addEventListener("click", () => deleteEnrollmentRecord(id, data.fullName));
+          tdActions.appendChild(delBtn);
+
+          tr.append(tdUser, tdMode, tdProof, tdDate, tdStatus, tdActions);
+          enrollmentsTbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error("Load enrollments error:", err);
+        enrollmentsTbody.innerHTML = "";
+        const errRow = document.createElement("tr");
+        const errTd = document.createElement("td");
+        errTd.colSpan = 6;
+        errTd.style.color = "var(--danger)";
+        errTd.textContent = "വിദ്യാർത്ഥി വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.";
+        errRow.appendChild(errTd);
+        enrollmentsTbody.appendChild(errRow);
+      }
+    }
+
+    async function updateEnrollmentStatus(docId, newStatus) {
+      try {
+        await updateDoc(doc(db, "enrollments", docId), {
+          status: newStatus,
+          reviewedAt: serverTimestamp()
+        });
+        showToast(
+          newStatus === "active"
+            ? "വിദ്യാർത്ഥിയുടെ കോഴ്സ് അക്കൗണ്ട് ആക്റ്റീവ് ആക്കി!"
+            : "അവസ്ഥ Pending Review ആയി മാറ്റി."
+        );
+        await loadEnrollments();
+      } catch (err) {
+        console.error("Status update error:", err);
+        showToast("അവസ്ഥ മാറ്റുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      }
+    }
+
+    async function deleteEnrollmentRecord(docId, name) {
+      if (!confirm(`"${name}" എന്ന വിദ്യാർത്ഥിയുടെ രജിസ്ട്രേഷൻ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`)) return;
+      try {
+        await deleteDoc(doc(db, "enrollments", docId));
+        showToast("രജിസ്ട്രേഷൻ നീക്കം ചെയ്തു.");
+        await loadEnrollments();
+      } catch (err) {
+        console.error("Delete enrollment error:", err);
+        showToast("നീക്കം ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      }
+    }
+
+    // ==========================================
+    // 2. LESSONS MANAGEMENT (ADD / EDIT / DELETE)
+    // ==========================================
+    const lessonForm = document.getElementById("lesson-form");
+    const lessonFormHeading = document.getElementById("lesson-form-heading");
+    const editLessonIdInput = document.getElementById("edit-lesson-id");
+    const resetLessonFormBtn = document.getElementById("reset-lesson-form-btn");
+    const fillStarterVideoBtn = document.getElementById("fill-starter-video-btn");
+    const controllerLessonsList = document.getElementById("controller-lessons-list");
+    const quizTargetLessonSelect = document.getElementById("quiz-target-lesson");
+
+    document.getElementById("refresh-lessons-btn").addEventListener("click", loadControllerLessons);
+
+    fillStarterVideoBtn.addEventListener("click", () => {
+      document.getElementById("lesson-video-url").value = STARTER_VIDEO_URL;
+      showToast("സ്റ്റാർട്ടർ വീഡിയോ ലിങ്ക് ചേർത്തു!");
+    });
+
+    resetLessonFormBtn.addEventListener("click", resetLessonForm);
+
+    function resetLessonForm() {
+      editLessonIdInput.value = "";
+      lessonForm.reset();
+      document.getElementById("lesson-order").value = "1";
+      document.getElementById("lesson-duration").value = "15 മിനിറ്റ്";
+      lessonFormHeading.textContent = "➕ പുതിയ ലെസൺ ചേർക്കുക";
+      resetLessonFormBtn.classList.add("hidden");
+    }
+
+    lessonForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("save-lesson-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "സേവ് ചെയ്യുന്നു...";
+
+      const lessonId = editLessonIdInput.value.trim();
+      const payload = {
+        order: Number(document.getElementById("lesson-order").value) || 1,
+        duration: document.getElementById("lesson-duration").value.trim() || "15 മിനിറ്റ്",
+        title: document.getElementById("lesson-title").value.trim(),
+        videoUrl: document.getElementById("lesson-video-url").value.trim(),
+        description: document.getElementById("lesson-description").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (lessonId) {
+          await updateDoc(doc(db, "lessons", lessonId), payload);
+          showToast("ലെസൺ വിവരങ്ങൾ വിജയകരമായി പുതുക്കി!");
+        } else {
+          payload.createdAt = serverTimestamp();
+          payload.hasQuiz = false;
+          await addDoc(collection(db, "lessons"), payload);
+          showToast("പുതിയ ലെസൺ വിജയകരമായി ചേർത്തു!");
+        }
+        resetLessonForm();
+        await loadControllerLessons();
+      } catch (err) {
+        console.error("Save lesson error:", err);
+        showToast("ലെസൺ സേവ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "ലെസൺ സേവ് ചെയ്യുക";
+      }
+    });
+
+    async function loadControllerLessons() {
+      controllerLessonsList.innerHTML = "";
+      const p = document.createElement("p");
+      p.className = "text-muted";
+      p.textContent = "ലെസണുകൾ ലോഡ് ചെയ്യുന്നു...";
+      controllerLessonsList.appendChild(p);
+
+      try {
+        const q = query(collection(db, "lessons"), orderBy("order", "asc"));
+        const snap = await getDocs(q);
+        controllerLessonsList.innerHTML = "";
+
+        // Also update Quiz target lesson dropdown
+        const prevSelectedLesson = quizTargetLessonSelect.value;
+        quizTargetLessonSelect.innerHTML = '<option value="">-- ആദ്യം ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക --</option>';
+
+        if (snap.empty) {
+          const emptyMsg = document.createElement("p");
+          emptyMsg.className = "text-muted";
+          emptyMsg.textContent = "ഇതുവരെ ലെസണുകൾ ഒന്നും ചേർത്തിട്ടില്ല. ഇടതുവശത്തെ ഫോം ഉപയോഗിച്ച് ആദ്യ ലെസൺ ചേർക്കുക.";
+          controllerLessonsList.appendChild(emptyMsg);
+          return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "lesson-list";
+
+        snap.forEach((docSnap) => {
+          const lesson = { id: docSnap.id, ...docSnap.data() };
+
+          // Add to quiz dropdown
+          const opt = document.createElement("option");
+          opt.value = lesson.id;
+          opt.textContent = `ലെസൺ ${lesson.order}: ${lesson.title}`;
+          quizTargetLessonSelect.appendChild(opt);
+
+          // Render lesson management item
+          const item = document.createElement("div");
+          item.className = "lesson-item";
+          item.style.cursor = "default";
+          item.style.flexDirection = "column";
+          item.style.alignItems = "stretch";
+
+          const topRow = document.createElement("div");
+          topRow.style.display = "flex";
+          topRow.style.justifyContent = "space-between";
+          topRow.style.alignItems = "center";
+          topRow.style.gap = "0.5rem";
+
+          const titleStrong = document.createElement("strong");
+          titleStrong.textContent = `${lesson.order}. ${lesson.title}`;
+
+          const badge = document.createElement("span");
+          badge.className = lesson.hasQuiz ? "badge badge-success" : "badge badge-info";
+          badge.textContent = lesson.hasQuiz ? "ക്വിസ് ഉണ്ട്" : lesson.duration || "15 മിനിറ്റ്";
+
+          topRow.append(titleStrong, badge);
+
+          const urlSmall = document.createElement("div");
+          urlSmall.className = "text-muted";
+          urlSmall.style.fontSize = "0.8rem";
+          urlSmall.style.wordBreak = "break-all";
+          urlSmall.textContent = `വീഡിയോ: ${lesson.videoUrl}`;
+
+          const btnRow = document.createElement("div");
+          btnRow.style.display = "flex";
+          btnRow.style.gap = "0.5rem";
+          btnRow.style.marginTop = "0.5rem";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-outline btn-sm";
+          editBtn.textContent = "✏️ എഡിറ്റ്";
+          editBtn.addEventListener("click", () => {
+            editLessonIdInput.value = lesson.id;
+            document.getElementById("lesson-order").value = lesson.order || 1;
+            document.getElementById("lesson-duration").value = lesson.duration || "15 മിനിറ്റ്";
+            document.getElementById("lesson-title").value = lesson.title || "";
+            document.getElementById("lesson-video-url").value = lesson.videoUrl || "";
+            document.getElementById("lesson-description").value = lesson.description || "";
+            lessonFormHeading.textContent = `✏️ ലെസൺ എഡിറ്റ് ചെയ്യുക (#${lesson.order})`;
+            resetLessonFormBtn.classList.remove("hidden");
+            lessonForm.scrollIntoView({ behavior: "smooth" });
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "🗑️ നീക്കം ചെയ്യുക";
+          delBtn.addEventListener("click", async () => {
+            if (!confirm(`"${lesson.title}" എന്ന ലെസൺ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`)) return;
+            try {
+              await deleteDoc(doc(db, "lessons", lesson.id));
+              showToast("ലെസൺ നീക്കം ചെയ്തു.");
+              await loadControllerLessons();
+            } catch (err) {
+              console.error("Delete lesson error:", err);
+              showToast("ലെസൺ നീക്കം ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+            }
+          });
+
+          btnRow.append(editBtn, delBtn);
+          item.append(topRow, urlSmall, btnRow);
+          list.appendChild(item);
+        });
+
+        controllerLessonsList.appendChild(list);
+
+        if (prevSelectedLesson) {
+          quizTargetLessonSelect.value = prevSelectedLesson;
+        }
+      } catch (err) {
+        console.error("Load lessons error:", err);
+        controllerLessonsList.innerHTML = "";
+        const errP = document.createElement("p");
+        errP.style.color = "var(--danger)";
+        errP.textContent = "ലെസണുകൾ ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.";
+        controllerLessonsList.appendChild(errP);
+      }
+    }
+
+    // ==========================================
+    // 3. QUIZZES MANAGEMENT (ADD / EDIT / DELETE)
+    // ==========================================
+    const quizBuilderArea = document.getElementById("quiz-builder-area");
+    const questionsBuilderList = document.getElementById("quiz-questions-builder-list");
+    const addQuestionBlockBtn = document.getElementById("add-question-block-btn");
+    const saveQuizBtn = document.getElementById("save-quiz-btn");
+    const deleteQuizBtn = document.getElementById("delete-quiz-btn");
+
+    function createQuestionEditorBlock(qData = null) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "quiz-question-card question-editor-block";
+
+      const headerRow = document.createElement("div");
+      headerRow.style.display = "flex";
+      headerRow.style.justifyContent = "space-between";
+      headerRow.style.alignItems = "center";
+      headerRow.style.marginBottom = "0.6rem";
+
+      const label = document.createElement("strong");
+      label.textContent = "ചോദ്യം (Question)";
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn btn-danger btn-sm";
+      removeBtn.textContent = "ചോദ്യം ഒഴിവാക്കുക";
+      removeBtn.addEventListener("click", () => wrapper.remove());
+
+      headerRow.append(label, removeBtn);
+
+      const qInput = document.createElement("input");
+      qInput.type = "text";
+      qInput.className = "form-control q-text-input mb-1";
+      qInput.placeholder = "ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യുക...";
+      qInput.value = qData?.question || "";
+
+      const optionsGrid = document.createElement("div");
+      optionsGrid.className = "grid-2";
+
+      const optInputs = [];
+      for (let i = 0; i < 4; i++) {
+        const fg = document.createElement("div");
+        fg.className = "form-group";
+        fg.style.marginBottom = "0.5rem";
+
+        const optLbl = document.createElement("label");
+        optLbl.className = "form-label";
+        optLbl.style.fontSize = "0.85rem";
+        optLbl.textContent = `ഓപ്ഷൻ ${i + 1}`;
+
+        const optIn = document.createElement("input");
+        optIn.type = "text";
+        optIn.className = "form-control q-opt-input";
+        optIn.placeholder = `ഓപ്ഷൻ ${i + 1} നൽകുക`;
+        optIn.value = qData?.options?.[i] || "";
+
+        optInputs.push(optIn);
+        fg.append(optLbl, optIn);
+        optionsGrid.appendChild(fg);
+      }
+
+      const bottomGrid = document.createElement("div");
+      bottomGrid.className = "grid-2 mt-1";
+
+      const correctFg = document.createElement("div");
+      correctFg.className = "form-group";
+      correctFg.style.marginBottom = "0";
+      const correctLbl = document.createElement("label");
+      correctLbl.className = "form-label";
+      correctLbl.textContent = "ശരിയുത്തരം തിരഞ്ഞെടുക്കുക (Correct Answer)";
+
+      const correctSelect = document.createElement("select");
+      correctSelect.className = "form-control q-correct-select";
+      for (let i = 0; i < 4; i++) {
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = `ഓപ്ഷൻ ${i + 1}`;
+        correctSelect.appendChild(o);
+      }
+      correctSelect.value = String(qData?.correctIndex ?? 0);
+      correctFg.append(correctLbl, correctSelect);
+
+      const expFg = document.createElement("div");
+      expFg.className = "form-group";
+      expFg.style.marginBottom = "0";
+      const expLbl = document.createElement("label");
+      expLbl.className = "form-label";
+      expLbl.textContent = "വിശദീകരണം (ഓപ്ഷണൽ)";
+      const expInput = document.createElement("input");
+      expInput.type = "text";
+      expInput.className = "form-control q-exp-input";
+      expInput.placeholder = "ഉത്തരത്തിനുള്ള ചെറിയ വിശദീകരണം";
+      expInput.value = qData?.explanation || "";
+      expFg.append(expLbl, expInput);
+
+      bottomGrid.append(correctFg, expFg);
+      wrapper.append(headerRow, qInput, optionsGrid, bottomGrid);
+      return wrapper;
+    }
+
+    quizTargetLessonSelect.addEventListener("change", async () => {
+      const lessonId = quizTargetLessonSelect.value;
+      if (!lessonId) {
+        quizBuilderArea.classList.add("hidden");
+        return;
+      }
+
+      quizBuilderArea.classList.remove("hidden");
+      questionsBuilderList.innerHTML = "";
+      const loadingP = document.createElement("p");
+      loadingP.className = "text-muted";
+      loadingP.textContent = "നിലവിലുള്ള ക്വിസ് പരിശോധിക്കുന്നു...";
+      questionsBuilderList.appendChild(loadingP);
+
+      try {
+        const existingQuiz = await fetchQuizForLesson(lessonId);
+        questionsBuilderList.innerHTML = "";
+        if (existingQuiz && Array.isArray(existingQuiz.questions) && existingQuiz.questions.length > 0) {
+          existingQuiz.questions.forEach((qItem) => {
+            questionsBuilderList.appendChild(createQuestionEditorBlock(qItem));
+          });
+        } else {
+          questionsBuilderList.appendChild(createQuestionEditorBlock());
+        }
+      } catch (err) {
+        console.error("Load quiz for editor error:", err);
+        questionsBuilderList.innerHTML = "";
+        questionsBuilderList.appendChild(createQuestionEditorBlock());
+      }
+    });
+
+    addQuestionBlockBtn.addEventListener("click", () => {
+      questionsBuilderList.appendChild(createQuestionEditorBlock());
+    });
+
+    saveQuizBtn.addEventListener("click", async () => {
+      const lessonId = quizTargetLessonSelect.value;
+      if (!lessonId) {
+        showToast("ദയവായി ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക.");
+        return;
+      }
+
+      const blocks = questionsBuilderList.querySelectorAll(".question-editor-block");
+      const questions = [];
+
+      for (const block of blocks) {
+        const qText = block.querySelector(".q-text-input").value.trim();
+        const optInputs = block.querySelectorAll(".q-opt-input");
+        const options = Array.from(optInputs).map((inp) => inp.value.trim());
+        const correctIndex = Number(block.querySelector(".q-correct-select").value);
+        const explanation = block.querySelector(".q-exp-input").value.trim();
+
+        if (!qText || options.some((o) => !o)) {
+          showToast("എല്ലാ ചോദ്യങ്ങളും 4 ഓപ്ഷനുകളും പൂർണ്ണമായി പൂരിപ്പിക്കുക.");
+          return;
+        }
+
+        questions.push({
+          question: qText,
+          options,
+          correctIndex,
+          explanation
+        });
+      }
+
+      if (questions.length === 0) {
+        showToast("കുറഞ്ഞത് ഒരു ചോദ്യമെങ്കിലും ചേർക്കുക.");
+        return;
+      }
+
+      saveQuizBtn.disabled = true;
+      saveQuizBtn.textContent = "സേവ് ചെയ്യുന്നു...";
+
+      try {
+        await setDoc(doc(db, "quizzes", `quiz_${lessonId}`), {
+          lessonId,
+          questions,
+          updatedAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "lessons", lessonId), {
+          hasQuiz: true
+        });
+
+        showToast("ക്വിസ് വിജയകരമായി Firestore-ലേക്ക് സേവ് ചെയ്തു!");
+        await loadControllerLessons();
+      } catch (err) {
+        console.error("Save quiz error:", err);
+        showToast("ക്വിസ് സേവ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      } finally {
+        saveQuizBtn.disabled = false;
+        saveQuizBtn.textContent = "💾 ക്വിസ് Firestore-ലേക്ക് സേവ് ചെയ്യുക";
+      }
+    });
+
+    deleteQuizBtn.addEventListener("click", async () => {
+      const lessonId = quizTargetLessonSelect.value;
+      if (!lessonId) return;
+      if (!confirm("ഈ ലെസണിന്റെ ക്വിസ് പൂർണ്ണമായും നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) return;
+
+      try {
+        await deleteDoc(doc(db, "quizzes", `quiz_${lessonId}`));
+        await updateDoc(doc(db, "lessons", lessonId), {
+          hasQuiz: false
+        });
+        questionsBuilderList.innerHTML = "";
+        questionsBuilderList.appendChild(createQuestionEditorBlock());
+        showToast("ക്വിസ് നീക്കം ചെയ്തു.");
+        await loadControllerLessons();
+      } catch (err) {
+        console.error("Delete quiz error:", err);
+        showToast("ക്വിസ് നീക്കം ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      }
+    });
+
+    async function loadAllControllerData() {
+      await Promise.all([loadEnrollments(), loadControllerLessons()]);
+    }
+  </script>
+</body>
+</html>
