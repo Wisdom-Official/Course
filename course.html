@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>കോഴ്സ് ലേണിംഗ് പ്ലെയർ | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
+      <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
+        <a href="index.html" class="nav-link">ഹോം & വിവരങ്ങൾ</a>
+        <a href="signup.html" class="nav-link">രജിസ്റ്റർ ചെയ്യുക</a>
+        <a href="course.html" class="nav-link active">കോഴ്സ് പേജ്</a>
+        <a href="controller.html" class="nav-link">കൺട്രോളർ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ENROLLMENT ACCESS GATE -->
+    <section id="access-gate-section" class="card" style="max-width: 620px; margin: 1.5rem auto;">
+      <div class="card-header">
+        <h1 class="card-title">🔐 വിദ്യാർത്ഥി പ്രവേശന പരിശോധന</h1>
+        <span class="badge badge-info">Firestore ആക്‌സസ് ഗേറ്റ്</span>
+      </div>
+      <p class="text-muted mb-2">
+        കോഴ്സ് വീഡിയോകളും ക്വിസുകളും കാണുന്നതിനായി നിങ്ങൾ രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ നൽകുക.
+      </p>
+
+      <form id="gate-form">
+        <div class="form-group">
+          <label for="gate-identifier" class="form-label">ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ</label>
+          <input
+            type="text"
+            id="gate-identifier"
+            class="form-control"
+            placeholder="ഉദാ: student@example.com അല്ലെങ്കിൽ 9876543210"
+            required
+          />
+        </div>
+        <button type="submit" id="gate-verify-btn" class="btn btn-primary" style="width: 100%;">
+          പ്രവേശനം പരിശോധിക്കുക
+        </button>
+      </form>
+
+      <div id="gate-message" class="mt-2 hidden" role="alert" aria-live="polite"></div>
+    </section>
+
+    <!-- UNLOCKED COURSE WORKSPACE -->
+    <section id="course-workspace" class="hidden">
+      <!-- Student Top Bar -->
+      <div class="card" style="padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <strong id="welcome-student-name">സ്വാഗതം!</strong>
+          <span class="badge badge-success" style="margin-left: 0.5rem;">അക്കൗണ്ട് ആക്റ്റീവ് (Active)</span>
+          <div id="student-progress-summary" class="text-muted" style="font-size: 0.88rem; margin-top: 0.2rem;">
+            പൂർത്തിയാക്കിയ ലെസണുകൾ: 0
+          </div>
+        </div>
+        <button type="button" id="switch-student-btn" class="btn btn-outline btn-sm">
+          മറ്റൊരു അക്കൗണ്ട് ഉപയോഗിക്കുക / ലോഗൗട്ട്
+        </button>
+      </div>
+
+      <div class="course-layout">
+        <!-- Sidebar: Lightweight Lesson List (No videos preloaded) -->
+        <aside class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <h2 class="card-title" style="font-size: 1.08rem;">📚 ലെസൺ ലിസ്റ്റ്</h2>
+          </div>
+          <p class="text-muted mb-1" style="font-size: 0.85rem;">
+            പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ലെസൺ തിരഞ്ഞെടുക്കുക:
+          </p>
+          <ul id="sidebar-lesson-list" class="lesson-list"></ul>
+        </aside>
+
+        <!-- Main Player & Lazy Quiz Area -->
+        <div>
+          <!-- Initial Placeholder Before Selecting a Lesson -->
+          <div id="lesson-empty-prompt" class="card" style="text-align: center; padding: 3rem 1.5rem;">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">👈 ഇടതുവശത്തുള്ള ലിസ്റ്റിൽ നിന്ന് ഒരു ലെസൺ തിരഞ്ഞെടുക്കുക</h2>
+            <p class="text-muted">
+              നിങ്ങൾ ഒരു ലെസൺ തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രമേ അതിന്റെ വീഡിയോയും വിവരണവും ലോഡ് ആവുകയുള്ളൂ.
+            </p>
+          </div>
+
+          <!-- Active Lesson Player View -->
+          <div id="active-lesson-card" class="card hidden">
+            <div class="card-header">
+              <div>
+                <span id="active-lesson-badge" class="badge badge-info mb-1">ലെസൺ 1</span>
+                <h2 id="active-lesson-title" class="card-title">ലെസൺ തലക്കെട്ട്</h2>
+              </div>
+              <span id="lesson-completed-pill" class="badge badge-success hidden">✓ ലെസൺ പൂർത്തിയായി</span>
+            </div>
+
+            <!-- Lazy-Loaded HTML5 Video Player -->
+            <div class="video-wrapper">
+              <video id="lesson-video-player" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div id="video-loading-status" class="text-muted mb-2" style="font-size: 0.9rem;"></div>
+
+            <!-- Lesson Notes / Description -->
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
+              <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">📝 ലെസൺ വിവരണം (Lesson Notes)</h3>
+              <p id="active-lesson-description" style="white-space: pre-line; color: var(--text-muted); font-size: 0.95rem;"></p>
+            </div>
+
+            <!-- Complete Lesson CTA (Triggers Lazy Quiz Load) -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+              <span class="text-muted" style="font-size: 0.9rem;">
+                വീഡിയോ കണ്ടുകഴിഞ്ഞാൽ താഴെയുള്ള ബട്ടൺ അമർത്തി ക്വിസ് ആരംഭിക്കുക.
+              </span>
+              <button type="button" id="complete-lesson-btn" class="btn btn-secondary">
+                ലെസൺ പൂർത്തിയായി / ക്വിസ് ആരംഭിക്കുക
+              </button>
+            </div>
+          </div>
+
+          <!-- Lazy-Loaded Quiz Section (Hidden until lesson is finished) -->
+          <div id="lesson-quiz-card" class="card hidden">
+            <div class="card-header">
+              <h3 class="card-title">🧠 ലെസൺ ക്വിസ് (Self-Assessment)</h3>
+              <span class="badge badge-warning">ഓൺ-ഡിമാൻഡ് ലോഡ്</span>
+            </div>
+            <div id="quiz-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+  </footer>
+
+  <script type="module">
+    import {
+      db,
+      doc,
+      updateDoc,
+      serverTimestamp,
+      STARTER_VIDEO_URL,
+      findEnrollmentByIdentifier,
+      fetchLessonsMetadata,
+      fetchLessonDetailById,
+      fetchQuizForLesson,
+      showToast
+    } from "./db-helpers.js";
+
+    const gateSection = document.getElementById("access-gate-section");
+    const gateForm = document.getElementById("gate-form");
+    const gateInput = document.getElementById("gate-identifier");
+    const gateBtn = document.getElementById("gate-verify-btn");
+    const gateMessage = document.getElementById("gate-message");
+
+    const courseWorkspace = document.getElementById("course-workspace");
+    const welcomeNameEl = document.getElementById("welcome-student-name");
+    const progressSummaryEl = document.getElementById("student-progress-summary");
+    const switchStudentBtn = document.getElementById("switch-student-btn");
+
+    const sidebarList = document.getElementById("sidebar-lesson-list");
+    const emptyPrompt = document.getElementById("lesson-empty-prompt");
+    const activeLessonCard = document.getElementById("active-lesson-card");
+    const activeLessonBadge = document.getElementById("active-lesson-badge");
+    const activeLessonTitle = document.getElementById("active-lesson-title");
+    const lessonCompletedPill = document.getElementById("lesson-completed-pill");
+    const videoPlayer = document.getElementById("lesson-video-player");
+    const videoStatusEl = document.getElementById("video-loading-status");
+    const activeLessonDesc = document.getElementById("active-lesson-description");
+    const completeLessonBtn = document.getElementById("complete-lesson-btn");
+
+    const quizCard = document.getElementById("lesson-quiz-card");
+    const quizContainer = document.getElementById("quiz-container");
+
+    let currentStudent = null;
+    let lessonsMeta = [];
+    let currentLessonId = null;
+    let currentQuizData = null;
+
+    function showGateAlert(type, text, showLinks = false) {
+      gateMessage.className = `mt-2 alert alert-${type}`;
+      gateMessage.innerHTML = "";
+      const p = document.createElement("p");
+      p.textContent = text;
+      gateMessage.appendChild(p);
+
+      if (showLinks) {
+        const div = document.createElement("div");
+        div.className = "mt-1";
+        div.style.display = "flex";
+        div.style.gap = "0.75rem";
+        div.style.flexWrap = "wrap";
+
+        const signupLink = document.createElement("a");
+        signupLink.href = "signup.html";
+        signupLink.className = "btn btn-primary btn-sm";
+        signupLink.textContent = "രജിസ്റ്റർ പേജിലേക്ക് പോകുക";
+
+        const homeLink = document.createElement("a");
+        homeLink.href = "index.html";
+        homeLink.className = "btn btn-outline btn-sm";
+        homeLink.textContent = "ഹോം പേജ്";
+
+        div.append(signupLink, homeLink);
+        gateMessage.appendChild(div);
+      }
+    }
+
+    async function verifyStudentAccess(identifier) {
+      gateBtn.disabled = true;
+      gateBtn.textContent = "പരിശോധിക്കുന്നു...";
+      gateMessage.className = "hidden";
+
+      try {
+        const student = await findEnrollmentByIdentifier(identifier);
+        if (!student) {
+          showGateAlert(
+            "danger",
+            "ഈ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ ഉപയോഗിച്ച് രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല. ദയവായി ആദ്യം രജിസ്റ്റർ ചെയ്യുക.",
+            true
+          );
+          return false;
+        }
+
+        if (student.status !== "active") {
+          showGateAlert(
+            "warning",
+            `നമസ്കാരം ${student.fullName}, നിങ്ങളുടെ അപേക്ഷ നിലവിൽ ടീം പരിശോധനയിലാണ് (Pending Review). 24 മണിക്കൂറിനുള്ളിൽ പരിശോധിച്ച് കോഴ്സ് ആക്റ്റീവ് ആക്കുന്നതാണ്.`,
+            true
+          );
+          return false;
+        }
+
+        // Student is ACTIVE in Firestore
+        currentStudent = student;
+        localStorage.setItem("student_identifier", student.email || student.phone);
+        await unlockCourseWorkspace();
+        return true;
+      } catch (err) {
+        console.error("Gate verification error:", err);
+        showGateAlert("danger", "ഡാറ്റാബേസുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.");
+        return false;
+      } finally {
+        gateBtn.disabled = false;
+        gateBtn.textContent = "പ്രവേശനം പരിശോധിക്കുക";
+      }
+    }
+
+    function updateProgressHeader() {
+      const completed = Array.isArray(currentStudent?.completedLessons)
+        ? currentStudent.completedLessons
+        : [];
+      progressSummaryEl.textContent = `പൂർത്തിയാക്കിയ ലെസണുകൾ: ${completed.length} / ${lessonsMeta.length}`;
+    }
+
+    async function unlockCourseWorkspace() {
+      gateSection.classList.add("hidden");
+      courseWorkspace.classList.remove("hidden");
+      welcomeNameEl.textContent = `സ്വാഗതം, ${currentStudent.fullName}`;
+
+      // Fetch ONLY lightweight lesson metadata for sidebar (no video URLs loaded yet)
+      try {
+        lessonsMeta = await fetchLessonsMetadata();
+        if (!lessonsMeta.length) {
+          // Built-in starter lesson fallback if controller hasn't added custom lessons yet
+          lessonsMeta = [
+            {
+              id: "starter_cls001",
+              order: 1,
+              title: "കോഴ്സ് ആമുഖവും ആദ്യ പാഠവും",
+              duration: "15 മിനിറ്റ്",
+              hasQuiz: true,
+              isFallback: true
+            }
+          ];
+        }
+        updateProgressHeader();
+        renderSidebarLessons();
+      } catch (err) {
+        console.error("Error fetching lesson list:", err);
+        showToast("ലെസൺ ലിസ്റ്റ് ലോഡ് ചെയ്യുന്നതിൽ തകരാർ സംഭവിച്ചു.");
+      }
+    }
+
+    function renderSidebarLessons() {
+      sidebarList.innerHTML = "";
+      const completed = Array.isArray(currentStudent?.completedLessons)
+        ? currentStudent.completedLessons
+        : [];
+
+      lessonsMeta.forEach((lesson) => {
+        const li = document.createElement("li");
+        li.className = "lesson-item";
+        if (lesson.id === currentLessonId) {
+          li.classList.add("active");
+        }
+
+        const left = document.createElement("div");
+        const title = document.createElement("strong");
+        title.style.display = "block";
+        title.style.fontSize = "0.95rem";
+        title.textContent = `${lesson.order}. ${lesson.title}`;
+
+        const meta = document.createElement("span");
+        meta.className = "text-muted";
+        meta.style.fontSize = "0.82rem";
+        meta.textContent = `ദൈർഘ്യം: ${lesson.duration}`;
+
+        left.append(title, meta);
+
+        const right = document.createElement("span");
+        if (completed.includes(lesson.id)) {
+          right.className = "badge badge-success";
+          right.textContent = "✓ പൂർത്തിയായി";
+        } else {
+          right.className = "badge badge-info";
+          right.textContent = "▶ കാണുക";
+        }
+
+        li.append(left, right);
+        li.addEventListener("click", () => openLessonOnDemand(lesson));
+        sidebarList.appendChild(li);
+      });
+    }
+
+    /**
+     * LAZY LOADING STEP 1:
+     * Fetch full lesson document (videoUrl + description) ONLY when user clicks that lesson.
+     * Quiz is strictly NOT fetched or rendered here.
+     */
+    async function openLessonOnDemand(lessonMeta) {
+      currentLessonId = lessonMeta.id;
+      currentQuizData = null;
+
+      // Reset & hide quiz section until lesson is completed
+      quizCard.classList.add("hidden");
+      quizContainer.innerHTML = "";
+
+      renderSidebarLessons();
+      emptyPrompt.classList.add("hidden");
+      activeLessonCard.classList.remove("hidden");
+
+      activeLessonBadge.textContent = `ലെസൺ ${lessonMeta.order}`;
+      activeLessonTitle.textContent = lessonMeta.title;
+      activeLessonDesc.textContent = "ലെസൺ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
+      videoStatusEl.textContent = "വീഡിയോ തയ്യാറാക്കുന്നു...";
+
+      const completed = Array.isArray(currentStudent?.completedLessons)
+        ? currentStudent.completedLessons
+        : [];
+      if (completed.includes(lessonMeta.id)) {
+        lessonCompletedPill.classList.remove("hidden");
+      } else {
+        lessonCompletedPill.classList.add("hidden");
+      }
+
+      // Stop previous playback before assigning new src
+      videoPlayer.pause();
+      videoPlayer.removeAttribute("src");
+      videoPlayer.load();
+
+      try {
+        let fullLesson = null;
+        if (lessonMeta.isFallback) {
+          fullLesson = {
+            id: "starter_cls001",
+            order: 1,
+            title: "കോഴ്സ് ആമുഖവും ആദ്യ പാഠവും",
+            description: "വിസ്ഡം ഓൺലൈൻ അക്കാദമിയുടെ ആദ്യ വീഡിയോ ക്ലാസിലേക്ക് സ്വാഗതം. ഈ വീഡിയോ ശ്രദ്ധാപൂർവ്വം കണ്ട ശേഷം താഴെയുള്ള ബട്ടൺ അമർത്തി ക്വിസ് പൂർത്തിയാക്കുക.",
+            videoUrl: STARTER_VIDEO_URL
+          };
+        } else {
+          fullLesson = await fetchLessonDetailById(lessonMeta.id);
+        }
+
+        if (!fullLesson) {
+          activeLessonDesc.textContent = "ലെസൺ വിവരങ്ങൾ കണ്ടെത്താനായില്ല.";
+          videoStatusEl.textContent = "";
+          return;
+        }
+
+        activeLessonDesc.textContent = fullLesson.description || "ഈ ലെസണിന് പ്രത്യേക കുറിപ്പുകൾ നൽകിയിട്ടില്ല.";
+        const targetVideoUrl = fullLesson.videoUrl || STARTER_VIDEO_URL;
+
+        // Assign video src ONLY now and call video.load()
+        videoPlayer.src = targetVideoUrl;
+        videoPlayer.load();
+        videoStatusEl.textContent = "വീഡിയോ ലോഡ് ചെയ്തു. പ്ലേ ബട്ടൺ അമർത്തി ക്ലാസ് കാണാം.";
+      } catch (err) {
+        console.error("Lazy video load error:", err);
+        activeLessonDesc.textContent = "വീഡിയോ ലോഡ് ചെയ്യുന്നതിനിടെ തകരാർ സംഭവിച്ചു.";
+        videoStatusEl.textContent = "";
+      }
+    }
+
+    /**
+     * LAZY LOADING STEP 2:
+     * Fetch and render the lesson's quiz ONLY AFTER the student completes the lesson
+     * (either via <video> ended event OR clicking "ലെസൺ പൂർത്തിയായി / ക്വിസ് ആരംഭിക്കുക").
+     */
+    async function handleLessonFinishedAndLoadQuiz() {
+      if (!currentLessonId || !currentStudent) return;
+
+      completeLessonBtn.disabled = true;
+      completeLessonBtn.textContent = "ക്വിസ് ലോഡ് ചെയ്യുന്നു...";
+
+      try {
+        // Save lesson completion progress in Firestore
+        const existingCompleted = Array.isArray(currentStudent.completedLessons)
+          ? [...currentStudent.completedLessons]
+          : [];
+        if (!existingCompleted.includes(currentLessonId)) {
+          existingCompleted.push(currentLessonId);
+          currentStudent.completedLessons = existingCompleted;
+          await updateDoc(doc(db, "enrollments", currentStudent.id), {
+            completedLessons: existingCompleted,
+            lastActiveAt: serverTimestamp()
+          });
+          updateProgressHeader();
+          renderSidebarLessons();
+        }
+        lessonCompletedPill.classList.remove("hidden");
+
+        // Now fetch quiz from Firestore on demand
+        quizCard.classList.remove("hidden");
+        quizContainer.innerHTML = "";
+        const loadingMsg = document.createElement("p");
+        loadingMsg.className = "text-muted";
+        loadingMsg.textContent = "ഈ ലെസണിനായുള്ള ക്വിസ് ചോദ്യങ്ങൾ Firestore-ൽ നിന്ന് ശേഖരിക്കുന്നു...";
+        quizContainer.appendChild(loadingMsg);
+
+        let quizDoc = await fetchQuizForLesson(currentLessonId);
+
+        // Provide a default starter quiz if starter fallback lesson is used and no DB quiz exists yet
+        if (!quizDoc && currentLessonId === "starter_cls001") {
+          quizDoc = {
+            lessonId: "starter_cls001",
+            questions: [
+              {
+                question: "ഈ ഓൺലൈൻ കോഴ്സിൽ അക്കൗണ്ട് ആക്റ്റീവ് ആകാൻ എത്ര സമയത്തിനുള്ളിൽ ടീം പരിശോധന പൂർത്തിയാകും?",
+                options: ["24 മണിക്കൂറിനുള്ളിൽ", "30 ദിവസത്തിനുള്ളിൽ", "പരിശോധന ആവശ്യമില്ല", "1 വർഷത്തിനുള്ളിൽ"],
+                correctIndex: 0,
+                explanation: "രജിസ്ട്രേഷന് ശേഷം 24 മണിക്കൂറിനുള്ളിൽ ടീം വിവരങ്ങൾ പരിശോധിച്ച് അക്കൗണ്ട് ആക്റ്റീവ് ആക്കുന്നതാണ്."
+              }
+            ]
+          };
+        }
+
+        currentQuizData = quizDoc;
+        renderInteractiveQuiz(quizDoc);
+        quizCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        console.error("Quiz lazy-load error:", err);
+        quizContainer.innerHTML = "";
+        const errAlert = document.createElement("div");
+        errAlert.className = "alert alert-danger";
+        errAlert.textContent = "ക്വിസ് ലോഡ് ചെയ്യുന്നതിനിടെ തകരാർ സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.";
+        quizContainer.appendChild(errAlert);
+      } finally {
+        completeLessonBtn.disabled = false;
+        completeLessonBtn.textContent = "ലെസൺ പൂർത്തിയായി / ക്വിസ് ആരംഭിക്കുക";
+      }
+    }
+
+    function renderInteractiveQuiz(quizDoc) {
+      quizContainer.innerHTML = "";
+
+      if (!quizDoc || !Array.isArray(quizDoc.questions) || quizDoc.questions.length === 0) {
+        const info = document.createElement("div");
+        info.className = "alert alert-success";
+        info.textContent = "ഈ ലെസൺ നിങ്ങൾ വിജയകരമായി പൂർത്തിയാക്കിയിരിക്കുന്നു! ഈ ലെസണിന് പ്രത്യേക ക്വിസ് ചോദ്യങ്ങൾ നൽകിയിട്ടില്ല.";
+        quizContainer.appendChild(info);
+        return;
+      }
+
+      const form = document.createElement("form");
+      form.id = "active-quiz-form";
+
+      quizDoc.questions.forEach((qItem, qIdx) => {
+        const qCard = document.createElement("div");
+        qCard.className = "quiz-question-card";
+        qCard.dataset.qIndex = String(qIdx);
+
+        const qTitle = document.createElement("p");
+        qTitle.style.fontWeight = "700";
+        qTitle.style.marginBottom = "0.5rem";
+        qTitle.textContent = `ചോദ്യം ${qIdx + 1}: ${qItem.question}`;
+        qCard.appendChild(qTitle);
+
+        (qItem.options || []).forEach((optText, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "quiz-option";
+          label.dataset.optIndex = String(optIdx);
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `quiz_q_${qIdx}`;
+          radio.value = String(optIdx);
+
+          const span = document.createElement("span");
+          span.textContent = optText;
+
+          label.append(radio, span);
+          qCard.appendChild(label);
+        });
+
+        const feedbackDiv = document.createElement("div");
+        feedbackDiv.className = "q-feedback mt-1 hidden";
+        qCard.appendChild(feedbackDiv);
+
+        form.appendChild(qCard);
+      });
+
+      const submitQuizBtn = document.createElement("button");
+      submitQuizBtn.type = "submit";
+      submitQuizBtn.className = "btn btn-primary";
+      submitQuizBtn.textContent = "ഉത്തരങ്ങൾ സമർപ്പിച്ച് സ്കോർ കാണുക";
+
+      const resultBanner = document.createElement("div");
+      resultBanner.id = "quiz-score-banner";
+      resultBanner.className = "mt-2 hidden";
+
+      form.append(submitQuizBtn, resultBanner);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        let score = 0;
+        const total = quizDoc.questions.length;
+
+        quizDoc.questions.forEach((qItem, qIdx) => {
+          const selected = form.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+          const selectedIdx = selected ? Number(selected.value) : -1;
+          const correctIdx = Number(qItem.correctIndex);
+
+          const qCard = form.querySelector(`.quiz-question-card[data-q-index="${qIdx}"]`);
+          const optionLabels = qCard.querySelectorAll(".quiz-option");
+          optionLabels.forEach((lbl) => {
+            lbl.classList.remove("correct", "wrong");
+            const idx = Number(lbl.dataset.optIndex);
+            if (idx === correctIdx) {
+              lbl.classList.add("correct");
+            } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
+              lbl.classList.add("wrong");
+            }
+          });
+
+          const fb = qCard.querySelector(".q-feedback");
+          fb.classList.remove("hidden");
+          if (selectedIdx === correctIdx) {
+            score++;
+            fb.style.color = "var(--success)";
+            fb.textContent = `✓ ശരിയുത്തരം! ${qItem.explanation ? qItem.explanation : ""}`;
+          } else {
+            fb.style.color = "var(--danger)";
+            const correctText = qItem.options?.[correctIdx] || "";
+            fb.textContent = `✕ തെറ്റായ ഉത്തരം. ശരിയുത്തരം: "${correctText}". ${qItem.explanation ? qItem.explanation : ""}`;
+          }
+        });
+
+        resultBanner.className = "mt-2 alert alert-info";
+        resultBanner.textContent = `നിങ്ങളുടെ ക്വിസ് സ്കോർ: ${total}-ൽ ${score} മാർക്ക് (${Math.round((score / total) * 100)}%)`;
+
+        // Persist quiz score to Firestore
+        try {
+          const existingScores = currentStudent.quizScores || {};
+          existingScores[currentLessonId] = {
+            score,
+            total,
+            updatedAt: new Date().toISOString()
+          };
+          currentStudent.quizScores = existingScores;
+          await updateDoc(doc(db, "enrollments", currentStudent.id), {
+            quizScores: existingScores
+          });
+          showToast("ക്വിസ് സ്കോർ വിജയകരമായി സേവ് ചെയ്തു!");
+        } catch (err) {
+          console.error("Failed to save quiz score:", err);
+        }
+      });
+
+      quizContainer.appendChild(form);
+    }
+
+    // Video Ended Event -> Automatically trigger lesson completion & quiz lazy-loading
+    videoPlayer.addEventListener("ended", () => {
+      showToast("വീഡിയോ പൂർത്തിയായി! ക്വിസ് ലോഡ് ചെയ്യുന്നു...");
+      handleLessonFinishedAndLoadQuiz();
+    });
+
+    // Manual "Complete Lesson & Load Quiz" button
+    completeLessonBtn.addEventListener("click", () => {
+      handleLessonFinishedAndLoadQuiz();
+    });
+
+    gateForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = gateInput.value.trim();
+      if (!val) return;
+      await verifyStudentAccess(val);
+    });
+
+    switchStudentBtn.addEventListener("click", () => {
+      localStorage.removeItem("student_identifier");
+      currentStudent = null;
+      currentLessonId = null;
+      videoPlayer.pause();
+      videoPlayer.removeAttribute("src");
+      courseWorkspace.classList.add("hidden");
+      gateSection.classList.remove("hidden");
+      gateInput.value = "";
+      gateMessage.className = "hidden";
+    });
+
+    // Auto-verify against Firestore if identifier is saved in localStorage
+    const savedIdentifier = localStorage.getItem("student_identifier");
+    if (savedIdentifier) {
+      gateInput.value = savedIdentifier;
+      verifyStudentAccess(savedIdentifier);
+    }
+  </script>
+</body>
+</html>
