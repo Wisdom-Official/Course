@@ -1,55 +1,121 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>വിസ്ഡം ഓൺലൈൻ അക്കാദമി | പ്രൊഫഷണൽ ഓൺലൈൻ കോഴ്സ്</title>
+  <title>NM SOLUTION Academy | Complete Web Development Course</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e40af;
+      --primary: #1d4ed8;
       --primary-vibrant: #2563eb;
-      --primary-light: #eff6ff;
+      --primary-light: rgba(239, 246, 255, 0.85);
       --accent: #0d9488;
-      --accent-light: #f0fdfa;
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
+      --accent-light: rgba(240, 253, 250, 0.85);
+      --bg-fallback: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --border: #e2e8f0;
+      --text-secondary: #334155;
+      --border: rgba(203, 213, 225, 0.7);
       --success: #15803d;
-      --success-bg: #dcfce7;
+      --success-bg: rgba(220, 252, 231, 0.9);
       --warning: #b45309;
-      --warning-bg: #fef3c7;
+      --warning-bg: rgba(254, 243, 199, 0.9);
       --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 35px -10px rgba(30, 64, 175, 0.25);
+      --danger-bg: rgba(254, 226, 226, 0.9);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      --shadow-glass-hover: 0 16px 40px -8px rgba(30, 58, 138, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      --shadow-hero: 0 24px 48px -12px rgba(15, 23, 42, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-fallback);
+      background-image:
+        radial-gradient(at 10% 12%, rgba(96, 165, 250, 0.36) 0px, transparent 50%),
+        radial-gradient(at 88% 18%, rgba(45, 212, 191, 0.32) 0px, transparent 48%),
+        radial-gradient(at 78% 78%, rgba(129, 140, 248, 0.3) 0px, transparent 52%),
+        radial-gradient(at 18% 85%, rgba(56, 189, 248, 0.28) 0px, transparent 50%),
+        linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f0fdfa 100%);
+      background-attachment: fixed;
       color: var(--text-primary);
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Glass Navbar */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 460px;
+      height: 460px;
+      background: rgba(59, 130, 246, 0.22);
+      top: -120px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 420px;
+      height: 420px;
+      background: rgba(20, 184, 166, 0.2);
+      bottom: -100px;
+      right: -80px;
+    }
+
+    @supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.96);
+        --glass-bg-strong: rgba(255, 255, 255, 0.98);
+        --glass-bg-subtle: rgba(248, 250, 252, 0.96);
+      }
+      .navbar,
+      .card,
+      .pricing-card,
+      .curriculum-item,
+      .form-control,
+      .alert,
+      .footer {
+        background: #ffffff;
+      }
+    }
+
     .navbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -58,7 +124,7 @@
     .nav-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -67,19 +133,34 @@
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text-primary);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      letter-spacing: -0.01em;
+      gap: 0.55rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--accent));
+      color: #ffffff;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -88,230 +169,420 @@
       text-decoration: none;
       color: var(--text-secondary);
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       border-radius: var(--radius-md);
-      transition: all 0.2s ease;
-      font-size: 0.93rem;
+      transition: all 0.22s ease;
+      font-size: 0.92rem;
     }
 
     .nav-link:hover {
       color: var(--primary-vibrant);
-      background: var(--primary-light);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     .nav-link.active {
       color: #ffffff;
-      background: var(--primary-vibrant);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
     }
 
     .container {
       max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 2rem 1.25rem;
+      padding: 2rem 1.25rem 2.5rem;
       flex: 1;
     }
 
-    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 52%, rgba(13, 148, 136, 0.85) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
-      padding: 4rem 2.25rem;
-      border-radius: var(--radius-lg);
+      padding: clamp(2.25rem, 5vw, 4rem) clamp(1.35rem, 4vw, 2.75rem);
+      border-radius: var(--radius-xl);
       margin-bottom: 2.25rem;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-hero);
       position: relative;
       overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 100%);
+      pointer-events: none;
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      top: -30%;
-      right: -10%;
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      top: -35%;
+      right: -8%;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .hero-content { max-width: 780px; position: relative; z-index: 1; }
+    .hero-content {
+      max-width: 820px;
+      position: relative;
+      z-index: 1;
+    }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.4rem 1rem;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 0.45rem 1.05rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.01em;
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
       font-weight: 800;
-      line-height: 1.28;
-      margin-bottom: 1.15rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.1rem;
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
       color: #e2e8f0;
-      margin-bottom: 2rem;
-      max-width: 680px;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+
+    .roadmap-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .roadmap-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .roadmap-step span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .roadmap-arrow {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .hero-actions {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
+      padding: 0.78rem 1.55rem;
+      min-height: 46px;
       border-radius: var(--radius-md);
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       border: 1px solid transparent;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
       font-family: inherit;
     }
 
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
 
     .btn-primary {
-      background: var(--primary-vibrant);
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
+
     .btn-primary:hover:not(:disabled) {
-      background: var(--primary);
-      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.35);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(30, 64, 175, 0.38);
     }
 
     .btn-white {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       color: var(--primary);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
     }
-    .btn-white:hover { background: #f8fafc; transform: translateY(-1px); }
+
+    .btn-white:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+    }
 
     .btn-outline-white {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.5);
+      border-color: rgba(255, 255, 255, 0.45);
     }
-    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.75);
+      transform: translateY(-2px);
+    }
 
     .btn-secondary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #14b8a6, var(--accent));
       color: #ffffff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.26);
     }
-    .btn-secondary:hover:not(:disabled) { background: #0f766e; }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.36);
+    }
 
     .btn-outline {
-      background: #ffffff;
+      background: var(--glass-bg-strong);
       color: var(--text-primary);
-      border-color: var(--border);
+      border-color: var(--glass-border);
     }
-    .btn-outline:hover { background: #f8fafc; }
 
-    .btn-sm { padding: 0.45rem 0.95rem; font-size: 0.88rem; }
+    .btn-outline:hover {
+      background: #ffffff;
+    }
 
-    /* Cards & Grids */
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      min-height: 44px;
+      font-size: 0.88rem;
+    }
+
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: 1.5rem;
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-md);
+      padding: clamp(1.3rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-glass);
       margin-bottom: 1.75rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-glass-hover);
     }
 
     .card-header {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
       padding-bottom: 1rem;
       margin-bottom: 1.35rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
       font-weight: 700;
       color: var(--text-primary);
+      letter-spacing: -0.015em;
     }
 
-    /* Forms */
     .form-label {
       display: block;
       font-weight: 600;
       margin-bottom: 0.45rem;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
     }
 
     .form-control {
       width: 100%;
+      min-height: 46px;
       padding: 0.72rem 1rem;
-      border: 1.5px solid #cbd5e1;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
       border-radius: var(--radius-md);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      color: var(--text-primary);
       font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .form-control::placeholder {
+      color: #64748b;
     }
 
     .form-control:focus {
       outline: none;
+      background: #ffffff;
       border-color: var(--primary-vibrant);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
     }
 
-    /* Badges & Alerts */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 0.75rem;
+      padding: 0.34rem 0.82rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .badge-info { background: var(--primary-light); color: var(--primary); }
-    .badge-success { background: var(--success-bg); color: var(--success); }
-    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .badge-info {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
 
     .alert {
       padding: 1.1rem 1.25rem;
       border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-left: 4px solid transparent;
-      font-size: 0.96rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.95rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-    .alert-info { background: var(--primary-light); color: #1e3a8a; border-left-color: var(--primary-vibrant); }
-    .alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
-    .alert-warning { background: var(--warning-bg); color: #78350f; border-left-color: var(--warning); }
-    .alert-danger { background: var(--danger-bg); color: #7f1d1d; border-left-color: var(--danger); }
 
-    /* Curriculum List */
+    .alert-info {
+      background: var(--primary-light);
+      color: #1e3a8a;
+      border-left-color: var(--primary-vibrant);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: #14532d;
+      border-left-color: var(--success);
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      color: #78350f;
+      border-left-color: var(--warning);
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border-left-color: var(--danger);
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .path-card {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .path-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-strong);
+    }
+
+    .path-step-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-vibrant);
+      margin-bottom: 0.2rem;
+    }
+
+    .path-card h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .path-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
     .curriculum-list {
       display: flex;
       flex-direction: column;
@@ -322,37 +593,48 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.85rem;
       padding: 1rem 1.2rem;
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
-      background: #f8fafc;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .curriculum-item:hover {
-      border-color: #93c5fd;
-      background: #ffffff;
+      transform: translateY(-2px);
+      border-color: rgba(147, 197, 253, 0.9);
+      background: var(--glass-bg-strong);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
 
     .pricing-card {
-      border: 2px solid var(--border);
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 1.65rem;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
     }
 
     .pricing-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--shadow-glass-hover);
     }
 
     .pricing-card.featured {
-      border-color: var(--primary-vibrant);
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%);
+      border-color: rgba(59, 130, 246, 0.65);
+      background: linear-gradient(180deg, rgba(239, 246, 255, 0.85) 0%, rgba(255, 255, 255, 0.72) 55%);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .feature-list {
@@ -361,10 +643,11 @@
     }
 
     .feature-list li {
-      padding: 0.35rem 0;
-      padding-left: 1.5rem;
+      padding: 0.38rem 0;
+      padding-left: 1.55rem;
       position: relative;
       color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
     .feature-list li::before {
@@ -375,37 +658,81 @@
       font-weight: 800;
     }
 
-    .hidden { display: none !important; }
-    .text-muted { color: var(--text-secondary); }
-    .mt-1 { margin-top: 0.5rem; }
-    .mt-2 { margin-top: 1.15rem; }
-    .mb-1 { margin-bottom: 0.5rem; }
-    .mb-2 { margin-bottom: 1.15rem; }
+    .hidden {
+      display: none !important;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .mt-1 {
+      margin-top: 0.5rem;
+    }
+
+    .mt-2 {
+      margin-top: 1.15rem;
+    }
+
+    .mb-1 {
+      margin-bottom: 0.5rem;
+    }
+
+    .mb-2 {
+      margin-bottom: 1.15rem;
+    }
 
     .footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--glass-border);
       padding: 1.65rem 1.25rem;
       text-align: center;
       color: var(--text-secondary);
       font-size: 0.92rem;
     }
 
-    @media (max-width: 640px) {
-      .hero { padding: 2.5rem 1.35rem; }
-      .card { padding: 1.25rem; }
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: flex-start;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem 0.9rem 2rem;
+      }
+      .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.86rem;
+        padding: 0.5rem 0.7rem;
+      }
+      .pricing-card {
+        padding: 1.35rem;
+      }
     }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
-      <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
-        <a href="index.html" class="nav-link active">ഹോം & വിവരങ്ങൾ</a>
-        <a href="signup.html" class="nav-link">രജിസ്റ്റർ ചെയ്യുക</a>
-        <a href="course.html" class="nav-link">കോഴ്സ് പേജ്</a>
-        <a href="controller.html" class="nav-link">കൺട്രോളർ</a>
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>NM SOLUTION Academy</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="signup.html" class="nav-link">Register</a>
+        <a href="course.html" class="nav-link">Course</a>
       </nav>
     </div>
   </header>
@@ -414,14 +741,23 @@
     <!-- Hero Banner -->
     <section class="hero">
       <div class="hero-content">
-        <span class="hero-badge">✨ പുതിയ ബാച്ച് അഡ്മിഷൻ ആരംഭിച്ചു • 100% മലയാളം പഠനം</span>
-        <h1>പ്രായോഗിക നൈപുണ്യവും കരിയർ വളർച്ചയും ലക്ഷ്യമാക്കിയുള്ള സമ്പൂർണ്ണ ഓൺലൈൻ കോഴ്സ്</h1>
+        <span class="hero-badge">Admissions Open • Structured Four-Stage Curriculum</span>
+        <h1>Complete Web Development: Master HTML, CSS, JavaScript, and React</h1>
         <p>
-          തുടക്കക്കാർക്കും പ്രൊഫഷണലുകൾക്കും ഒരുപോലെ എളുപ്പത്തിൽ മനസ്സിലാകുന്ന രീതിയിൽ ഘട്ടം ഘട്ടമായി തയ്യാറാക്കിയ വീഡിയോ ക്ലാസുകൾ, ലെസൺ അധിഷ്ഠിത ക്വിസുകൾ, പ്രായോഗിക കുറിപ്പുകൾ എന്നിവയിലൂടെ നിങ്ങളുടെ അറിവ് ഉയർത്തൂ.
+          Develop production-grade websites and modern web applications from the ground up through structured HD video instruction, practical exercises, and lesson-level assessments.
         </p>
+        <div class="roadmap-strip" aria-label="Course Learning Sequence">
+          <span class="roadmap-step"><span>1</span> HTML</span>
+          <span class="roadmap-arrow" aria-hidden="true">→</span>
+          <span class="roadmap-step"><span>2</span> CSS</span>
+          <span class="roadmap-arrow" aria-hidden="true">→</span>
+          <span class="roadmap-step"><span>3</span> JavaScript</span>
+          <span class="roadmap-arrow" aria-hidden="true">→</span>
+          <span class="roadmap-step"><span>4</span> React</span>
+        </div>
         <div class="hero-actions">
-          <a href="signup.html" class="btn btn-white">ഇപ്പോൾ ചേരുക / രജിസ്റ്റർ ചെയ്യുക</a>
-          <a href="course.html" class="btn btn-outline-white">കോഴ്സ് പേജിലേക്ക് പോകുക</a>
+          <a href="signup.html" class="btn btn-white">Register Now</a>
+          <a href="course.html" class="btn btn-outline-white">Access Course Portal</a>
         </div>
       </div>
     </section>
@@ -429,26 +765,26 @@
     <!-- Status Check Widget -->
     <section class="card" id="status-check-section">
       <div class="card-header">
-        <h2 class="card-title">🔍 എന്റെ അപേക്ഷാ നില പരിശോധിക്കുക</h2>
-        <span class="badge badge-info">തത്സമയ Firestore പരിശോധന</span>
+        <h2 class="card-title">Check Application Status</h2>
+        <span class="badge badge-info">Live Firestore Verification</span>
       </div>
       <p class="text-muted mb-2">
-        നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെങ്കിൽ, അപേക്ഷയുടെ നിലവിലെ അവസ്ഥ അറിയാൻ നിങ്ങളുടെ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ താഴെ നൽകുക.
+        If you have already submitted your enrollment application, enter your registered email address or phone number below to verify your current account status.
       </p>
       <form id="status-check-form" class="grid-2" style="align-items: end;">
         <div>
-          <label for="status-identifier" class="form-label">രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ</label>
+          <label for="status-identifier" class="form-label">Registered Email Address or Phone Number</label>
           <input
             type="text"
             id="status-identifier"
             class="form-control"
-            placeholder="ഉദാ: student@example.com അല്ലെങ്കിൽ 9876543210"
+            placeholder="e.g., student@example.com or 9876543210"
             required
           />
         </div>
         <div>
           <button type="submit" id="status-check-btn" class="btn btn-primary" style="width: 100%;">
-            അപേക്ഷാ നില പരിശോധിക്കുക
+            Check Application Status
           </button>
         </div>
       </form>
@@ -459,32 +795,54 @@
     <section class="grid-2">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📘 കോഴ്സിനെക്കുറിച്ച് (Course Overview)</h2>
+          <h2 class="card-title">Course Overview & Learning Path</h2>
         </div>
         <p class="mb-2 text-muted">
-          ആധുനിക തൊഴിൽ മേഖലയിൽ ആവശ്യമായ അടിസ്ഥാന തത്വങ്ങൾ മുതൽ നൂതന സാങ്കേതിക വിദ്യകൾ വരെ ലളിതമായ മലയാളത്തിൽ വിശദീകരിക്കുന്ന സമഗ്രമായ പഠന പരിപാടിയാണിത്.
+          The <strong>Complete Web Development</strong> program provides a disciplined, end-to-end curriculum taking learners from foundational semantic markup to component-driven single-page applications in React.
         </p>
-        <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">പ്രധാന പഠന നേട്ടങ്ങൾ (Learning Outcomes):</h3>
+        <div class="path-grid">
+          <div class="path-card">
+            <div class="path-step-tag">Stage 01</div>
+            <h4>HTML</h4>
+            <p>Semantic document architecture, accessible forms, media embedding, and standards-compliant markup.</p>
+          </div>
+          <div class="path-card">
+            <div class="path-step-tag">Stage 02</div>
+            <h4>CSS</h4>
+            <p>Responsive layout engineering with Flexbox and Grid, typography, transitions, and modern UI styling.</p>
+          </div>
+          <div class="path-card">
+            <div class="path-step-tag">Stage 03</div>
+            <h4>JavaScript</h4>
+            <p>Core language fundamentals, DOM manipulation, ES6+ syntax, asynchronous workflows, and API integration.</p>
+          </div>
+          <div class="path-card">
+            <div class="path-step-tag">Stage 04</div>
+            <h4>React</h4>
+            <p>Reusable component design, hooks, state management, routing, and scalable frontend application architecture.</p>
+          </div>
+        </div>
+        <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Key Learning Outcomes:</h3>
         <ul class="feature-list">
-          <li>അടിസ്ഥാന ആശയങ്ങളുടെ വ്യക്തമായ അവതരണവും പ്രായോഗിക ഉദാഹരണങ്ങളും.</li>
-          <li>ഓരോ ലെസണിനും ശേഷമുള്ള സ്വയം വിലയിരുത്തൽ ക്വിസുകൾ (Interactive Quizzes).</li>
-          <li>യഥാർത്ഥ പ്രോജക്റ്റുകളിൽ നേരിടുന്ന വെല്ലുവിളികളും അവയുടെ പരിഹാരങ്ങളും.</li>
-          <li>എപ്പോൾ വേണമെങ്കിലും മൊബൈലിലോ കമ്പ്യൂട്ടറിലോ പഠിക്കാവുന്ന HD വീഡിയോ ക്ലാസുകൾ.</li>
+          <li>Build proficiency in the industry-standard frontend sequence: HTML → CSS → JavaScript → React.</li>
+          <li>Validate technical comprehension after each module through structured lesson assessments.</li>
+          <li>Engineer responsive, cross-device interfaces and interactive data-driven web applications.</li>
+          <li>Study on a flexible schedule with on-demand HD video lectures accessible across desktop and mobile devices.</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🎯 ആർക്കൊക്കെ ഈ കോഴ്സിൽ ചേരാം?</h2>
+          <h2 class="card-title">Target Audience</h2>
         </div>
         <ul class="feature-list">
-          <li><strong>വിദ്യാർത്ഥികൾ:</strong> പാഠ്യപദ്ധതിക്ക് പുറമെ പ്രായോഗിക നൈപുണ്യം നേടാൻ ആഗ്രഹിക്കുന്നവർ.</li>
-          <li><strong>ഉദ്യോഗാർത്ഥികൾ:</strong> മികച്ച കരിയർ അവസരങ്ങൾക്കായി തയ്യാറെടുക്കുന്നവർ.</li>
-          <li><strong>പ്രൊഫഷണലുകൾ:</strong> പുതിയ സാങ്കേതിക അറിവുകൾ സ്വായത്തമാക്കാൻ ആഗ്രഹിക്കുന്നവർ.</li>
-          <li><strong>തുടക്കക്കാർ:</strong> മുൻപരിചയമില്ലാതെ ആദ്യം മുതൽ പഠിക്കാൻ ആഗ്രഹിക്കുന്ന ഏതൊരാൾക്കും.</li>
+          <li><strong>University Students & Graduates:</strong> Acquire practical software engineering skills to complement academic coursework.</li>
+          <li><strong>Aspiring Frontend Developers:</strong> Develop a structured, portfolio-ready foundation in HTML, CSS, JavaScript, and React.</li>
+          <li><strong>Working Professionals:</strong> Transition into modern web development or formalize existing frontend competencies.</li>
+          <li><strong>Beginners to Programming:</strong> Follow a clear, step-by-step instructional progression with no prior coding background required.</li>
         </ul>
         <div class="alert alert-info">
-          <strong>പ്രത്യേക ശ്രദ്ധയ്ക്ക്:</strong> രജിസ്ട്രേഷന് ശേഷം ടീം വെരിഫിക്കേഷൻ (24 മണിക്കൂറിനുള്ളിൽ) പൂർത്തിയായാലുടൻ കോഴ്സ് ആക്‌സസ് ലഭിക്കുന്നതാണ്.
+          <strong>Verification Notice:</strong> Upon registration, our admissions team reviews submitted details within 24 hours and activates full course access immediately following approval.
         </div>
       </div>
     </section>
@@ -492,58 +850,58 @@
     <!-- Curriculum Preview (Metadata Only) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">📚 പാഠ്യപദ്ധതി വിവരണം (Curriculum Preview)</h2>
-        <span id="lesson-count-badge" class="badge badge-info">ലോഡ് ചെയ്യുന്നു...</span>
+        <h2 class="card-title">Curriculum Preview (HTML → CSS → JavaScript → React)</h2>
+        <span id="lesson-count-badge" class="badge badge-info">Loading...</span>
       </div>
       <p class="text-muted mb-2">
-        കോഴ്സിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്ന ലെസണുകളുടെ ക്രമവും വിവരങ്ങളും താഴെ കാണാം. രജിസ്റ്റർ ചെയ്ത് അക്കൗണ്ട് ആക്റ്റീവ് ആയ ശേഷം എല്ലാ വീഡിയോകളും ക്വിസുകളും ലഭ്യമാകും.
+        Review the sequential module structure below. Once your enrollment is approved and your account is active, all video lessons and quizzes become available inside the Course portal.
       </p>
       <div id="curriculum-preview-container">
-        <p class="text-muted">ലെസൺ വിവരങ്ങൾ ശേഖരിക്കുന്നു...</p>
+        <p class="text-muted">Loading curriculum modules...</p>
       </div>
     </section>
 
     <!-- Pricing & Enrollment Options -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">💳 ഫീസ് വിവരങ്ങളും എൻറോൾമെന്റ് രീതികളും</h2>
+        <h2 class="card-title">Tuition & Enrollment Tracks</h2>
       </div>
       <div class="grid-2">
         <div class="pricing-card featured">
           <div>
-            <span class="badge badge-info mb-1">ഏറ്റവും ജനപ്രിയം</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">പെയ്ഡ് കോഴ്സ് (Paid Track)</h3>
-            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">₹499 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ സമ്പൂർണ്ണ കോഴ്സ്</span></p>
+            <span class="badge badge-info mb-1">Standard Enrollment</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Paid Track</h3>
+            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">₹499 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ Complete Course</span></p>
             <ul class="feature-list">
-              <li>എല്ലാ HD വീഡിയോ ലെസണുകളിലേക്കും പൂർണ്ണ ആക്‌സസ്</li>
-              <li>ഓരോ ലെസണിനും ശേഷമുള്ള ക്വിസുകളും സ്കോർ വിലയിരുത്തലും</li>
-              <li>UPI QR വഴി എളുപ്പത്തിൽ പേയ്‌മെന്റ് നടത്താം</li>
-              <li>24 മണിക്കൂറിനുള്ളിൽ ടീം പരിശോധനയ്ക്ക് ശേഷം ആക്റ്റിവേഷൻ</li>
+              <li>Full access to all HD video modules covering HTML, CSS, JavaScript, and React</li>
+              <li>Lesson-based assessments with automated score evaluation</li>
+              <li>Streamlined fee payment via UPI QR code</li>
+              <li>Account activation within 24 hours of payment verification</li>
             </ul>
           </div>
-          <a href="signup.html?mode=paid" class="btn btn-primary" style="width: 100%;">പെയ്ഡ് കോഴ്സിൽ ചേരുക</a>
+          <a href="signup.html?mode=paid" class="btn btn-primary" style="width: 100%;">Enroll in Paid Track</a>
         </div>
 
         <div class="pricing-card">
           <div>
-            <span class="badge badge-success mb-1">സ്കോളർഷിപ്പ് / സൗജന്യ ട്രാക്ക്</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">ഫ്രീ കോഴ്സ് (Free Track)</h3>
-            <p style="font-size: 2rem; font-weight: 800; color: var(--accent);">₹0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ ഡോക്യുമെന്റ് വെരിഫിക്കേഷൻ</span></p>
+            <span class="badge badge-success mb-1">Scholarship Track</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Free Track</h3>
+            <p style="font-size: 2rem; font-weight: 800; color: var(--accent);">₹0 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">/ Document Verification</span></p>
             <ul class="feature-list">
-              <li>അർഹരായ വിദ്യാർത്ഥികൾക്ക് സൗജന്യ പഠന അവസരം</li>
-              <li>ആവശ്യമായ തിരിച്ചറിയൽ / യോഗ്യതാ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യണം</li>
-              <li>എല്ലാ വീഡിയോ ലെസണുകളും ക്വിസുകളും ലഭ്യമാകും</li>
-              <li>24 മണിക്കൂറിനുള്ളിൽ ടീം ഡോക്യുമെന്റ് പരിശോധിച്ച് ആക്റ്റീവ് ആക്കും</li>
+              <li>Fee-exempt enrollment for eligible students</li>
+              <li>Requires submission of a valid academic ID or eligibility document</li>
+              <li>Includes complete access to HTML, CSS, JavaScript, and React lessons and quizzes</li>
+              <li>Account activation within 24 hours following document review</li>
             </ul>
           </div>
-          <a href="signup.html?mode=free" class="btn btn-secondary" style="width: 100%;">ഫ്രീ കോഴ്സിന് അപേക്ഷിക്കുക</a>
+          <a href="signup.html?mode=free" class="btn btn-secondary" style="width: 100%;">Apply for Free Track</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. | <a href="controller.html" style="color: var(--primary-vibrant); font-weight: 600;">കൺട്രോളർ ലോഗിൻ</a></p>
+    <p>© 2026 NM SOLUTION Academy. All rights reserved.</p>
   </footer>
 
   <script type="module">
@@ -565,29 +923,43 @@
         curriculumContainer.innerHTML = "";
 
         if (!lessons.length) {
-          lessonCountBadge.textContent = "1 പ്രാരംഭ ലെസൺ";
-          const fallbackDiv = document.createElement("div");
-          fallbackDiv.className = "curriculum-item";
+          lessonCountBadge.textContent = "4 Core Modules";
+          const list = document.createElement("div");
+          list.className = "curriculum-list";
 
-          const left = document.createElement("div");
-          const title = document.createElement("strong");
-          title.textContent = "ലെസൺ 1: കോഴ്സ് ആമുഖവും അടിസ്ഥാന പാഠങ്ങളും";
-          const sub = document.createElement("div");
-          sub.className = "text-muted";
-          sub.style.fontSize = "0.88rem";
-          sub.textContent = "ദൈർഘ്യം: 15 മിനിറ്റ് • വീഡിയോ & ക്വിസ്";
-          left.append(title, sub);
+          const fallbackModules = [
+            { title: "Module 1: HTML Fundamentals & Semantic Document Structure", duration: "45 mins • Video & Assessment" },
+            { title: "Module 2: CSS Layout Systems, Flexbox, Grid & Responsive Design", duration: "60 mins • Video & Assessment" },
+            { title: "Module 3: JavaScript Core Concepts, DOM & Asynchronous APIs", duration: "75 mins • Video & Assessment" },
+            { title: "Module 4: React Components, Hooks & State Management", duration: "90 mins • Video & Assessment" }
+          ];
 
-          const lockBadge = document.createElement("span");
-          lockBadge.className = "badge badge-warning";
-          lockBadge.textContent = "🔒 രജിസ്ട്രേഷൻ ആവശ്യമാണ്";
+          fallbackModules.forEach((mod) => {
+            const fallbackDiv = document.createElement("div");
+            fallbackDiv.className = "curriculum-item";
 
-          fallbackDiv.append(left, lockBadge);
-          curriculumContainer.appendChild(fallbackDiv);
+            const left = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = mod.title;
+            const sub = document.createElement("div");
+            sub.className = "text-muted";
+            sub.style.fontSize = "0.88rem";
+            sub.textContent = `Duration: ${mod.duration}`;
+            left.append(title, sub);
+
+            const lockBadge = document.createElement("span");
+            lockBadge.className = "badge badge-warning";
+            lockBadge.textContent = "Enrollment Required";
+
+            fallbackDiv.append(left, lockBadge);
+            list.appendChild(fallbackDiv);
+          });
+
+          curriculumContainer.appendChild(list);
           return;
         }
 
-        lessonCountBadge.textContent = `ആകെ ${lessons.length} ലെസണുകൾ`;
+        lessonCountBadge.textContent = `${lessons.length} Lessons Total`;
         const list = document.createElement("div");
         list.className = "curriculum-list";
 
@@ -597,18 +969,18 @@
 
           const infoDiv = document.createElement("div");
           const titleEl = document.createElement("strong");
-          titleEl.textContent = `ലെസൺ ${lesson.order}: ${lesson.title}`;
+          titleEl.textContent = `Lesson ${lesson.order}: ${lesson.title}`;
 
           const metaEl = document.createElement("div");
           metaEl.className = "text-muted";
           metaEl.style.fontSize = "0.88rem";
-          metaEl.textContent = `ദൈർഘ്യം: ${lesson.duration}${lesson.hasQuiz ? " • ലെസൺ ക്വിസ് ഉൾപ്പെടുന്നു" : ""}`;
+          metaEl.textContent = `Duration: ${lesson.duration}${lesson.hasQuiz ? " • Includes Lesson Assessment" : ""}`;
 
           infoDiv.append(titleEl, metaEl);
 
           const badgeEl = document.createElement("span");
           badgeEl.className = "badge badge-info";
-          badgeEl.textContent = "🔒 ആക്റ്റീവ് അംഗങ്ങൾക്ക്";
+          badgeEl.textContent = "Active Members Only";
 
           item.append(infoDiv, badgeEl);
           list.appendChild(item);
@@ -617,11 +989,11 @@
         curriculumContainer.appendChild(list);
       } catch (error) {
         console.error("Curriculum preview error:", error);
-        lessonCountBadge.textContent = "വിവരങ്ങൾ ലഭ്യമാണ്";
+        lessonCountBadge.textContent = "Curriculum Information";
         curriculumContainer.innerHTML = "";
         const errP = document.createElement("p");
         errP.className = "text-muted";
-        errP.textContent = "പാഠ്യപദ്ധതി വിവരങ്ങൾ ഇപ്പോൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. അല്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.";
+        errP.textContent = "Unable to retrieve curriculum details at this moment. Please try again later.";
         curriculumContainer.appendChild(errP);
       }
     }
@@ -632,9 +1004,9 @@
       if (!identifier) return;
 
       statusBtn.disabled = true;
-      statusBtn.textContent = "പരിശോധിക്കുന്നു...";
+      statusBtn.textContent = "Verifying...";
       statusResult.className = "mt-2 alert alert-info";
-      statusResult.textContent = "Firestore ഡാറ്റാബേസിൽ നിങ്ങളുടെ വിവരങ്ങൾ പരിശോധിക്കുന്നു...";
+      statusResult.textContent = "Verifying your enrollment record in Firestore...";
 
       try {
         const record = await findEnrollmentByIdentifier(identifier);
@@ -643,41 +1015,41 @@
         if (!record) {
           statusResult.className = "mt-2 alert alert-danger";
           const msg = document.createElement("p");
-          msg.textContent = "ഈ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ ഉപയോഗിച്ച് രജിസ്ട്രേഷൻ ഒന്നും കണ്ടെത്താനായില്ല.";
+          msg.textContent = "No enrollment application was found matching the provided email address or phone number.";
           const link = document.createElement("a");
           link.href = "signup.html";
           link.className = "btn btn-primary btn-sm mt-1";
-          link.textContent = "ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക";
+          link.textContent = "Register Now";
           statusResult.append(msg, link);
         } else if (record.status === "active") {
           localStorage.setItem("student_identifier", record.email || record.phone);
           statusResult.className = "mt-2 alert alert-success";
           const heading = document.createElement("strong");
-          heading.textContent = `അഭിനന്ദനങ്ങൾ ${record.fullName}! നിങ്ങളുടെ കോഴ്സ് അക്കൗണ്ട് ആക്റ്റീവ് (Active) ആണ്.`;
+          heading.textContent = `Welcome, ${record.fullName}. Your enrollment status is Active.`;
           const desc = document.createElement("p");
           desc.className = "mt-1";
-          desc.textContent = "നിങ്ങൾക്ക് ഇപ്പോൾ തന്നെ കോഴ്സ് പേജിൽ പ്രവേശിച്ച് വീഡിയോ ക്ലാസുകളും ക്വിസുകളും ആരംഭിക്കാവുന്നതാണ്.";
+          desc.textContent = "Your account has been approved. You may now proceed to the Course portal to begin your lessons and assessments.";
           const goBtn = document.createElement("a");
           goBtn.href = "course.html";
           goBtn.className = "btn btn-secondary btn-sm mt-1";
-          goBtn.textContent = "കോഴ്സ് പേജിലേക്ക് പോകുക →";
+          goBtn.textContent = "Proceed to Course →";
           statusResult.append(heading, desc, goBtn);
         } else {
           statusResult.className = "mt-2 alert alert-warning";
           const heading = document.createElement("strong");
-          heading.textContent = `നമസ്കാരം ${record.fullName}, നിങ്ങളുടെ അപേക്ഷ പരിശോധനയിലാണ് (Pending Review).`;
+          heading.textContent = `Hello ${record.fullName}, your application is currently Pending Review.`;
           const desc = document.createElement("p");
           desc.className = "mt-1";
-          desc.textContent = "24 മണിക്കൂറിനുള്ളിൽ ഞങ്ങളുടെ ടീം വിവരങ്ങൾ പരിശോധിച്ച് നിങ്ങളുടെ കോഴ്സ് ആക്റ്റീവ് ആക്കുന്നതാണ്. ദയവായി കാത്തിരിക്കുക.";
+          desc.textContent = "Our admissions team will review your submission and activate your course access within 24 hours.";
           statusResult.append(heading, desc);
         }
       } catch (err) {
         console.error("Status check failed:", err);
         statusResult.className = "mt-2 alert alert-danger";
-        statusResult.textContent = "പരിശോധനയ്ക്കിടെ സാങ്കേതിക തകരാർ സംഭവിച്ചു. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.";
+        statusResult.textContent = "A technical error occurred while verifying your application status. Please check your network connection and try again.";
       } finally {
         statusBtn.disabled = false;
-        statusBtn.textContent = "അപേക്ഷാ നില പരിശോധിക്കുക";
+        statusBtn.textContent = "Check Application Status";
       }
     });
 
