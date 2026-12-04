@@ -16,19 +16,20 @@ import {
 
 export const STARTER_VIDEO_URL = "https://wisdom-official.github.io/course/courseorg/optional/cls001/first.mp4";
 
-export function showToast(message, duration = 3500) {
-  let toast = document.getElementById("global-toast");
+export function showToast(message, type = "info", duration = 3600) {
+  let toast = document.getElementById("pro-toast");
   if (!toast) {
     toast = document.createElement("div");
-    toast.id = "global-toast";
-    toast.className = "toast";
+    toast.id = "pro-toast";
+    toast.className = "pro-toast";
     document.body.appendChild(toast);
   }
+  toast.dataset.type = type;
   toast.textContent = message;
-  toast.classList.add("show");
+  toast.classList.add("visible");
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => {
-    toast.classList.remove("show");
+    toast.classList.remove("visible");
   }, duration);
 }
 
@@ -56,9 +57,6 @@ export function formatMalayalamDate(ts) {
   }
 }
 
-/**
- * Find an enrollment record by Email or Phone
- */
 export async function findEnrollmentByIdentifier(identifier) {
   const clean = String(identifier || "").trim();
   if (!clean) return null;
@@ -87,16 +85,13 @@ export async function findEnrollmentByIdentifier(identifier) {
     const snapRaw = await getDocs(qRaw);
     if (!snapRaw.empty) {
       const d = snapRaw.docs[0];
-      return { id: d.id, ...d.data() };
+      return { id: d.id, ...snapRaw.docs[0].data() };
     }
   }
 
   return null;
 }
 
-/**
- * Fetch lightweight lesson metadata ONLY (no videoUrl loaded into players yet)
- */
 export async function fetchLessonsMetadata() {
   const lessonsRef = collection(db, "lessons");
   const q = query(lessonsRef, orderBy("order", "asc"));
@@ -113,9 +108,6 @@ export async function fetchLessonsMetadata() {
   });
 }
 
-/**
- * Fetch full single lesson details on demand (lazy load videoUrl & description)
- */
 export async function fetchLessonDetailById(lessonId) {
   const ref = doc(db, "lessons", lessonId);
   const snap = await getDoc(ref);
@@ -123,9 +115,6 @@ export async function fetchLessonDetailById(lessonId) {
   return { id: snap.id, ...snap.data() };
 }
 
-/**
- * Lazy-load quiz for a specific lesson ONLY after lesson completion
- */
 export async function fetchQuizForLesson(lessonId) {
   const directRef = doc(db, "quizzes", `quiz_${lessonId}`);
   const directSnap = await getDoc(directRef);
@@ -142,9 +131,6 @@ export async function fetchQuizForLesson(lessonId) {
   return null;
 }
 
-/**
- * Compress image files using HTML5 Canvas to stay well below Firestore's 1MB limit
- */
 export function compressImageToDataURL(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -162,8 +148,7 @@ export function compressImageToDataURL(file, maxWidth = 900, quality = 0.72) {
         canvas.height = height;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
-        const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
-        resolve(compressedDataUrl);
+        resolve(canvas.toDataURL("image/jpeg", quality));
       };
       img.onerror = () => reject(new Error("ചിത്രം പ്രോസസ്സ് ചെയ്യാൻ സാധിച്ചില്ല."));
       img.src = event.target.result;
@@ -173,9 +158,6 @@ export function compressImageToDataURL(file, maxWidth = 900, quality = 0.72) {
   });
 }
 
-/**
- * Read non-image document (e.g. PDF) safely with size verification (< 700 KB)
- */
 export function readDocumentFileSafe(file, maxBytes = 700 * 1024) {
   return new Promise((resolve, reject) => {
     if (file.size > maxBytes) {
