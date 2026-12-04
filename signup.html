@@ -6,8 +6,288 @@
   <title>കോഴ്സ് രജിസ്ട്രേഷൻ | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-vibrant: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+      font-size: 0.93rem;
+    }
+    .nav-link:hover { color: var(--primary-vibrant); background: var(--primary-light); }
+    .nav-link.active { color: #ffffff; background: var(--primary-vibrant); }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title { font-size: 1.3rem; font-weight: 800; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-vibrant);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+
+    /* Mode Selector Cards */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 580px) { .mode-selector { grid-template-columns: 1fr; } }
+
+    .mode-option {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+      position: relative;
+    }
+    .mode-option:hover { border-color: #93c5fd; }
+    .mode-option.selected {
+      border-color: var(--primary-vibrant);
+      background: var(--primary-light);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .mode-option h4 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--text-primary); }
+    .mode-option p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* UPI Payment Card */
+    .upi-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px dashed #60a5fa;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .qr-frame {
+      width: 195px;
+      height: 195px;
+      margin: 0.9rem auto;
+      background: #ffffff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upi-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-family: monospace;
+      font-size: 0.96rem;
+      margin-top: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.45rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-vibrant); color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary); }
+    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.85rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .alert {
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+      border-left: 4px solid transparent;
+      font-size: 0.96rem;
+    }
+    .alert-info { background: var(--primary-light); color: #1e3a8a; border-left-color: var(--primary-vibrant); }
+    .alert-success { background: var(--success-bg); color: #14532d; border-left-color: var(--success); }
+    .alert-warning { background: var(--warning-bg); color: #78350f; border-left-color: var(--warning); }
+    .alert-danger { background: var(--danger-bg); color: #7f1d1d; border-left-color: var(--danger); }
+
+    /* Toast */
+    .pro-toast {
+      position: fixed;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 9999;
+      font-size: 0.94rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .pro-toast.visible { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-secondary); }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1.15rem; }
+    .mb-2 { margin-bottom: 1.15rem; }
+
+    .footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) { .card { padding: 1.3rem; } }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -22,7 +302,7 @@
     </div>
   </header>
 
-  <main class="container" style="max-width: 780px;">
+  <main class="container">
     <section class="card">
       <div class="card-header">
         <h1 class="card-title">📝 കോഴ്സ് രജിസ്ട്രേഷൻ & വെരിഫിക്കേഷൻ</h1>
@@ -33,47 +313,26 @@
         കോഴ്സിൽ ചേരുന്നതിനായി നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ നൽകുകയും എൻറോൾമെന്റ് രീതി (പെയ്ഡ് അല്ലെങ്കിൽ ഫ്രീ) തിരഞ്ഞെടുക്കുകയും ചെയ്യുക.
       </p>
 
-      <!-- Submission Result Banner -->
       <div id="submission-feedback" class="hidden" role="alert" aria-live="polite"></div>
 
       <form id="signup-form" novalidate>
-        <!-- Basic Student Information -->
         <div class="form-group">
           <label for="full-name" class="form-label">മുഴുവൻ പേര് (Full Name) *</label>
-          <input
-            type="text"
-            id="full-name"
-            class="form-control"
-            placeholder="നിങ്ങളുടെ മുഴുവൻ പേര് നൽകുക"
-            required
-          />
+          <input type="text" id="full-name" class="form-control" placeholder="നിങ്ങളുടെ മുഴുവൻ പേര് നൽകുക" required />
         </div>
 
         <div class="grid-2">
           <div class="form-group">
             <label for="email" class="form-label">ഇമെയിൽ വിലാസം (Email) *</label>
-            <input
-              type="email"
-              id="email"
-              class="form-control"
-              placeholder="example@gmail.com"
-              required
-            />
+            <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required />
           </div>
 
           <div class="form-group">
             <label for="phone" class="form-label">ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ *</label>
-            <input
-              type="tel"
-              id="phone"
-              class="form-control"
-              placeholder="10 അക്ക മൊബൈൽ നമ്പർ"
-              required
-            />
+            <input type="tel" id="phone" class="form-control" placeholder="10 അക്ക മൊബൈൽ നമ്പർ" required />
           </div>
         </div>
 
-        <!-- Enrollment Mode Selector -->
         <div class="form-group mt-2">
           <label class="form-label">എൻറോൾമെന്റ് രീതി തിരഞ്ഞെടുക്കുക (Enrollment Mode) *</label>
           <div class="mode-selector" role="radiogroup" aria-label="എൻറോൾമെന്റ് രീതി">
@@ -92,12 +351,11 @@
         <!-- PAID COURSE FLOW -->
         <div id="paid-flow-section">
           <div class="upi-box">
-            <h3 style="font-size: 1.1rem; color: var(--primary);">UPI പേയ്‌മെന്റ് വിശദാംശങ്ങൾ</h3>
+            <h3 style="font-size: 1.12rem; color: var(--primary);">UPI പേയ്‌മെന്റ് വിശദാംശങ്ങൾ</h3>
             <p class="text-muted" style="font-size: 0.9rem;">ഏതെങ്കിലും UPI ആപ്പ് (GPay, PhonePe, Paytm) വഴി ₹499 അടയ്ക്കുക</p>
 
-            <!-- Crisp SVG QR Representation -->
             <div class="qr-frame" aria-label="UPI QR കോഡ്">
-              <svg viewBox="0 0 120 120" width="165" height="165" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 120 120" width="168" height="168" xmlns="http://www.w3.org/2000/svg">
                 <rect width="120" height="120" fill="#ffffff"/>
                 <rect x="8" y="8" width="32" height="32" fill="none" stroke="#0f172a" stroke-width="5"/>
                 <rect x="16" y="16" width="16" height="16" fill="#0f172a"/>
@@ -110,7 +368,7 @@
                 <rect x="48" y="28" width="12" height="8" fill="#0f172a"/>
                 <rect x="12" y="48" width="16" height="8" fill="#0f172a"/>
                 <rect x="36" y="48" width="8" height="16" fill="#0f172a"/>
-                <rect x="52" y="48" width="16" height="16" fill="#1d4ed8"/>
+                <rect x="52" y="48" width="16" height="16" fill="#2563eb"/>
                 <rect x="76" y="48" width="12" height="8" fill="#0f172a"/>
                 <rect x="96" y="48" width="16" height="12" fill="#0f172a"/>
                 <rect x="12" y="64" width="12" height="8" fill="#0f172a"/>
@@ -125,7 +383,7 @@
               </svg>
             </div>
 
-            <div style="font-size: 0.92rem; margin-bottom: 0.35rem;">
+            <div style="font-size: 0.94rem;">
               <strong>സ്വീകർത്താവ്:</strong> Wisdom Online Academy • <strong>തുക:</strong> ₹499
             </div>
 
@@ -137,23 +395,13 @@
 
           <div class="form-group">
             <label for="upi-ref" class="form-label">UPI ട്രാൻസാക്ഷൻ / റഫറൻസ് നമ്പർ (UTR)</label>
-            <input
-              type="text"
-              id="upi-ref"
-              class="form-control"
-              placeholder="ഉദാ: 412345678901 (12 അക്ക നമ്പർ)"
-            />
+            <input type="text" id="upi-ref" class="form-control" placeholder="ഉദാ: 412345678901 (12 അക്ക നമ്പർ)" />
             <span class="form-hint">ട്രാൻസാക്ഷൻ നമ്പർ അല്ലെങ്കിൽ താഴെ പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് എന്നിവയിലൊന്ന് നിർബന്ധമാണ്.</span>
           </div>
 
           <div class="form-group">
             <label for="payment-screenshot" class="form-label">പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക (ഓപ്ഷണൽ / ഇതര തെളിവ്)</label>
-            <input
-              type="file"
-              id="payment-screenshot"
-              class="form-control"
-              accept="image/*"
-            />
+            <input type="file" id="payment-screenshot" class="form-control" accept="image/*" />
             <span class="form-hint">JPG, PNG ചിത്രങ്ങൾ സ്വീകരിക്കുന്നതാണ് (ചിത്രം സ്വയമേവ ഒപ്റ്റിമൈസ് ചെയ്യപ്പെടും).</span>
           </div>
         </div>
@@ -166,12 +414,7 @@
 
           <div class="form-group">
             <label for="free-document" class="form-label">ആവശ്യമായ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യുക *</label>
-            <input
-              type="file"
-              id="free-document"
-              class="form-control"
-              accept="image/*,.pdf"
-            />
+            <input type="file" id="free-document" class="form-control" accept="image/*,.pdf" />
             <span class="form-hint">ചിത്രങ്ങൾ (JPG/PNG) അല്ലെങ്കിൽ 700 KB-യിൽ താഴെയുള്ള PDF ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യാം.</span>
           </div>
         </div>
@@ -231,7 +474,6 @@
       }
     }
 
-    // Check URL query parameter (?mode=free or ?mode=paid)
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "free") {
       setEnrollmentMode("free");
@@ -240,19 +482,12 @@
     modeCardPaid.addEventListener("click", () => setEnrollmentMode("paid"));
     modeCardFree.addEventListener("click", () => setEnrollmentMode("free"));
     modeCardPaid.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setEnrollmentMode("paid");
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setEnrollmentMode("paid"); }
     });
     modeCardFree.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setEnrollmentMode("free");
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setEnrollmentMode("free"); }
     });
 
-    // Copy UPI ID
     copyUpiBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(upiIdText);
@@ -262,7 +497,7 @@
       }
     });
 
-    function showFeedback(type, message, includeHomeLink = false) {
+    function showFeedback(type, message, includeLinks = false) {
       feedbackBox.className = `alert alert-${type}`;
       feedbackBox.innerHTML = "";
       const p = document.createElement("p");
@@ -270,7 +505,7 @@
       p.textContent = message;
       feedbackBox.appendChild(p);
 
-      if (includeHomeLink) {
+      if (includeLinks) {
         const actions = document.createElement("div");
         actions.className = "mt-1";
         actions.style.display = "flex";
@@ -320,7 +555,6 @@
       submitBtn.textContent = "വിവരങ്ങൾ പരിശോധിച്ചു സമർപ്പിക്കുന്നു...";
 
       try {
-        // Prevent duplicate registration for same email/phone
         const existingEmail = await findEnrollmentByIdentifier(email);
         const existingPhone = await findEnrollmentByIdentifier(phone);
         if (existingEmail || existingPhone) {
@@ -329,19 +563,17 @@
             "ഈ ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ ഉപയോഗിച്ച് ഇതിനകം ഒരു അപേക്ഷ സമർപ്പിച്ചിട്ടുണ്ട്. ഹോം പേജിൽ അപേക്ഷാ നില പരിശോധിക്കുക.",
             true
           );
-          submitBtn.disabled = false;
-          submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
           return;
         }
 
-        let payload = {
+        const payload = {
           fullName,
           email,
           emailLower: normalizeEmail(email),
           phone,
           phoneNormalized: normalizePhone(phone),
           mode,
-          status: "pending_review", // Strict access control: NEVER auto-activate
+          status: "pending_review",
           createdAt: serverTimestamp()
         };
 
@@ -354,8 +586,6 @@
               "danger",
               "പെയ്ഡ് കോഴ്സിനായി UPI ട്രാൻസാക്ഷൻ നമ്പർ നൽകുകയോ പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുകയോ ചെയ്യേണ്ടതാണ്."
             );
-            submitBtn.disabled = false;
-            submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
             return;
           }
 
@@ -364,15 +594,11 @@
           if (screenshotFile) {
             if (!screenshotFile.type.startsWith("image/")) {
               showFeedback("danger", "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ടായി ഒരു ഇമേജ് ഫയൽ (JPG/PNG) മാത്രം തിരഞ്ഞെടുക്കുക.");
-              submitBtn.disabled = false;
-              submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
               return;
             }
             const compressedImg = await compressImageToDataURL(screenshotFile, 850, 0.7);
             if (compressedImg.length > 900000) {
               showFeedback("danger", "ചിത്രത്തിന്റെ വലുപ്പം വളരെ കൂടുതലാണ്. ചെറിയ ഒരു സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കുക.");
-              submitBtn.disabled = false;
-              submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
               return;
             }
             payload.proofDataUrl = compressedImg;
@@ -390,12 +616,9 @@
             true
           );
         } else {
-          // Free Mode
           const docFile = document.getElementById("free-document").files[0];
           if (!docFile) {
             showFeedback("danger", "ഫ്രീ കോഴ്സിനായി ആവശ്യമായ ഡോക്യുമെന്റ് അപ്‌ലോഡ് ചെയ്യേണ്ടതാണ്.");
-            submitBtn.disabled = false;
-            submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
             return;
           }
 
@@ -403,8 +626,6 @@
             const compressedDocImg = await compressImageToDataURL(docFile, 900, 0.72);
             if (compressedDocImg.length > 900000) {
               showFeedback("danger", "ഡോക്യുമെന്റ് ചിത്രത്തിന്റെ വലുപ്പം വളരെ കൂടുതലാണ്.");
-              submitBtn.disabled = false;
-              submitBtn.textContent = "രജിസ്ട്രേഷൻ സമർപ്പിക്കുക";
               return;
             }
             payload.documentDataUrl = compressedDocImg;
