@@ -536,10 +536,125 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
       margin-bottom: 1rem;
-      box-shadow: 0 18px 38px -8px rgba(2, 6, 23, 0.35);
+      box-shadow: 0 22px 48px -10px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(37, 99, 235, 0.14);
       position: relative;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    .video-wrapper:fullscreen,
+    .video-wrapper:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+    }
+
+    .video-wrapper video {
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    /* Studio Watermark & Live Status Pill inside Player */
+    .player-studio-hud {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.95rem;
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .studio-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .video-wrapper.is-playing:not(:hover):not(:focus-within) .player-studio-hud {
+      opacity: 0;
+    }
+
+    /* Shield top-right pop-out/share icon when Google Drive Preview iframe fallback is active */
+    .drive-popout-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 82px;
+      height: 70px;
+      z-index: 27;
+      background: transparent;
+      cursor: default;
+    }
+
+    /* Custom Clean Cinema Control Bar (Only Play/Pause, Volume, Locked Progress, Fullscreen) */
+    .custom-player-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 2rem 1.1rem 0.85rem;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.62) 58%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .video-wrapper.is-playing:not(:hover):not(:focus-within) .custom-player-controls {
+      opacity: 0;
+    }
+
+    .custom-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: not-allowed;
+      position: relative;
+    }
+
+    .custom-progress-bar.seek-unlocked {
+      cursor: pointer;
+    }
+
+    .custom-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb, #14b8a6);
+      border-radius: 999px;
+      transition: width 0.12s linear;
     }
 
     .video-wrapper:fullscreen,
@@ -1125,10 +1240,18 @@
             </div>
 
             <!-- Universal Clean Video Player Wrapper (Zero Share/External Buttons) -->
-            <div id="video-player-wrapper" class="video-wrapper" oncontextmenu="return false;">
+            <div id="video-player-wrapper" class="video-wrapper" tabindex="0" oncontextmenu="return false;">
+              <div class="player-studio-hud" aria-hidden="true">
+                <span class="studio-live-dot"></span>
+                <span>NM SOLUTION ACADEMY • PROTECTED STREAM</span>
+              </div>
+
               <!-- Native HTML5 Video without default browser share/download clutter -->
               <video
                 id="lesson-video-player"
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                disablePictureInPicture
+                disableRemotePlayback
                 playsinline
                 preload="metadata"
                 class="hidden"
@@ -1322,6 +1445,7 @@
     let lastWarnedAt = 0;
     let currentDriveFileId = null;
     let driveFallbackTimer = null;
+    let lastValidPlaybackTime = 0;
 
     function formatSeconds(sec) {
       if (!Number.isFinite(sec) || sec < 0) return "00:00";
@@ -1332,9 +1456,28 @@
 
     function warnNoFastForward() {
       const now = Date.now();
-      if (now - lastWarnedAt > 2500) {
+      if (now - lastWarnedAt > 2200) {
         lastWarnedAt = now;
-        showToast("⚠️ Fast-forwarding is disabled. Please watch the lesson continuously.");
+        showToast("🔒 Skipping or dragging forward is disabled. Watch the full lecture continuously.");
+      }
+    }
+
+    function updateQuizUnlockState(unlocked) {
+      isCurrentVideoFinished = unlocked;
+      customProgressBar.classList.toggle("seek-unlocked", unlocked);
+
+      if (unlocked) {
+        completeLessonBtn.disabled = false;
+        completeLessonBtn.textContent = "Start Lesson Assessment →";
+        completionHintText.textContent = "✅ Full lecture verified! Complete the quiz below to unlock the next module.";
+        antiSkipBadge.className = "badge badge-success";
+        antiSkipBadge.textContent = "✓ Video Verified";
+      } else {
+        completeLessonBtn.disabled = true;
+        completeLessonBtn.textContent = "🔒 Watch Full Video to Unlock Quiz";
+        completionHintText.textContent = "🔒 Watch 100% of the lecture video without skipping to unlock the assessment.";
+        antiSkipBadge.className = "badge badge-warning";
+        antiSkipBadge.textContent = "🔒 No Skip / Drag • Watch Full Video";
       }
     }
 
@@ -1436,6 +1579,7 @@
 
     function resetAllVideoPlayers() {
       maxWatchedTime = 0;
+      lastValidPlaybackTime = 0;
       currentDriveFileId = null;
       if (driveFallbackTimer) {
         clearTimeout(driveFallbackTimer);
@@ -1485,8 +1629,8 @@
 
       if (!alreadyCompleted) {
         completeLessonBtn.disabled = false;
-        completeLessonBtn.textContent = "Complete Lesson & Start Quiz →";
-        completionHintText.textContent = "Watch the full lecture above, then click Complete Lesson to start the quiz.";
+        completeLessonBtn.textContent = "Complete Video & Start Quiz →";
+        completionHintText.textContent = "Watch the full lecture above, then click Complete Video to unlock the assessment.";
         antiSkipBadge.className = "badge badge-info";
         antiSkipBadge.textContent = "▶ Protected Course Stream";
         isCurrentVideoFinished = true;
@@ -1565,53 +1709,41 @@
     videoPlayer.addEventListener("loadedmetadata", () => {
       if (driveFallbackTimer) {
         clearTimeout(driveFallbackTimer);
-        driveFallbackTimer = null;
-      }
-      playerTimeDisplay.textContent = `00:00 / ${formatSeconds(videoPlayer.duration)}`;
-    });
-
-    videoPlayer.addEventListener("error", () => {
-      if (currentDriveFileId) {
-        if (driveFallbackTimer) {
-          clearTimeout(driveFallbackTimer);
-          driveFallbackTimer = null;
-        }
-        switchDriveToMinimalPreview(currentDriveFileId, isCurrentVideoFinished);
+    // Strict Anti-Skip & Drag-Lock on Custom Progress Bar
+    customProgressBar.addEventListener("mousedown", (e) => {
+      if (!isCurrentVideoFinished) {
+        e.preventDefault();
+        warnNoFastForward();
       }
     });
 
-    // Custom Clean Player Interactions (Zero Share/Download Buttons)
-    function toggleNativePlayPause() {
-      if (videoPlayer.paused || videoPlayer.ended) {
-        videoPlayer.play().catch(() => {});
-      } else {
-        videoPlayer.pause();
+    customProgressBar.addEventListener("touchstart", (e) => {
+      if (!isCurrentVideoFinished) {
+        e.preventDefault();
+        warnNoFastForward();
       }
-    }
+    }, { passive: false });
 
-    centerPlayOverlay.addEventListener("click", toggleNativePlayPause);
-    videoPlayer.addEventListener("click", toggleNativePlayPause);
-    customPlayPauseBtn.addEventListener("click", toggleNativePlayPause);
-
-    videoPlayer.addEventListener("play", () => syncPlayPauseIcons(true));
-    videoPlayer.addEventListener("pause", () => syncPlayPauseIcons(false));
-
-    customMuteBtn.addEventListener("click", () => {
-      videoPlayer.muted = !videoPlayer.muted;
-      iconVolOn.classList.toggle("hidden", videoPlayer.muted);
-      iconVolOff.classList.toggle("hidden", !videoPlayer.muted);
-    });
-
-    // Allow rewinding backward on custom progress bar, block fast-forwarding ahead
     customProgressBar.addEventListener("click", (e) => {
       if (!Number.isFinite(videoPlayer.duration) || videoPlayer.duration <= 0) return;
+      if (!isCurrentVideoFinished) {
+        warnNoFastForward();
+        return;
+      }
       const rect = customProgressBar.getBoundingClientRect();
       const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const targetTime = clickRatio * videoPlayer.duration;
+      videoPlayer.currentTime = clickRatio * videoPlayer.duration;
+    });
 
-      if (isCurrentVideoFinished || targetTime <= maxWatchedTime + 0.5) {
-        videoPlayer.currentTime = targetTime;
-      } else {
+    // Block keyboard arrow fast-forwarding & speed keys while watching
+    videoPlayerWrapper.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggleNativePlayPause();
+        return;
+      }
+      if (!isCurrentVideoFinished && ["ArrowRight", "ArrowLeft", "KeyL", "KeyJ", "Period", "Comma"].includes(e.code)) {
+        e.preventDefault();
         warnNoFastForward();
       }
     });
@@ -1625,16 +1757,28 @@
         playerTimeDisplay.textContent = `${formatSeconds(current)} / ${formatSeconds(duration)}`;
       }
 
-      if (isCurrentVideoFinished) return;
-      if (!videoPlayer.seeking && current > maxWatchedTime && current - maxWatchedTime < 1.5) {
-        maxWatchedTime = current;
+      if (isCurrentVideoFinished) {
+        lastValidPlaybackTime = current;
+        return;
+      }
+
+      // Snap back immediately if user tries to jump forward via browser controls or console
+      if (current > lastValidPlaybackTime + 1.2) {
+        videoPlayer.currentTime = lastValidPlaybackTime;
+        warnNoFastForward();
+        return;
+      }
+
+      if (!videoPlayer.seeking && current >= lastValidPlaybackTime) {
+        lastValidPlaybackTime = current;
+        maxWatchedTime = Math.max(maxWatchedTime, current);
       }
     });
 
     videoPlayer.addEventListener("seeking", () => {
       if (isCurrentVideoFinished) return;
-      if (videoPlayer.currentTime > maxWatchedTime + 1.2) {
-        videoPlayer.currentTime = maxWatchedTime;
+      if (Math.abs(videoPlayer.currentTime - lastValidPlaybackTime) > 0.8) {
+        videoPlayer.currentTime = lastValidPlaybackTime;
         warnNoFastForward();
       }
     });
@@ -1778,7 +1922,7 @@
         : [];
       const total = lessonsMeta.length || 1;
       const pct = Math.min(100, Math.round((completed.length / total) * 100));
-      progressSummaryEl.textContent = `Completed Lessons: ${completed.length} of ${lessonsMeta.length} (${pct}%)`;
+      progressSummaryEl.textContent = `Completed Modules (Video + Quiz): ${completed.length} of ${lessonsMeta.length} (${pct}%)`;
       if (progressTrackFillEl) {
         progressTrackFillEl.style.width = `${pct}%`;
       }
@@ -1838,7 +1982,7 @@
         meta.style.fontSize = "0.82rem";
         meta.textContent = isUnlocked
           ? `Duration: ${lesson.duration}`
-          : `Complete Lesson ${prevLesson ? prevLesson.order : index} first`;
+          : `Complete Lesson ${prevLesson ? prevLesson.order : index} (Video + Quiz) first`;
 
         left.append(title, meta);
 
@@ -1857,7 +2001,7 @@
         li.append(left, right);
         li.addEventListener("click", () => {
           if (!isUnlocked) {
-            showToast(`🔒 Please complete Lesson ${prevLesson ? prevLesson.order : index} before opening this module.`);
+            showToast(`🔒 Please complete Lesson ${prevLesson ? prevLesson.order : index} (Video & Quiz) before opening this module.`);
             return;
           }
           openLessonOnDemand(lesson);
@@ -1895,27 +2039,23 @@
           fullLesson = {
             id: "starter_cls001",
             order: 1,
-            title: "Introduction to Complete Web Development & HTML Foundations",
-            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Review this introductory session carefully and complete the video to unlock your assessment.",
-            videoUrl: STARTER_VIDEO_URL
-          };
-        } else {
-          fullLesson = await fetchLessonDetailById(lessonMeta.id);
-        }
+    async function markCurrentLessonFullyCompleted() {
+      if (!currentLessonId || !currentStudent) return;
+      const existingCompleted = Array.isArray(currentStudent.completedLessons)
+        ? [...currentStudent.completedLessons]
+        : [];
 
-        if (!fullLesson) {
-          activeLessonDesc.textContent = "Lesson details could not be retrieved.";
-          videoStatusEl.textContent = "";
-          return;
-        }
-
-        activeLessonDesc.textContent = fullLesson.description || "No supplementary notes have been provided for this lesson.";
-        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL, alreadyCompleted);
-      } catch (err) {
-        console.error("Lazy video load error:", err);
-        activeLessonDesc.textContent = "An error occurred while loading the lesson content.";
-        videoStatusEl.textContent = "";
+      if (!existingCompleted.includes(currentLessonId)) {
+        existingCompleted.push(currentLessonId);
+        currentStudent.completedLessons = existingCompleted;
+        await updateDoc(doc(db, "enrollments", currentStudent.id), {
+          completedLessons: existingCompleted,
+          lastActiveAt: serverTimestamp()
+        });
+        updateProgressHeader();
+        renderSidebarLessons();
       }
+      lessonCompletedPill.classList.remove("hidden");
     }
 
     async function handleLessonFinishedAndLoadQuiz() {
@@ -1930,21 +2070,6 @@
       completeLessonBtn.textContent = "Loading Assessment...";
 
       try {
-        const existingCompleted = Array.isArray(currentStudent.completedLessons)
-          ? [...currentStudent.completedLessons]
-          : [];
-        if (!existingCompleted.includes(currentLessonId)) {
-          existingCompleted.push(currentLessonId);
-          currentStudent.completedLessons = existingCompleted;
-          await updateDoc(doc(db, "enrollments", currentStudent.id), {
-            completedLessons: existingCompleted,
-            lastActiveAt: serverTimestamp()
-          });
-          updateProgressHeader();
-          renderSidebarLessons();
-        }
-        lessonCompletedPill.classList.remove("hidden");
-
         quizCard.classList.remove("hidden");
         quizContainer.innerHTML = "";
         const loadingMsg = document.createElement("p");
@@ -1973,6 +2098,11 @@
           };
         }
 
+        // Only unlock next lesson immediately if this module has NO quiz questions
+        if (!quizDoc || !Array.isArray(quizDoc.questions) || quizDoc.questions.length === 0) {
+          await markCurrentLessonFullyCompleted();
+        }
+
         renderInteractiveQuiz(quizDoc);
         quizCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
@@ -1994,7 +2124,7 @@
       if (!quizDoc || !Array.isArray(quizDoc.questions) || quizDoc.questions.length === 0) {
         const info = document.createElement("div");
         info.className = "alert alert-success";
-        info.textContent = "You have completed this lesson. No separate assessment is required for this module.";
+        info.textContent = "✅ Lesson completed! The next module in your curriculum is now unlocked.";
         quizContainer.appendChild(info);
         return;
       }
@@ -2040,7 +2170,7 @@
       const submitQuizBtn = document.createElement("button");
       submitQuizBtn.type = "submit";
       submitQuizBtn.className = "btn btn-primary";
-      submitQuizBtn.textContent = "Submit Answers & View Score";
+      submitQuizBtn.textContent = "Submit Answers & Unlock Next Lesson";
 
       const resultBanner = document.createElement("div");
       resultBanner.id = "quiz-score-banner";
@@ -2050,8 +2180,21 @@
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        let score = 0;
         const total = quizDoc.questions.length;
+
+        // Require all questions to be answered before grading & unlocking next lesson
+        let unansweredCount = 0;
+        quizDoc.questions.forEach((_, qIdx) => {
+          const selected = form.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+          if (!selected) unansweredCount++;
+        });
+
+        if (unansweredCount > 0) {
+          showToast(`⚠️ Please answer all ${total} questions before submitting.`);
+          return;
+        }
+
+        let score = 0;
 
         quizDoc.questions.forEach((qItem, qIdx) => {
           const selected = form.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
@@ -2080,15 +2223,16 @@
           }
         });
 
-        resultBanner.className = "mt-2 alert alert-info";
-        resultBanner.textContent = `Assessment Score: ${score} out of ${total} (${Math.round((score / total) * 100)}%)`;
+        resultBanner.className = "mt-2 alert alert-success";
+        resultBanner.textContent = `✅ Assessment Completed! Score: ${score} out of ${total} (${Math.round((score / total) * 100)}%). Next lesson is now unlocked!`;
 
         try {
           const existingScores = currentStudent.quizScores || {};
           existingScores[currentLessonId] = { score, total, updatedAt: new Date().toISOString() };
           currentStudent.quizScores = existingScores;
           await updateDoc(doc(db, "enrollments", currentStudent.id), { quizScores: existingScores });
-          showToast("Assessment score saved to your student record.");
+          await markCurrentLessonFullyCompleted();
+          showToast("🎉 Lesson & Quiz completed! Next lesson unlocked.");
         } catch (err) {
           console.error("Failed to save quiz score:", err);
         }
