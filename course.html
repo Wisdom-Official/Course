@@ -525,9 +525,7 @@
       color: var(--text-secondary);
     }
 
-    /* ==========================================================================
-       CLEAN DISTRACTION-FREE VIDEO STUDIO PLAYER (Google Drive, MP4, Vimeo, YT)
-       ========================================================================== */
+    /* Universal Video Player Frame (Supports Direct MP4, Vimeo & YouTube) */
     .video-wrapper {
       width: 100%;
       background: #020617;
@@ -536,125 +534,8 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
       margin-bottom: 1rem;
-      box-shadow: 0 22px 48px -10px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 18px 38px -8px rgba(2, 6, 23, 0.35);
       position: relative;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .video-wrapper:fullscreen,
-    .video-wrapper:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-      border: none;
-      margin: 0;
-      background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video-wrapper video,
-    .video-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: none;
-    }
-
-    .video-wrapper video {
-      object-fit: contain;
-      cursor: pointer;
-    }
-
-    /* Studio Watermark & Live Status Pill inside Player */
-    .player-studio-hud {
-      position: absolute;
-      top: 0.85rem;
-      left: 0.95rem;
-      z-index: 26;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.72rem;
-      border-radius: 999px;
-      background: rgba(2, 6, 23, 0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .studio-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    .video-wrapper.is-playing:not(:hover):not(:focus-within) .player-studio-hud {
-      opacity: 0;
-    }
-
-    /* Shield top-right pop-out/share icon when Google Drive Preview iframe fallback is active */
-    .drive-popout-shield {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 82px;
-      height: 70px;
-      z-index: 27;
-      background: transparent;
-      cursor: default;
-    }
-
-    /* Custom Clean Cinema Control Bar (Only Play/Pause, Volume, Locked Progress, Fullscreen) */
-    .custom-player-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
-      padding: 2rem 1.1rem 0.85rem;
-      background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.62) 58%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      opacity: 1;
-      transition: opacity 0.25s ease;
-    }
-
-    .video-wrapper.is-playing:not(:hover):not(:focus-within) .custom-player-controls {
-      opacity: 0;
-    }
-
-    .custom-progress-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: not-allowed;
-      position: relative;
-    }
-
-    .custom-progress-bar.seek-unlocked {
-      cursor: pointer;
-    }
-
-    .custom-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #2563eb, #14b8a6);
-      border-radius: 999px;
-      transition: width 0.12s linear;
     }
 
     .video-wrapper:fullscreen,
@@ -677,143 +558,6 @@
 
     .video-wrapper video {
       object-fit: contain;
-      cursor: pointer;
-    }
-
-    /* Shield top-right pop-out/share icon when Google Drive Preview iframe fallback is active */
-    .drive-popout-shield {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 72px;
-      height: 64px;
-      z-index: 25;
-      background: transparent;
-      cursor: default;
-    }
-
-    /* Custom Clean Cinema Control Bar (Only Play/Pause, Volume, Time, Fullscreen - ZERO Share/Download Buttons) */
-    .custom-player-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
-      padding: 1.75rem 1rem 0.75rem;
-      background: linear-gradient(to top, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.55) 60%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      opacity: 1;
-      transition: opacity 0.25s ease;
-    }
-
-    .video-wrapper.is-playing:not(:hover):not(:focus-within) .custom-player-controls {
-      opacity: 0;
-    }
-
-    .custom-progress-bar {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .custom-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #2563eb);
-      border-radius: 999px;
-      transition: width 0.15s linear;
-    }
-
-    .custom-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      color: #ffffff;
-    }
-
-    .custom-controls-left,
-    .custom-controls-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .player-icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-
-    .player-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
-      transform: scale(1.04);
-    }
-
-    .player-time-display {
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    /* Big Center Play Overlay before video starts */
-    .center-play-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      background: rgba(2, 6, 23, 0.42);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      cursor: pointer;
-      transition: opacity 0.22s ease;
-    }
-
-    .center-play-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary-vibrant), var(--accent));
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      transition: transform 0.2s ease;
-    }
-
-    .center-play-overlay:hover .center-play-circle {
-      transform: scale(1.08);
-    }
-
-    .center-play-label {
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.75);
-      padding: 0.32rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .video-toolbar {
@@ -850,6 +594,10 @@
     .btn-fullscreen:hover {
       background: linear-gradient(135deg, #1e293b, #334155);
       transform: translateY(-1px);
+    }
+
+    .video-wrapper video {
+      object-fit: contain;
     }
 
     /* Lesson Notes Panel */
@@ -1092,7 +840,7 @@
 
     @media (max-width: 480px) {
       .container {
-        padding: 1.1rem 0.85rem 2rem;
+        padding: 1rem 0.75rem 2rem;
       }
       .card {
         padding: 1.1rem 1rem;
@@ -1109,6 +857,18 @@
       }
       #complete-lesson-btn {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.25rem 0.9rem 2rem;
+      }
+      .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.86rem;
+        padding: 0.5rem 0.7rem;
       }
     }
 
@@ -1239,84 +999,21 @@
               <span id="lesson-completed-pill" class="badge badge-success hidden">✓ Completed</span>
             </div>
 
-            <!-- Universal Clean Video Player Wrapper (Zero Share/External Buttons) -->
-            <div id="video-player-wrapper" class="video-wrapper" tabindex="0" oncontextmenu="return false;">
-              <div class="player-studio-hud" aria-hidden="true">
-                <span class="studio-live-dot"></span>
-                <span>NM SOLUTION ACADEMY • PROTECTED STREAM</span>
-              </div>
-
-              <!-- Native HTML5 Video without default browser share/download clutter -->
+            <!-- Universal Video Player Wrapper (Handles MP4, Vimeo & YouTube seamlessly) -->
+            <div id="video-player-wrapper" class="video-wrapper" oncontextmenu="return false;">
               <video
                 id="lesson-video-player"
-                controlsList="nodownload noplaybackrate noremoteplayback"
+                controls
+                controlsList="nodownload noplaybackrate"
                 disablePictureInPicture
-                disableRemotePlayback
                 playsinline
                 preload="metadata"
                 class="hidden"
               ></video>
-
-              <!-- Big Center Play Overlay for Native Video -->
-              <div id="center-play-overlay" class="center-play-overlay hidden">
-                <div class="center-play-circle">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                  </svg>
-                </div>
-                <span class="center-play-label">Click to Play Lecture</span>
-              </div>
-
-              <!-- Custom Clean Cinema Controls (Play/Pause, Mute, Progress, Fullscreen ONLY) -->
-              <div id="custom-player-controls" class="custom-player-controls hidden">
-                <div id="custom-progress-bar" class="custom-progress-bar" title="Lesson Progress">
-                  <div id="custom-progress-fill" class="custom-progress-fill"></div>
-                </div>
-                <div class="custom-controls-row">
-                  <div class="custom-controls-left">
-                    <button type="button" id="custom-play-pause-btn" class="player-icon-btn" aria-label="Play or Pause">
-                      <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                      </svg>
-                      <svg id="icon-pause" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <rect x="6" y="4" width="4" height="16"></rect>
-                        <rect x="14" y="4" width="4" height="16"></rect>
-                      </svg>
-                    </button>
-                    <button type="button" id="custom-mute-btn" class="player-icon-btn" aria-label="Mute or Unmute">
-                      <svg id="icon-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                      </svg>
-                      <svg id="icon-vol-off" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="23" y1="9" x2="17" y2="15"></line>
-                        <line x1="17" y1="9" x2="23" y2="15"></line>
-                      </svg>
-                    </button>
-                    <span id="player-time-display" class="player-time-display">00:00 / 00:00</span>
-                  </div>
-                  <div class="custom-controls-right">
-                    <button type="button" id="custom-inner-fs-btn" class="player-icon-btn" aria-label="Fullscreen">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <polyline points="9 21 3 21 3 15"></polyline>
-                        <line x1="21" y1="3" x2="14" y2="10"></line>
-                        <line x1="3" y1="21" x2="10" y2="14"></line>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Shield that blocks the top-right pop-out/share icon if Drive preview iframe is used -->
-              <div id="drive-popout-shield" class="drive-popout-shield hidden" title="Protected Course Video"></div>
-
-              <!-- Iframe fallback for Google Drive Preview, Vimeo, or YouTube -->
               <iframe
                 id="lesson-embed-player"
                 class="hidden"
-                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; screen-wake-lock"
                 allowfullscreen
                 webkitallowfullscreen
                 mozallowfullscreen
@@ -1407,24 +1104,9 @@
     const activeLessonBadge = document.getElementById("active-lesson-badge");
     const activeLessonTitle = document.getElementById("active-lesson-title");
     const lessonCompletedPill = document.getElementById("lesson-completed-pill");
-
     const videoPlayerWrapper = document.getElementById("video-player-wrapper");
     const videoPlayer = document.getElementById("lesson-video-player");
-    const centerPlayOverlay = document.getElementById("center-play-overlay");
-    const customPlayerControls = document.getElementById("custom-player-controls");
-    const customProgressBar = document.getElementById("custom-progress-bar");
-    const customProgressFill = document.getElementById("custom-progress-fill");
-    const customPlayPauseBtn = document.getElementById("custom-play-pause-btn");
-    const iconPlay = document.getElementById("icon-play");
-    const iconPause = document.getElementById("icon-pause");
-    const customMuteBtn = document.getElementById("custom-mute-btn");
-    const iconVolOn = document.getElementById("icon-vol-on");
-    const iconVolOff = document.getElementById("icon-vol-off");
-    const playerTimeDisplay = document.getElementById("player-time-display");
-    const customInnerFsBtn = document.getElementById("custom-inner-fs-btn");
-
     const embedPlayer = document.getElementById("lesson-embed-player");
-    const drivePopoutShield = document.getElementById("drive-popout-shield");
     const toggleFullscreenBtn = document.getElementById("toggle-fullscreen-btn");
     const fullscreenBtnLabel = document.getElementById("fullscreen-btn-label");
     const videoStatusEl = document.getElementById("video-loading-status");
@@ -1443,41 +1125,12 @@
     let maxWatchedTime = 0;
     let isCurrentVideoFinished = false;
     let lastWarnedAt = 0;
-    let currentDriveFileId = null;
-    let driveFallbackTimer = null;
-    let lastValidPlaybackTime = 0;
-
-    function formatSeconds(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "00:00";
-      const mins = Math.floor(sec / 60);
-      const secs = Math.floor(sec % 60);
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
 
     function warnNoFastForward() {
       const now = Date.now();
-      if (now - lastWarnedAt > 2200) {
+      if (now - lastWarnedAt > 2500) {
         lastWarnedAt = now;
-        showToast("🔒 Skipping or dragging forward is disabled. Watch the full lecture continuously.");
-      }
-    }
-
-    function updateQuizUnlockState(unlocked) {
-      isCurrentVideoFinished = unlocked;
-      customProgressBar.classList.toggle("seek-unlocked", unlocked);
-
-      if (unlocked) {
-        completeLessonBtn.disabled = false;
-        completeLessonBtn.textContent = "Start Lesson Assessment →";
-        completionHintText.textContent = "✅ Full lecture verified! Complete the quiz below to unlock the next module.";
-        antiSkipBadge.className = "badge badge-success";
-        antiSkipBadge.textContent = "✓ Video Verified";
-      } else {
-        completeLessonBtn.disabled = true;
-        completeLessonBtn.textContent = "🔒 Watch Full Video to Unlock Quiz";
-        completionHintText.textContent = "🔒 Watch 100% of the lecture video without skipping to unlock the assessment.";
-        antiSkipBadge.className = "badge badge-warning";
-        antiSkipBadge.textContent = "🔒 No Skip / Drag • Watch Full Video";
+        showToast("⚠️ Fast-forwarding is disabled. Please watch the lesson continuously.");
       }
     }
 
@@ -1499,24 +1152,8 @@
     }
 
     /**
-     * Extracts Google Drive File ID from any Google Drive URL format:
-     * - https://drive.google.com/file/d/FILE_ID/view?usp=drivesdk
-     * - https://drive.google.com/file/d/FILE_ID/preview
-     * - https://drive.google.com/open?id=FILE_ID
-     * - https://drive.google.com/uc?id=FILE_ID&export=download
-     */
-    function extractGoogleDriveFileId(url) {
-      if (!url || !url.includes("drive.google.com")) return null;
-      const filePathMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (filePathMatch) return filePathMatch[1];
-      const queryIdMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (queryIdMatch) return queryIdMatch[1];
-      return null;
-    }
-
-    /**
-     * Parses any video URL pasted into Firebase (Google Drive links, direct MP4/WebM files,
-     * Vimeo links, or YouTube links) and converts it into a clean, ad-free playback stream.
+     * Parses any video URL (Vimeo share links, Vimeo player links, YouTube links, or direct MP4/WebM files)
+     * and returns the exact playback configuration so every format works seamlessly.
      */
     function resolveVideoSource(rawUrl) {
       const cleanUrl = (rawUrl || "").trim();
@@ -1524,68 +1161,34 @@
         return { type: "direct", src: STARTER_VIDEO_URL, label: "Default Lecture Video" };
       }
 
-      // 1. Google Drive URLs (Handles /view?usp=drivesdk, /preview, /open?id=, /uc?id=)
-      const driveId = extractGoogleDriveFileId(cleanUrl);
-      if (driveId) {
-        return {
-          type: "gdrive",
-          fileId: driveId,
-          // Primary direct stream URL (works cleanly in <video> with ZERO Drive share/popout buttons)
-          src: `https://drive.google.com/uc?export=download&id=${driveId}`,
-          // Automatic fallback preview embed if file > 100MB triggers Google virus-scan page
-          previewSrc: `https://drive.google.com/file/d/${driveId}/preview?rm=minimal`,
-          label: "Protected HD Stream"
-        };
-      }
-
-      // 2. Vimeo URLs
+      // 1. Match Vimeo URLs (e.g., https://vimeo.com/1252871815?fl=ip&fe=ec&share=copy or https://vimeo.com/1252871815/hash)
       const vimeoMatch = cleanUrl.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)(?:\/([a-zA-Z0-9]+))?/);
       if (vimeoMatch) {
         const videoId = vimeoMatch[1];
         const privacyHash = vimeoMatch[2];
-        const params = "title=0&byline=0&portrait=0&badge=0&speed=0&dnt=1";
         const embedUrl = privacyHash
-          ? `https://player.vimeo.com/video/${videoId}?h=${privacyHash}&${params}`
-          : `https://player.vimeo.com/video/${videoId}?${params}`;
+          ? `https://player.vimeo.com/video/${videoId}?h=${privacyHash}&title=0&byline=0&portrait=0&speed=0`
+          : `https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0&speed=0`;
         return { type: "vimeo", src: embedUrl, label: "Vimeo HD Stream" };
       }
 
-      // 3. YouTube URLs
+      // 2. Match YouTube URLs (watch?v=, youtu.be/, embed/, shorts/)
       const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
         const ytId = ytMatch[1];
         return {
           type: "youtube",
-          src: `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`,
+          src: `https://www.youtube.com/embed/${ytId}?rel=0&disablekb=1`,
           label: "YouTube Stream"
         };
       }
 
-      // 4. Direct MP4 / WebM / Firebase Storage / Cloudflare R2 Video URL
+      // 3. Direct MP4 / WebM / Firebase Storage Video URL
       return { type: "direct", src: cleanUrl, label: "Direct HD Video" };
-    }
-
-    function syncPlayPauseIcons(isPlaying) {
-      videoPlayerWrapper.classList.toggle("is-playing", isPlaying);
-      if (isPlaying) {
-        centerPlayOverlay.classList.add("hidden");
-        iconPlay.classList.add("hidden");
-        iconPause.classList.remove("hidden");
-      } else {
-        iconPlay.classList.remove("hidden");
-        iconPause.classList.add("hidden");
-      }
     }
 
     function resetAllVideoPlayers() {
       maxWatchedTime = 0;
-      lastValidPlaybackTime = 0;
-      currentDriveFileId = null;
-      if (driveFallbackTimer) {
-        clearTimeout(driveFallbackTimer);
-        driveFallbackTimer = null;
-      }
-
       if (activeVimeoPlayer) {
         try {
           activeVimeoPlayer.destroy();
@@ -1600,41 +1203,8 @@
       videoPlayer.load();
       videoPlayer.classList.add("hidden");
 
-      centerPlayOverlay.classList.add("hidden");
-      customPlayerControls.classList.add("hidden");
-      customProgressFill.style.width = "0%";
-      playerTimeDisplay.textContent = "00:00 / 00:00";
-      syncPlayPauseIcons(false);
-
-      drivePopoutShield.classList.add("hidden");
       embedPlayer.removeAttribute("src");
       embedPlayer.classList.add("hidden");
-    }
-
-    /**
-     * Seamless fallback for large (>100MB) Google Drive videos:
-     * Loads minimal Drive preview and masks the top-right pop-out/share button.
-     */
-    function switchDriveToMinimalPreview(fileId, alreadyCompleted) {
-      videoPlayer.pause();
-      videoPlayer.removeAttribute("src");
-      videoPlayer.classList.add("hidden");
-      centerPlayOverlay.classList.add("hidden");
-      customPlayerControls.classList.add("hidden");
-
-      embedPlayer.src = `https://drive.google.com/file/d/${fileId}/preview?rm=minimal`;
-      embedPlayer.classList.remove("hidden");
-      drivePopoutShield.classList.remove("hidden");
-      videoStatusEl.textContent = "HD Stream ready. Watch the full lecture to unlock the assessment.";
-
-      if (!alreadyCompleted) {
-        completeLessonBtn.disabled = false;
-        completeLessonBtn.textContent = "Complete Video & Start Quiz →";
-        completionHintText.textContent = "Watch the full lecture above, then click Complete Video to unlock the assessment.";
-        antiSkipBadge.className = "badge badge-info";
-        antiSkipBadge.textContent = "▶ Protected Course Stream";
-        isCurrentVideoFinished = true;
-      }
     }
 
     function mountVideoSource(rawUrl, alreadyCompleted = false) {
@@ -1642,24 +1212,7 @@
       updateQuizUnlockState(alreadyCompleted);
       const resolved = resolveVideoSource(rawUrl);
 
-      if (resolved.type === "gdrive" || resolved.type === "direct") {
-        currentDriveFileId = resolved.type === "gdrive" ? resolved.fileId : null;
-        videoPlayer.src = resolved.src;
-        videoPlayer.classList.remove("hidden");
-        centerPlayOverlay.classList.remove("hidden");
-        customPlayerControls.classList.remove("hidden");
-        videoPlayer.load();
-        videoStatusEl.textContent = `${resolved.label} ready. Watch the full lecture without skipping.`;
-
-        // If Google Drive returns an HTML warning page for large files (>100MB), auto-switch cleanly
-        if (resolved.type === "gdrive") {
-          driveFallbackTimer = setTimeout(() => {
-            if (videoPlayer.readyState === 0 && currentDriveFileId === resolved.fileId) {
-              switchDriveToMinimalPreview(resolved.fileId, alreadyCompleted);
-            }
-          }, 4500);
-        }
-      } else if (resolved.type === "vimeo" || resolved.type === "youtube") {
+      if (resolved.type === "vimeo" || resolved.type === "youtube") {
         embedPlayer.src = resolved.src;
         embedPlayer.classList.remove("hidden");
         videoStatusEl.textContent = `${resolved.label} ready. Watch the full lecture without skipping.`;
@@ -1668,6 +1221,7 @@
           try {
             activeVimeoPlayer = new window.Vimeo.Player(embedPlayer);
 
+            // Prevent fast-forwarding on Vimeo videos unless already completed
             activeVimeoPlayer.on("timeupdate", (data) => {
               if (alreadyCompleted || isCurrentVideoFinished) return;
               if (data.seconds > maxWatchedTime + 1.8) {
@@ -1686,6 +1240,7 @@
               }
             });
 
+            // Enforce strict 1x playback speed on Vimeo player
             activeVimeoPlayer.on("playbackratechange", (data) => {
               if (data.playbackRate !== 1) {
                 activeVimeoPlayer.setPlaybackRate(1).catch(() => {});
@@ -1702,124 +1257,26 @@
             console.warn("Vimeo SDK event binding skipped:", err);
           }
         }
-      }
-    }
-
-    // Handle Google Drive stream fallback if browser cannot decode large Drive redirect directly
-    videoPlayer.addEventListener("loadedmetadata", () => {
-      if (driveFallbackTimer) {
-        clearTimeout(driveFallbackTimer);
-        driveFallbackTimer = null;
-      }
-      const duration = videoPlayer.duration || 0;
-      playerTimeDisplay.textContent = `00:00 / ${formatSeconds(duration)}`;
-    });
-
-    videoPlayer.addEventListener("error", () => {
-      if (currentDriveFileId) {
-        if (driveFallbackTimer) {
-          clearTimeout(driveFallbackTimer);
-          driveFallbackTimer = null;
-        }
-        const completed = Array.isArray(currentStudent?.completedLessons)
-          ? currentStudent.completedLessons.includes(currentLessonId)
-          : false;
-        switchDriveToMinimalPreview(currentDriveFileId, completed);
-      }
-    });
-
-    function toggleNativePlayPause() {
-      if (videoPlayer.classList.contains("hidden")) return;
-      if (videoPlayer.paused || videoPlayer.ended) {
-        videoPlayer.play().catch(() => {});
       } else {
-        videoPlayer.pause();
+        videoPlayer.src = resolved.src;
+        videoPlayer.classList.remove("hidden");
+        videoPlayer.load();
+        videoStatusEl.textContent = "Video ready. Watch the full lecture without skipping.";
       }
     }
 
-    centerPlayOverlay.addEventListener("click", toggleNativePlayPause);
-    videoPlayer.addEventListener("click", toggleNativePlayPause);
-    customPlayPauseBtn.addEventListener("click", toggleNativePlayPause);
-
-    videoPlayer.addEventListener("play", () => syncPlayPauseIcons(true));
-    videoPlayer.addEventListener("pause", () => syncPlayPauseIcons(false));
-
-    customMuteBtn.addEventListener("click", () => {
-      videoPlayer.muted = !videoPlayer.muted;
-      iconVolOn.classList.toggle("hidden", videoPlayer.muted);
-      iconVolOff.classList.toggle("hidden", !videoPlayer.muted);
-    });
-
-    // Strict Anti-Skip & Drag-Lock on Custom Progress Bar
-    customProgressBar.addEventListener("mousedown", (e) => {
-      if (!isCurrentVideoFinished) {
-        e.preventDefault();
-        warnNoFastForward();
-      }
-    });
-
-    customProgressBar.addEventListener("touchstart", (e) => {
-      if (!isCurrentVideoFinished) {
-        e.preventDefault();
-        warnNoFastForward();
-      }
-    }, { passive: false });
-
-    customProgressBar.addEventListener("click", (e) => {
-      if (!Number.isFinite(videoPlayer.duration) || videoPlayer.duration <= 0) return;
-      if (!isCurrentVideoFinished) {
-        warnNoFastForward();
-        return;
-      }
-      const rect = customProgressBar.getBoundingClientRect();
-      const clickRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      videoPlayer.currentTime = clickRatio * videoPlayer.duration;
-    });
-
-    // Block keyboard arrow fast-forwarding & speed keys while watching
-    videoPlayerWrapper.addEventListener("keydown", (e) => {
-      if (e.code === "Space") {
-        e.preventDefault();
-        toggleNativePlayPause();
-        return;
-      }
-      if (!isCurrentVideoFinished && ["ArrowRight", "ArrowLeft", "KeyL", "KeyJ", "Period", "Comma"].includes(e.code)) {
-        e.preventDefault();
-        warnNoFastForward();
-      }
-    });
-
-    // Strict Anti-Skip & Speed Control for Direct / Google Drive HTML5 Video Player
+    // Strict Anti-Skip & Speed Control for Direct HTML5 Video Player
     videoPlayer.addEventListener("timeupdate", () => {
-      const duration = videoPlayer.duration || 0;
-      const current = videoPlayer.currentTime || 0;
-      if (duration > 0) {
-        customProgressFill.style.width = `${Math.min(100, (current / duration) * 100)}%`;
-        playerTimeDisplay.textContent = `${formatSeconds(current)} / ${formatSeconds(duration)}`;
-      }
-
-      if (isCurrentVideoFinished) {
-        lastValidPlaybackTime = current;
-        return;
-      }
-
-      // Snap back immediately if user tries to jump forward via browser controls or console
-      if (current > lastValidPlaybackTime + 1.2) {
-        videoPlayer.currentTime = lastValidPlaybackTime;
-        warnNoFastForward();
-        return;
-      }
-
-      if (!videoPlayer.seeking && current >= lastValidPlaybackTime) {
-        lastValidPlaybackTime = current;
-        maxWatchedTime = Math.max(maxWatchedTime, current);
+      if (isCurrentVideoFinished) return;
+      if (!videoPlayer.seeking && videoPlayer.currentTime > maxWatchedTime && videoPlayer.currentTime - maxWatchedTime < 1.5) {
+        maxWatchedTime = videoPlayer.currentTime;
       }
     });
 
     videoPlayer.addEventListener("seeking", () => {
       if (isCurrentVideoFinished) return;
-      if (Math.abs(videoPlayer.currentTime - lastValidPlaybackTime) > 0.8) {
-        videoPlayer.currentTime = lastValidPlaybackTime;
+      if (videoPlayer.currentTime > maxWatchedTime + 1.2) {
+        videoPlayer.currentTime = maxWatchedTime;
         warnNoFastForward();
       }
     });
@@ -1845,11 +1302,13 @@
           } else if (videoPlayerWrapper.webkitRequestFullscreen) {
             await videoPlayerWrapper.webkitRequestFullscreen();
           } else if (!videoPlayer.classList.contains("hidden") && videoPlayer.webkitEnterFullscreen) {
+            // iOS Safari native video fallback
             videoPlayer.webkitEnterFullscreen();
           } else if (activeVimeoPlayer && activeVimeoPlayer.requestFullscreen) {
             await activeVimeoPlayer.requestFullscreen();
           }
 
+          // Automatically lock landscape orientation on mobile devices if supported
           if (screen.orientation && screen.orientation.lock) {
             screen.orientation.lock("landscape").catch(() => {});
           }
@@ -1862,7 +1321,7 @@
         }
       } catch (err) {
         console.warn("Fullscreen request failed:", err);
-        showToast("Use the fullscreen button to expand the video.");
+        showToast("Use the fullscreen icon inside the video player corner.");
       }
     }
 
@@ -1885,7 +1344,6 @@
     }
 
     toggleFullscreenBtn.addEventListener("click", toggleVideoFullscreen);
-    customInnerFsBtn.addEventListener("click", toggleVideoFullscreen);
     document.addEventListener("fullscreenchange", syncFullscreenButtonState);
     document.addEventListener("webkitfullscreenchange", syncFullscreenButtonState);
 
@@ -1963,7 +1421,7 @@
         : [];
       const total = lessonsMeta.length || 1;
       const pct = Math.min(100, Math.round((completed.length / total) * 100));
-      progressSummaryEl.textContent = `Completed Modules (Video + Quiz): ${completed.length} of ${lessonsMeta.length} (${pct}%)`;
+      progressSummaryEl.textContent = `Completed Lessons: ${completed.length} of ${lessonsMeta.length} (${pct}%)`;
       if (progressTrackFillEl) {
         progressTrackFillEl.style.width = `${pct}%`;
       }
@@ -2023,7 +1481,7 @@
         meta.style.fontSize = "0.82rem";
         meta.textContent = isUnlocked
           ? `Duration: ${lesson.duration}`
-          : `Complete Lesson ${prevLesson ? prevLesson.order : index} (Video + Quiz) first`;
+          : `Complete Lesson ${prevLesson ? prevLesson.order : index} first`;
 
         left.append(title, meta);
 
@@ -2042,7 +1500,7 @@
         li.append(left, right);
         li.addEventListener("click", () => {
           if (!isUnlocked) {
-            showToast(`🔒 Please complete Lesson ${prevLesson ? prevLesson.order : index} (Video & Quiz) before opening this module.`);
+            showToast(`🔒 Please complete Lesson ${prevLesson ? prevLesson.order : index} before opening this module.`);
             return;
           }
           openLessonOnDemand(lesson);
@@ -2081,7 +1539,7 @@
             id: "starter_cls001",
             order: 1,
             title: "Introduction to Complete Web Development & HTML Foundations",
-            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Watch this introductory session completely to unlock and complete your module assessment.",
+            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Review this introductory session carefully and select Mark Complete & Start Quiz below to begin your assessment.",
             videoUrl: STARTER_VIDEO_URL
           };
         } else {
@@ -2103,25 +1561,6 @@
       }
     }
 
-    async function markCurrentLessonFullyCompleted() {
-      if (!currentLessonId || !currentStudent) return;
-      const existingCompleted = Array.isArray(currentStudent.completedLessons)
-        ? [...currentStudent.completedLessons]
-        : [];
-
-      if (!existingCompleted.includes(currentLessonId)) {
-        existingCompleted.push(currentLessonId);
-        currentStudent.completedLessons = existingCompleted;
-        await updateDoc(doc(db, "enrollments", currentStudent.id), {
-          completedLessons: existingCompleted,
-          lastActiveAt: serverTimestamp()
-        });
-        updateProgressHeader();
-        renderSidebarLessons();
-      }
-      lessonCompletedPill.classList.remove("hidden");
-    }
-
     async function handleLessonFinishedAndLoadQuiz() {
       if (!currentLessonId || !currentStudent) return;
 
@@ -2134,6 +1573,21 @@
       completeLessonBtn.textContent = "Loading Assessment...";
 
       try {
+        const existingCompleted = Array.isArray(currentStudent.completedLessons)
+          ? [...currentStudent.completedLessons]
+          : [];
+        if (!existingCompleted.includes(currentLessonId)) {
+          existingCompleted.push(currentLessonId);
+          currentStudent.completedLessons = existingCompleted;
+          await updateDoc(doc(db, "enrollments", currentStudent.id), {
+            completedLessons: existingCompleted,
+            lastActiveAt: serverTimestamp()
+          });
+          updateProgressHeader();
+          renderSidebarLessons();
+        }
+        lessonCompletedPill.classList.remove("hidden");
+
         quizCard.classList.remove("hidden");
         quizContainer.innerHTML = "";
         const loadingMsg = document.createElement("p");
@@ -2162,11 +1616,6 @@
           };
         }
 
-        // Only unlock next lesson immediately if this module has NO quiz questions
-        if (!quizDoc || !Array.isArray(quizDoc.questions) || quizDoc.questions.length === 0) {
-          await markCurrentLessonFullyCompleted();
-        }
-
         renderInteractiveQuiz(quizDoc);
         quizCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
@@ -2188,7 +1637,7 @@
       if (!quizDoc || !Array.isArray(quizDoc.questions) || quizDoc.questions.length === 0) {
         const info = document.createElement("div");
         info.className = "alert alert-success";
-        info.textContent = "✅ Lesson completed! The next module in your curriculum is now unlocked.";
+        info.textContent = "You have completed this lesson. No separate assessment is required for this module.";
         quizContainer.appendChild(info);
         return;
       }
@@ -2234,7 +1683,7 @@
       const submitQuizBtn = document.createElement("button");
       submitQuizBtn.type = "submit";
       submitQuizBtn.className = "btn btn-primary";
-      submitQuizBtn.textContent = "Submit Answers & Unlock Next Lesson";
+      submitQuizBtn.textContent = "Submit Answers & View Score";
 
       const resultBanner = document.createElement("div");
       resultBanner.id = "quiz-score-banner";
@@ -2244,21 +1693,8 @@
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const total = quizDoc.questions.length;
-
-        // Require all questions to be answered before grading & unlocking next lesson
-        let unansweredCount = 0;
-        quizDoc.questions.forEach((_, qIdx) => {
-          const selected = form.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
-          if (!selected) unansweredCount++;
-        });
-
-        if (unansweredCount > 0) {
-          showToast(`⚠️ Please answer all ${total} questions before submitting.`);
-          return;
-        }
-
         let score = 0;
+        const total = quizDoc.questions.length;
 
         quizDoc.questions.forEach((qItem, qIdx) => {
           const selected = form.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
@@ -2287,16 +1723,15 @@
           }
         });
 
-        resultBanner.className = "mt-2 alert alert-success";
-        resultBanner.textContent = `✅ Assessment Completed! Score: ${score} out of ${total} (${Math.round((score / total) * 100)}%). Next lesson is now unlocked!`;
+        resultBanner.className = "mt-2 alert alert-info";
+        resultBanner.textContent = `Assessment Score: ${score} out of ${total} (${Math.round((score / total) * 100)}%)`;
 
         try {
           const existingScores = currentStudent.quizScores || {};
           existingScores[currentLessonId] = { score, total, updatedAt: new Date().toISOString() };
           currentStudent.quizScores = existingScores;
           await updateDoc(doc(db, "enrollments", currentStudent.id), { quizScores: existingScores });
-          await markCurrentLessonFullyCompleted();
-          showToast("🎉 Lesson & Quiz completed! Next lesson unlocked.");
+          showToast("Assessment score saved to your student record.");
         } catch (err) {
           console.error("Failed to save quiz score:", err);
         }
