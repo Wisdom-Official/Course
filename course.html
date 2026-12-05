@@ -476,6 +476,18 @@
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14), inset 3px 0 0 var(--primary-vibrant);
     }
 
+    .lesson-item.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      background: rgba(241, 245, 249, 0.65);
+    }
+
+    .lesson-item.locked:hover {
+      transform: none;
+      border-color: var(--glass-border);
+      box-shadow: none;
+    }
+
     /* Empty Workspace State */
     .empty-prompt-card {
       text-align: center;
@@ -903,8 +915,16 @@
             </div>
 
             <!-- Universal Video Player Wrapper (Handles MP4, Vimeo & YouTube seamlessly) -->
-            <div class="video-wrapper">
-              <video id="lesson-video-player" controls playsinline preload="metadata" class="hidden"></video>
+            <div class="video-wrapper" oncontextmenu="return false;">
+              <video
+                id="lesson-video-player"
+                controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                playsinline
+                preload="metadata"
+                class="hidden"
+              ></video>
               <iframe
                 id="lesson-embed-player"
                 class="hidden"
@@ -914,7 +934,10 @@
               ></iframe>
             </div>
 
-            <div id="video-loading-status" class="text-muted mb-2" style="font-size: 0.88rem; font-weight: 500;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <div id="video-loading-status" class="text-muted" style="font-size: 0.88rem; font-weight: 500;"></div>
+              <span id="anti-skip-badge" class="badge badge-warning">🔒 Fast-Forward Disabled • Watch Full Video</span>
+            </div>
 
             <div class="notes-box">
               <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--text-primary);">Lesson Notes & Summary</h3>
@@ -922,11 +945,11 @@
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; border-top: 1px solid rgba(148, 163, 184, 0.24); padding-top: 1.1rem;">
-              <span class="text-muted" style="font-size: 0.9rem;">
-                Once you have finished watching the lecture, mark the lesson complete to open the assessment.
+              <span id="completion-hint-text" class="text-muted" style="font-size: 0.9rem;">
+                🔒 Complete watching the entire lecture video to unlock the lesson assessment.
               </span>
-              <button type="button" id="complete-lesson-btn" class="btn btn-secondary">
-                Mark Complete & Start Quiz
+              <button type="button" id="complete-lesson-btn" class="btn btn-secondary" disabled>
+                🔒 Watch Full Video to Unlock Quiz
               </button>
             </div>
           </div>
@@ -986,6 +1009,8 @@
     const videoPlayer = document.getElementById("lesson-video-player");
     const embedPlayer = document.getElementById("lesson-embed-player");
     const videoStatusEl = document.getElementById("video-loading-status");
+    const antiSkipBadge = document.getElementById("anti-skip-badge");
+    const completionHintText = document.getElementById("completion-hint-text");
     const activeLessonDesc = document.getElementById("active-lesson-description");
     const completeLessonBtn = document.getElementById("complete-lesson-btn");
 
@@ -996,6 +1021,34 @@
     let lessonsMeta = [];
     let currentLessonId = null;
     let activeVimeoPlayer = null;
+    let maxWatchedTime = 0;
+    let isCurrentVideoFinished = false;
+    let lastWarnedAt = 0;
+
+    function warnNoFastForward() {
+      const now = Date.now();
+      if (now - lastWarnedAt > 2500) {
+        lastWarnedAt = now;
+        showToast("⚠️ Fast-forwarding is disabled. Please watch the lesson continuously.");
+      }
+    }
+
+    function updateQuizUnlockState(unlocked) {
+      isCurrentVideoFinished = unlocked;
+      if (unlocked) {
+        completeLessonBtn.disabled = false;
+        completeLessonBtn.textContent = "Start Lesson Assessment →";
+        completionHintText.textContent = "✅ Video verified! You can now take the lesson assessment.";
+        antiSkipBadge.className = "badge badge-success";
+        antiSkipBadge.textContent = "✓ Video Completed";
+      } else {
+        completeLessonBtn.disabled = true;
+        completeLessonBtn.textContent = "🔒 Watch Full Video to Unlock Quiz";
+        completionHintText.textContent = "🔒 Complete watching the entire lecture video to unlock the lesson assessment.";
+        antiSkipBadge.className = "badge badge-warning";
+        antiSkipBadge.textContent = "🔒 Fast-Forward Disabled • Watch Full Video";
+      }
+    }
 
     /**
      * Parses any video URL (Vimeo share links, Vimeo player links, YouTube links, or direct MP4/WebM files)
@@ -1024,7 +1077,7 @@
         const ytId = ytMatch[1];
         return {
           type: "youtube",
-          src: `https://www.youtube.com/embed/${ytId}?rel=0`,
+          src: `https://www.youtube.com/embed/${ytId}?rel=0&disablekb=1`,
           label: "YouTube Stream"
         };
       }
@@ -1034,6 +1087,7 @@
     }
 
     function resetAllVideoPlayers() {
+      maxWatchedTime = 0;
       if (activeVimeoPlayer) {
         try {
           activeVimeoPlayer.destroy();
@@ -1052,20 +1106,42 @@
       embedPlayer.classList.add("hidden");
     }
 
-    function mountVideoSource(rawUrl) {
+    function mountVideoSource(rawUrl, alreadyCompleted = false) {
       resetAllVideoPlayers();
+      updateQuizUnlockState(alreadyCompleted);
       const resolved = resolveVideoSource(rawUrl);
 
       if (resolved.type === "vimeo" || resolved.type === "youtube") {
         embedPlayer.src = resolved.src;
         embedPlayer.classList.remove("hidden");
-        videoStatusEl.textContent = `${resolved.label} ready. Click play inside the video frame to watch.`;
+        videoStatusEl.textContent = `${resolved.label} ready. Watch the full lecture without skipping.`;
 
         if (resolved.type === "vimeo" && window.Vimeo && window.Vimeo.Player) {
           try {
             activeVimeoPlayer = new window.Vimeo.Player(embedPlayer);
+
+            // Prevent fast-forwarding on Vimeo videos unless already completed
+            activeVimeoPlayer.on("timeupdate", (data) => {
+              if (alreadyCompleted || isCurrentVideoFinished) return;
+              if (data.seconds > maxWatchedTime + 1.8) {
+                activeVimeoPlayer.setCurrentTime(maxWatchedTime).catch(() => {});
+                warnNoFastForward();
+              } else if (data.seconds > maxWatchedTime) {
+                maxWatchedTime = data.seconds;
+              }
+            });
+
+            activeVimeoPlayer.on("seeked", (data) => {
+              if (alreadyCompleted || isCurrentVideoFinished) return;
+              if (data.seconds > maxWatchedTime + 1.8) {
+                activeVimeoPlayer.setCurrentTime(maxWatchedTime).catch(() => {});
+                warnNoFastForward();
+              }
+            });
+
             activeVimeoPlayer.on("ended", () => {
-              showToast("Lesson video completed. Loading assessment...");
+              updateQuizUnlockState(true);
+              showToast("Lesson video completed! Assessment unlocked.");
               handleLessonFinishedAndLoadQuiz();
             });
           } catch (err) {
@@ -1076,9 +1152,32 @@
         videoPlayer.src = resolved.src;
         videoPlayer.classList.remove("hidden");
         videoPlayer.load();
-        videoStatusEl.textContent = "Video ready. Press play to begin watching the lecture.";
+        videoStatusEl.textContent = "Video ready. Watch the full lecture without skipping.";
       }
     }
+
+    // Strict Anti-Skip & Speed Control for Direct HTML5 Video Player
+    videoPlayer.addEventListener("timeupdate", () => {
+      if (isCurrentVideoFinished) return;
+      if (!videoPlayer.seeking && videoPlayer.currentTime > maxWatchedTime && videoPlayer.currentTime - maxWatchedTime < 1.5) {
+        maxWatchedTime = videoPlayer.currentTime;
+      }
+    });
+
+    videoPlayer.addEventListener("seeking", () => {
+      if (isCurrentVideoFinished) return;
+      if (videoPlayer.currentTime > maxWatchedTime + 1.2) {
+        videoPlayer.currentTime = maxWatchedTime;
+        warnNoFastForward();
+      }
+    });
+
+    videoPlayer.addEventListener("ratechange", () => {
+      if (!isCurrentVideoFinished && videoPlayer.playbackRate > 1.25) {
+        videoPlayer.playbackRate = 1.0;
+        showToast("⚠️ Speeding up the video is restricted.");
+      }
+    });
 
     function showGateAlert(type, text, showLinks = false) {
       gateMessage.className = `mt-2 alert alert-${type}`;
@@ -1193,10 +1292,15 @@
         ? currentStudent.completedLessons
         : [];
 
-      lessonsMeta.forEach((lesson) => {
+      lessonsMeta.forEach((lesson, index) => {
+        const isCompleted = completed.includes(lesson.id);
+        const prevLesson = index > 0 ? lessonsMeta[index - 1] : null;
+        const isUnlocked = index === 0 || isCompleted || (prevLesson && completed.includes(prevLesson.id));
+
         const li = document.createElement("li");
         li.className = "lesson-item";
         if (lesson.id === currentLessonId) li.classList.add("active");
+        if (!isUnlocked) li.classList.add("locked");
 
         const left = document.createElement("div");
         const title = document.createElement("strong");
@@ -1207,21 +1311,32 @@
         const meta = document.createElement("span");
         meta.className = "text-muted";
         meta.style.fontSize = "0.82rem";
-        meta.textContent = `Duration: ${lesson.duration}`;
+        meta.textContent = isUnlocked
+          ? `Duration: ${lesson.duration}`
+          : `Complete Lesson ${prevLesson ? prevLesson.order : index} first`;
 
         left.append(title, meta);
 
         const right = document.createElement("span");
-        if (completed.includes(lesson.id)) {
+        if (isCompleted) {
           right.className = "badge badge-success";
           right.textContent = "✓ Completed";
-        } else {
+        } else if (isUnlocked) {
           right.className = "badge badge-info";
           right.textContent = "Watch";
+        } else {
+          right.className = "badge badge-warning";
+          right.textContent = "🔒 Locked";
         }
 
         li.append(left, right);
-        li.addEventListener("click", () => openLessonOnDemand(lesson));
+        li.addEventListener("click", () => {
+          if (!isUnlocked) {
+            showToast(`🔒 Please complete Lesson ${prevLesson ? prevLesson.order : index} before opening this module.`);
+            return;
+          }
+          openLessonOnDemand(lesson);
+        });
         sidebarList.appendChild(li);
       });
     }
@@ -1243,9 +1358,11 @@
       const completed = Array.isArray(currentStudent?.completedLessons)
         ? currentStudent.completedLessons
         : [];
-      lessonCompletedPill.classList.toggle("hidden", !completed.includes(lessonMeta.id));
+      const alreadyCompleted = completed.includes(lessonMeta.id);
+      lessonCompletedPill.classList.toggle("hidden", !alreadyCompleted);
 
       resetAllVideoPlayers();
+      updateQuizUnlockState(alreadyCompleted);
 
       try {
         let fullLesson = null;
@@ -1268,7 +1385,7 @@
         }
 
         activeLessonDesc.textContent = fullLesson.description || "No supplementary notes have been provided for this lesson.";
-        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL);
+        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL, alreadyCompleted);
       } catch (err) {
         console.error("Lazy video load error:", err);
         activeLessonDesc.textContent = "An error occurred while loading the lesson content.";
@@ -1278,6 +1395,11 @@
 
     async function handleLessonFinishedAndLoadQuiz() {
       if (!currentLessonId || !currentStudent) return;
+
+      if (!isCurrentVideoFinished) {
+        showToast("🔒 Please watch the full lesson video before starting the assessment.");
+        return;
+      }
 
       completeLessonBtn.disabled = true;
       completeLessonBtn.textContent = "Loading Assessment...";
@@ -1337,7 +1459,7 @@
         quizContainer.appendChild(errAlert);
       } finally {
         completeLessonBtn.disabled = false;
-        completeLessonBtn.textContent = "Mark Complete & Start Quiz";
+        completeLessonBtn.textContent = "Start Lesson Assessment →";
       }
     }
 
@@ -1451,7 +1573,8 @@
     }
 
     videoPlayer.addEventListener("ended", () => {
-      showToast("Lesson video completed. Loading assessment...");
+      updateQuizUnlockState(true);
+      showToast("Lesson video completed! Loading assessment...");
       handleLessonFinishedAndLoadQuiz();
     });
 
