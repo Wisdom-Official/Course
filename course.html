@@ -1709,6 +1709,47 @@
     videoPlayer.addEventListener("loadedmetadata", () => {
       if (driveFallbackTimer) {
         clearTimeout(driveFallbackTimer);
+        driveFallbackTimer = null;
+      }
+      const duration = videoPlayer.duration || 0;
+      playerTimeDisplay.textContent = `00:00 / ${formatSeconds(duration)}`;
+    });
+
+    videoPlayer.addEventListener("error", () => {
+      if (currentDriveFileId) {
+        if (driveFallbackTimer) {
+          clearTimeout(driveFallbackTimer);
+          driveFallbackTimer = null;
+        }
+        const completed = Array.isArray(currentStudent?.completedLessons)
+          ? currentStudent.completedLessons.includes(currentLessonId)
+          : false;
+        switchDriveToMinimalPreview(currentDriveFileId, completed);
+      }
+    });
+
+    function toggleNativePlayPause() {
+      if (videoPlayer.classList.contains("hidden")) return;
+      if (videoPlayer.paused || videoPlayer.ended) {
+        videoPlayer.play().catch(() => {});
+      } else {
+        videoPlayer.pause();
+      }
+    }
+
+    centerPlayOverlay.addEventListener("click", toggleNativePlayPause);
+    videoPlayer.addEventListener("click", toggleNativePlayPause);
+    customPlayPauseBtn.addEventListener("click", toggleNativePlayPause);
+
+    videoPlayer.addEventListener("play", () => syncPlayPauseIcons(true));
+    videoPlayer.addEventListener("pause", () => syncPlayPauseIcons(false));
+
+    customMuteBtn.addEventListener("click", () => {
+      videoPlayer.muted = !videoPlayer.muted;
+      iconVolOn.classList.toggle("hidden", videoPlayer.muted);
+      iconVolOff.classList.toggle("hidden", !videoPlayer.muted);
+    });
+
     // Strict Anti-Skip & Drag-Lock on Custom Progress Bar
     customProgressBar.addEventListener("mousedown", (e) => {
       if (!isCurrentVideoFinished) {
@@ -2039,6 +2080,29 @@
           fullLesson = {
             id: "starter_cls001",
             order: 1,
+            title: "Introduction to Complete Web Development & HTML Foundations",
+            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Watch this introductory session completely to unlock and complete your module assessment.",
+            videoUrl: STARTER_VIDEO_URL
+          };
+        } else {
+          fullLesson = await fetchLessonDetailById(lessonMeta.id);
+        }
+
+        if (!fullLesson) {
+          activeLessonDesc.textContent = "Lesson details could not be retrieved.";
+          videoStatusEl.textContent = "";
+          return;
+        }
+
+        activeLessonDesc.textContent = fullLesson.description || "No supplementary notes have been provided for this lesson.";
+        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL, alreadyCompleted);
+      } catch (err) {
+        console.error("Lazy video load error:", err);
+        activeLessonDesc.textContent = "An error occurred while loading the lesson content.";
+        videoStatusEl.textContent = "";
+      }
+    }
+
     async function markCurrentLessonFullyCompleted() {
       if (!currentLessonId || !currentStudent) return;
       const existingCompleted = Array.isArray(currentStudent.completedLessons)
