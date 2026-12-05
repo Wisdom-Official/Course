@@ -405,10 +405,10 @@
 
     .progress-track-fill {
       height: 100%;
-      width: 100%;
+      width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--primary-vibrant), var(--accent));
-      opacity: 0.85;
+      transition: width 0.35s ease;
     }
 
     /* Course Studio Layout */
@@ -513,7 +513,7 @@
       color: var(--text-secondary);
     }
 
-    /* Video Player Frame */
+    /* Universal Video Player Frame (Supports Direct MP4, Vimeo & YouTube) */
     .video-wrapper {
       width: 100%;
       background: #020617;
@@ -523,12 +523,18 @@
       aspect-ratio: 16 / 9;
       margin-bottom: 1rem;
       box-shadow: 0 18px 38px -8px rgba(2, 6, 23, 0.35);
+      position: relative;
     }
 
-    .video-wrapper video {
+    .video-wrapper video,
+    .video-wrapper iframe {
       width: 100%;
       height: 100%;
       display: block;
+      border: none;
+    }
+
+    .video-wrapper video {
       object-fit: contain;
     }
 
@@ -843,7 +849,7 @@
           </div>
           <div class="progress-bar-shell">
             <div class="progress-track" aria-hidden="true">
-              <div class="progress-track-fill"></div>
+              <div id="progress-track-fill" class="progress-track-fill"></div>
             </div>
             <div id="student-progress-summary" class="text-muted" style="font-size: 0.88rem; font-weight: 600;">
               Completed Lessons: 0
@@ -896,8 +902,16 @@
               <span id="lesson-completed-pill" class="badge badge-success hidden">✓ Completed</span>
             </div>
 
+            <!-- Universal Video Player Wrapper (Handles MP4, Vimeo & YouTube seamlessly) -->
             <div class="video-wrapper">
-              <video id="lesson-video-player" controls playsinline preload="metadata"></video>
+              <video id="lesson-video-player" controls playsinline preload="metadata" class="hidden"></video>
+              <iframe
+                id="lesson-embed-player"
+                class="hidden"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                allowfullscreen
+                title="Lesson Video Player"
+              ></iframe>
             </div>
 
             <div id="video-loading-status" class="text-muted mb-2" style="font-size: 0.88rem; font-weight: 500;"></div>
@@ -934,6 +948,9 @@
     <p>© 2026 NM SOLUTION Academy. All rights reserved.</p>
   </footer>
 
+  <!-- Vimeo Player SDK for automatic video completion tracking -->
+  <script src="https://player.vimeo.com/api/player.js"></script>
+
   <script type="module">
     import {
       db,
@@ -957,6 +974,7 @@
     const courseWorkspace = document.getElementById("course-workspace");
     const welcomeNameEl = document.getElementById("welcome-student-name");
     const progressSummaryEl = document.getElementById("student-progress-summary");
+    const progressTrackFillEl = document.getElementById("progress-track-fill");
     const switchStudentBtn = document.getElementById("switch-student-btn");
 
     const sidebarList = document.getElementById("sidebar-lesson-list");
@@ -966,6 +984,7 @@
     const activeLessonTitle = document.getElementById("active-lesson-title");
     const lessonCompletedPill = document.getElementById("lesson-completed-pill");
     const videoPlayer = document.getElementById("lesson-video-player");
+    const embedPlayer = document.getElementById("lesson-embed-player");
     const videoStatusEl = document.getElementById("video-loading-status");
     const activeLessonDesc = document.getElementById("active-lesson-description");
     const completeLessonBtn = document.getElementById("complete-lesson-btn");
@@ -976,6 +995,90 @@
     let currentStudent = null;
     let lessonsMeta = [];
     let currentLessonId = null;
+    let activeVimeoPlayer = null;
+
+    /**
+     * Parses any video URL (Vimeo share links, Vimeo player links, YouTube links, or direct MP4/WebM files)
+     * and returns the exact playback configuration so every format works seamlessly.
+     */
+    function resolveVideoSource(rawUrl) {
+      const cleanUrl = (rawUrl || "").trim();
+      if (!cleanUrl) {
+        return { type: "direct", src: STARTER_VIDEO_URL, label: "Default Lecture Video" };
+      }
+
+      // 1. Match Vimeo URLs (e.g., https://vimeo.com/1252871815?fl=ip&fe=ec&share=copy or https://vimeo.com/1252871815/hash)
+      const vimeoMatch = cleanUrl.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)(?:\/([a-zA-Z0-9]+))?/);
+      if (vimeoMatch) {
+        const videoId = vimeoMatch[1];
+        const privacyHash = vimeoMatch[2];
+        const embedUrl = privacyHash
+          ? `https://player.vimeo.com/video/${videoId}?h=${privacyHash}&title=0&byline=0&portrait=0`
+          : `https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0`;
+        return { type: "vimeo", src: embedUrl, label: "Vimeo HD Stream" };
+      }
+
+      // 2. Match YouTube URLs (watch?v=, youtu.be/, embed/, shorts/)
+      const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        const ytId = ytMatch[1];
+        return {
+          type: "youtube",
+          src: `https://www.youtube.com/embed/${ytId}?rel=0`,
+          label: "YouTube Stream"
+        };
+      }
+
+      // 3. Direct MP4 / WebM / Firebase Storage Video URL
+      return { type: "direct", src: cleanUrl, label: "Direct HD Video" };
+    }
+
+    function resetAllVideoPlayers() {
+      if (activeVimeoPlayer) {
+        try {
+          activeVimeoPlayer.destroy();
+        } catch (e) {
+          // Ignore cleanup errors
+        }
+        activeVimeoPlayer = null;
+      }
+
+      videoPlayer.pause();
+      videoPlayer.removeAttribute("src");
+      videoPlayer.load();
+      videoPlayer.classList.add("hidden");
+
+      embedPlayer.removeAttribute("src");
+      embedPlayer.classList.add("hidden");
+    }
+
+    function mountVideoSource(rawUrl) {
+      resetAllVideoPlayers();
+      const resolved = resolveVideoSource(rawUrl);
+
+      if (resolved.type === "vimeo" || resolved.type === "youtube") {
+        embedPlayer.src = resolved.src;
+        embedPlayer.classList.remove("hidden");
+        videoStatusEl.textContent = `${resolved.label} ready. Click play inside the video frame to watch.`;
+
+        if (resolved.type === "vimeo" && window.Vimeo && window.Vimeo.Player) {
+          try {
+            activeVimeoPlayer = new window.Vimeo.Player(embedPlayer);
+            activeVimeoPlayer.on("ended", () => {
+              showToast("Lesson video completed. Loading assessment...");
+              handleLessonFinishedAndLoadQuiz();
+            });
+          } catch (err) {
+            console.warn("Vimeo SDK event binding skipped:", err);
+          }
+        }
+      } else {
+        videoPlayer.src = resolved.src;
+        videoPlayer.classList.remove("hidden");
+        videoPlayer.load();
+        videoStatusEl.textContent = "Video ready. Press play to begin watching the lecture.";
+      }
+    }
 
     function showGateAlert(type, text, showLinks = false) {
       gateMessage.className = `mt-2 alert alert-${type}`;
@@ -1049,7 +1152,12 @@
       const completed = Array.isArray(currentStudent?.completedLessons)
         ? currentStudent.completedLessons
         : [];
-      progressSummaryEl.textContent = `Completed Lessons: ${completed.length} of ${lessonsMeta.length}`;
+      const total = lessonsMeta.length || 1;
+      const pct = Math.min(100, Math.round((completed.length / total) * 100));
+      progressSummaryEl.textContent = `Completed Lessons: ${completed.length} of ${lessonsMeta.length} (${pct}%)`;
+      if (progressTrackFillEl) {
+        progressTrackFillEl.style.width = `${pct}%`;
+      }
     }
 
     async function unlockCourseWorkspace() {
@@ -1137,9 +1245,7 @@
         : [];
       lessonCompletedPill.classList.toggle("hidden", !completed.includes(lessonMeta.id));
 
-      videoPlayer.pause();
-      videoPlayer.removeAttribute("src");
-      videoPlayer.load();
+      resetAllVideoPlayers();
 
       try {
         let fullLesson = null;
@@ -1162,9 +1268,7 @@
         }
 
         activeLessonDesc.textContent = fullLesson.description || "No supplementary notes have been provided for this lesson.";
-        videoPlayer.src = fullLesson.videoUrl || STARTER_VIDEO_URL;
-        videoPlayer.load();
-        videoStatusEl.textContent = "Video ready. Press play to begin watching the lecture.";
+        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL);
       } catch (err) {
         console.error("Lazy video load error:", err);
         activeLessonDesc.textContent = "An error occurred while loading the lesson content.";
@@ -1364,8 +1468,7 @@
       localStorage.removeItem("student_identifier");
       currentStudent = null;
       currentLessonId = null;
-      videoPlayer.pause();
-      videoPlayer.removeAttribute("src");
+      resetAllVideoPlayers();
       courseWorkspace.classList.add("hidden");
       gateSection.classList.remove("hidden");
       gateInput.value = "";
