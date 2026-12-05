@@ -536,6 +536,9 @@
       margin-bottom: 1rem;
       box-shadow: 0 18px 38px -8px rgba(2, 6, 23, 0.35);
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .video-wrapper:fullscreen,
@@ -550,10 +553,25 @@
 
     .video-wrapper video,
     .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
       border: none;
+      background: #000000;
+    }
+
+    /* Cleanly masks Google Drive's top pop-out header bar so the video sits centered and uncut */
+    .video-wrapper.gdrive-mode {
+      background: #090d16;
+      padding: 0;
+    }
+
+    .video-wrapper.gdrive-mode iframe {
+      top: -54px;
+      height: calc(100% + 54px);
+      width: 100%;
     }
 
     .video-wrapper video {
@@ -565,8 +583,8 @@
       position: absolute;
       top: 0;
       right: 0;
-      width: 72px;
-      height: 64px;
+      width: 96px;
+      height: 76px;
       z-index: 25;
       background: transparent;
       cursor: default;
@@ -856,6 +874,12 @@
       }
       .video-wrapper {
         border-radius: 12px;
+        aspect-ratio: 16 / 10;
+        min-height: 220px;
+      }
+      .video-wrapper.gdrive-mode iframe {
+        top: -52px;
+        height: calc(100% + 52px);
       }
       .nav-link {
         flex: 1 1 auto;
@@ -1232,6 +1256,7 @@
       videoPlayer.load();
       videoPlayer.classList.add("hidden");
 
+      videoPlayerWrapper.classList.remove("gdrive-mode");
       embedPlayer.removeAttribute("src");
       embedPlayer.classList.add("hidden");
       drivePopoutShield.classList.add("hidden");
@@ -1270,6 +1295,7 @@
       const resolved = resolveVideoSource(rawUrl);
 
       if (resolved.type === "gdrive") {
+        videoPlayerWrapper.classList.add("gdrive-mode");
         embedPlayer.src = resolved.src;
         embedPlayer.classList.remove("hidden");
         drivePopoutShield.classList.remove("hidden");
