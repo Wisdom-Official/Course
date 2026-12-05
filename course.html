@@ -1167,8 +1167,8 @@
         const videoId = vimeoMatch[1];
         const privacyHash = vimeoMatch[2];
         const embedUrl = privacyHash
-          ? `https://player.vimeo.com/video/${videoId}?h=${privacyHash}&title=0&byline=0&portrait=0`
-          : `https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0`;
+          ? `https://player.vimeo.com/video/${videoId}?h=${privacyHash}&title=0&byline=0&portrait=0&speed=0`
+          : `https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0&speed=0`;
         return { type: "vimeo", src: embedUrl, label: "Vimeo HD Stream" };
       }
 
@@ -1240,6 +1240,14 @@
               }
             });
 
+            // Enforce strict 1x playback speed on Vimeo player
+            activeVimeoPlayer.on("playbackratechange", (data) => {
+              if (data.playbackRate !== 1) {
+                activeVimeoPlayer.setPlaybackRate(1).catch(() => {});
+                showToast("⚠️ 2x / Speed playback is disabled. Please watch at 1x speed.");
+              }
+            });
+
             activeVimeoPlayer.on("ended", () => {
               updateQuizUnlockState(true);
               showToast("Lesson video completed! Assessment unlocked.");
@@ -1274,9 +1282,9 @@
     });
 
     videoPlayer.addEventListener("ratechange", () => {
-      if (!isCurrentVideoFinished && videoPlayer.playbackRate > 1.25) {
+      if (videoPlayer.playbackRate !== 1) {
         videoPlayer.playbackRate = 1.0;
-        showToast("⚠️ Speeding up the video is restricted.");
+        showToast("⚠️ 2x / Speed playback is disabled. Please watch at 1x speed.");
       }
     });
 
