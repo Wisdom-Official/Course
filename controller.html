@@ -3,57 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>കൺട്രോളർ അഡ്മിൻ ഡാഷ്‌ബോർഡ് | വിസ്ഡം ഓൺലൈൻ അക്കാദമി</title>
+  <title>Controller Admin Dashboard | NM SOLUTION Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e40af;
+      --primary: #1d4ed8;
       --primary-vibrant: #2563eb;
-      --primary-light: #eff6ff;
+      --primary-light: rgba(239, 246, 255, 0.88);
       --accent: #0d9488;
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
+      --accent-light: rgba(240, 253, 250, 0.88);
+      --bg-fallback: #e2e8f0;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.85);
       --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --border: #e2e8f0;
+      --text-secondary: #334155;
+      --border: rgba(203, 213, 225, 0.72);
       --success: #15803d;
-      --success-bg: #dcfce7;
+      --success-bg: rgba(220, 252, 231, 0.92);
       --warning: #b45309;
-      --warning-bg: #fef3c7;
+      --warning-bg: rgba(254, 243, 199, 0.92);
       --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --danger-bg: rgba(254, 226, 226, 0.92);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      --shadow-glass-hover: 0 16px 40px -8px rgba(30, 58, 138, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-fallback);
+      background-image:
+        radial-gradient(at 10% 12%, rgba(96, 165, 250, 0.36) 0px, transparent 50%),
+        radial-gradient(at 88% 18%, rgba(45, 212, 191, 0.32) 0px, transparent 48%),
+        radial-gradient(at 78% 78%, rgba(129, 140, 248, 0.3) 0px, transparent 52%),
+        radial-gradient(at 18% 85%, rgba(56, 189, 248, 0.28) 0px, transparent 50%),
+        linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #f0fdfa 100%);
+      background-attachment: fixed;
       color: var(--text-primary);
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 480px;
+      height: 480px;
+      background: rgba(59, 130, 246, 0.22);
+      top: -120px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 440px;
+      height: 440px;
+      background: rgba(20, 184, 166, 0.2);
+      bottom: -100px;
+      right: -80px;
+    }
+
+    /* Sticky Glass Navbar */
     .navbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
       position: sticky;
       top: 0;
       z-index: 1000;
     }
 
     .nav-container {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -61,174 +115,364 @@
       gap: 0.75rem;
     }
 
-    .brand { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-decoration: none; }
-    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .brand {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--accent));
+      color: #ffffff;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
     .nav-link {
       text-decoration: none;
       color: var(--text-secondary);
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       border-radius: var(--radius-md);
-      transition: all 0.2s;
-      font-size: 0.93rem;
+      transition: all 0.22s ease;
+      font-size: 0.92rem;
     }
-    .nav-link:hover { color: var(--primary-vibrant); background: var(--primary-light); }
-    .nav-link.active { color: #ffffff; background: var(--primary-vibrant); }
+
+    .nav-link:hover {
+      color: var(--primary-vibrant);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
 
     .container {
-      max-width: 1240px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 1.75rem 1.25rem;
+      padding: 1.75rem 1.25rem 2.5rem;
       flex: 1;
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.65rem;
-      box-shadow: var(--shadow-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.35rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-glass);
       margin-bottom: 1.5rem;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-glass-hover);
     }
 
     .card-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+      padding-bottom: 1rem;
       margin-bottom: 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
-    .card-title { font-size: 1.22rem; font-weight: 800; }
+    .card-title {
+      font-size: clamp(1.12rem, 2.3vw, 1.32rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    /* Gate Shield Icon */
+    .gate-shield {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(13, 148, 136, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-vibrant);
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.45rem;
+      align-items: start;
     }
 
-    .form-group { margin-bottom: 1.15rem; }
-    .form-label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.94rem; }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
 
     .form-control {
       width: 100%;
-      padding: 0.7rem 0.95rem;
-      border: 1.5px solid #cbd5e1;
+      min-height: 46px;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
       border-radius: var(--radius-md);
       font-size: 0.96rem;
       font-family: inherit;
-      background: #ffffff;
+      color: var(--text-primary);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
+
     .form-control:focus {
       outline: none;
+      background: #ffffff;
       border-color: var(--primary-vibrant);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
     }
 
-    textarea.form-control { min-height: 105px; resize: vertical; }
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.7rem 1.35rem;
+      gap: 0.5rem;
+      padding: 0.72rem 1.4rem;
+      min-height: 46px;
       border-radius: var(--radius-md);
       font-weight: 700;
       font-size: 0.94rem;
       cursor: pointer;
       border: 1px solid transparent;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
       font-family: inherit;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary-vibrant); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary); }
-    .btn-secondary { background: var(--accent); color: #ffffff; }
-    .btn-secondary:hover:not(:disabled) { background: #0f766e; }
-    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: #cbd5e1; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-danger { background: var(--danger); color: #ffffff; }
-    .btn-danger:hover:not(:disabled) { background: #991b1b; }
-    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.84rem; }
 
-    /* Tabs */
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.26);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(30, 64, 175, 0.36);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #14b8a6, var(--accent));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.24);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.34);
+    }
+
+    .btn-outline {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border-color: rgba(203, 213, 225, 0.95);
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, var(--danger));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.24);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.34);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.9rem;
+      min-height: 40px;
+      font-size: 0.84rem;
+    }
+
+    /* Glass Tabs */
     .tabs {
       display: flex;
-      gap: 0.5rem;
-      background: var(--bg-surface);
-      padding: 0.45rem;
+      gap: 0.55rem;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.5rem;
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
       margin-bottom: 1.5rem;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 0.65rem 1.2rem;
+      padding: 0.65rem 1.25rem;
+      min-height: 44px;
       border: none;
       background: transparent;
       border-radius: var(--radius-md);
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
-    .tab-btn:hover { background: #f8fafc; color: var(--text-primary); }
-    .tab-btn.active { background: var(--primary-vibrant); color: #ffffff; }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--primary-vibrant);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-vibrant), var(--primary));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
 
     /* Data Table */
-    .table-responsive { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      background: var(--glass-bg-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
     th, td {
-      padding: 0.9rem 0.8rem;
+      padding: 0.95rem 0.9rem;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.55);
       vertical-align: top;
     }
+
     th {
-      background: #f8fafc;
+      background: rgba(241, 245, 249, 0.9);
       font-weight: 800;
       color: var(--text-primary);
       white-space: nowrap;
     }
-    tr:hover td { background: #f8fafc; }
+
+    tr:hover td {
+      background: rgba(239, 246, 255, 0.55);
+    }
 
     .lesson-item {
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--glass-border);
       border-radius: var(--radius-md);
-      padding: 1rem;
-      background: #f8fafc;
-      margin-bottom: 0.75rem;
+      padding: 1.05rem;
+      background: var(--glass-bg-strong);
+      margin-bottom: 0.8rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .lesson-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
 
     .quiz-question-card {
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.2rem;
-      margin-bottom: 1rem;
-      background: #f8fafc;
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.05rem;
+      background: var(--glass-bg-subtle);
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.28rem 0.7rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      white-space: nowrap;
     }
-    .badge-info { background: var(--primary-light); color: var(--primary); }
-    .badge-success { background: var(--success-bg); color: var(--success); }
-    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .badge-info {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
 
     .alert-danger {
       background: var(--danger-bg);
@@ -237,61 +481,139 @@
       border-radius: var(--radius-md);
       border-left: 4px solid var(--danger);
       margin-bottom: 1.15rem;
+      font-weight: 600;
+    }
+
+    .helper-hint {
+      background: var(--primary-light);
+      border: 1px solid rgba(147, 197, 253, 0.7);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      color: #1e3a8a;
+      margin-top: 0.5rem;
+      line-height: 1.55;
+    }
+
+    /* Custom Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 10000;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
     }
 
     .pro-toast {
       position: fixed;
       bottom: 1.35rem;
       right: 1.35rem;
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       padding: 0.9rem 1.35rem;
       border-radius: var(--radius-md);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       z-index: 9999;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
       transition: all 0.25s ease;
     }
-    .pro-toast.visible { opacity: 1; transform: translateY(0); }
 
-    .hidden { display: none !important; }
-    .text-muted { color: var(--text-secondary); }
-    .mt-1 { margin-top: 0.5rem; }
-    .mb-1 { margin-bottom: 0.5rem; }
-    .mb-2 { margin-bottom: 1.15rem; }
+    .pro-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .mt-1 {
+      margin-top: 0.55rem;
+    }
+
+    .mb-1 {
+      margin-bottom: 0.55rem;
+    }
+
+    .mb-2 {
+      margin-bottom: 1.15rem;
+    }
 
     .footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 1.25rem;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--glass-border);
+      padding: 1.65rem 1.25rem;
       text-align: center;
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">🎓 വിസ്ഡം ഓൺലൈൻ അക്കാദമി</a>
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>NM SOLUTION Academy</span>
+      </a>
       <nav class="nav-links" aria-label="പ്രധാന നാവിഗേഷൻ">
-        <a href="index.html" class="nav-link">ഹോം & വിവരങ്ങൾ</a>
-        <a href="signup.html" class="nav-link">രജിസ്റ്റർ ചെയ്യുക</a>
-        <a href="course.html" class="nav-link">കോഴ്സ് പേജ്</a>
-        <a href="controller.html" class="nav-link active">കൺട്രോളർ</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="signup.html" class="nav-link">Register</a>
+        <a href="course.html" class="nav-link">Course</a>
+        <a href="controller.html" class="nav-link active">Controller</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <!-- CONTROLLER PASSWORD GATE -->
-    <section id="controller-login-card" class="card" style="max-width: 480px; margin: 2.25rem auto;">
+    <section id="controller-login-card" class="card" style="max-width: 500px; margin: 2.25rem auto; padding: 2.25rem;">
+      <div class="gate-shield" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
       <div class="card-header">
-        <h1 class="card-title">🛡️ കൺട്രോളർ അഡ്മിൻ ലോഗിൻ</h1>
+        <h1 class="card-title">കൺട്രോളർ അഡ്മിൻ ലോഗിൻ</h1>
+        <span class="badge badge-info">Admin Portal</span>
       </div>
       <p class="text-muted mb-2">
         കൺട്രോളർ ഡാഷ്‌ബോർഡിൽ പ്രവേശിക്കുന്നതിനായി അഡ്മിൻ പാസ്‌വേഡ് നൽകുക.
@@ -312,10 +634,11 @@
 
     <!-- UNLOCKED CONTROLLER WORKSPACE -->
     <section id="controller-workspace" class="hidden">
-      <div class="card" style="padding: 1.15rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-        <div>
-          <strong style="font-size: 1.12rem;">⚙️ കൺട്രോളർ മാനേജ്‌മെന്റ് പാനൽ</strong>
-          <span class="badge badge-success" style="margin-left: 0.5rem;">അഡ്മിൻ സെഷൻ സജീവം</span>
+      <div class="card" style="background: var(--glass-bg-strong); padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem;">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+          <strong style="font-size: 1.15rem; letter-spacing: -0.01em;">⚙️ കൺട്രോളർ മാനേജ്‌മെന്റ് പാനൽ</strong>
+          <span class="badge badge-success">അഡ്മിൻ സെഷൻ സജീവം</span>
+          <span class="badge badge-info">Complete Web Development</span>
         </div>
         <button type="button" id="controller-logout-btn" class="btn btn-danger btn-sm">
           🔒 ലോക്ക് / ലോഗൗട്ട്
@@ -365,27 +688,30 @@
             </div>
             <form id="lesson-form">
               <input type="hidden" id="edit-lesson-id" value="" />
-              <div class="grid-2">
+              <div class="grid-2" style="gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
                 <div class="form-group">
                   <label for="lesson-order" class="form-label">ലെസൺ ക്രമം (നമ്പർ) *</label>
                   <input type="number" id="lesson-order" class="form-control" min="1" value="1" required />
                 </div>
                 <div class="form-group">
                   <label for="lesson-duration" class="form-label">ദൈർഘ്യം (Duration)</label>
-                  <input type="text" id="lesson-duration" class="form-control" placeholder="ഉദാ: 15 മിനിറ്റ്" value="15 മിനിറ്റ്" />
+                  <input type="text" id="lesson-duration" class="form-control" placeholder="ഉദാ: 15 mins" value="15 mins" />
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="lesson-title" class="form-label">ലെസൺ തലക്കെട്ട് (Title) *</label>
-                <input type="text" id="lesson-title" class="form-control" placeholder="ഉദാ: കോഴ്സ് ആമുഖവും അടിസ്ഥാന പാഠങ്ങളും" required />
+                <input type="text" id="lesson-title" class="form-control" placeholder="ഉദാ: Introduction to HTML Foundations" required />
               </div>
 
               <div class="form-group">
-                <label for="lesson-video-url" class="form-label">വീഡിയോ ലിങ്ക് (MP4 / Direct Video URL) *</label>
-                <input type="url" id="lesson-video-url" class="form-control" placeholder="https://..." required />
+                <label for="lesson-video-url" class="form-label">വീഡിയോ ലിങ്ക് (Vimeo / YouTube / Direct MP4 URL) *</label>
+                <input type="url" id="lesson-video-url" class="form-control" placeholder="https://vimeo.com/1252871815..." required />
+                <div class="helper-hint">
+                  💡 <strong>Vimeo</strong> ഷെയർ ലിങ്കുകൾ (ഉദാ: <code>https://vimeo.com/1252871815?...</code>), <strong>YouTube</strong> ലിങ്കുകൾ, അല്ലെങ്കിൽ നേരിട്ടുള്ള <strong>MP4</strong> ഫയൽ ലിങ്കുകൾ എന്നിവ കോഴ്സ് പേജിൽ ഓട്ടോമാറ്റിക്കായി പ്ലേ ആകുന്നതാണ്.
+                </div>
                 <button type="button" id="fill-starter-video-btn" class="btn btn-outline btn-sm mt-1">
-                  ⚡ സ്റ്റാർട്ടർ വീഡിയോ ലിങ്ക് (cls001/first.mp4) ചേർക്കുക
+                  ⚡ സ്റ്റാർട്ടർ വീഡിയോ ലിങ്ക് ചേർക്കുക
                 </button>
               </div>
 
@@ -414,9 +740,10 @@
 
       <!-- TAB 3: QUIZZES -->
       <div id="tab-quizzes" class="tab-panel hidden">
-        <div class="card" style="max-width: 840px;">
+        <div class="card" style="max-width: 880px;">
           <div class="card-header">
             <h2 class="card-title">❓ ലെസൺ ക്വിസ് തയ്യാറാക്കുക / എഡിറ്റ് ചെയ്യുക</h2>
+            <span class="badge badge-warning">Assessment Builder</span>
           </div>
 
           <div class="form-group">
@@ -429,7 +756,7 @@
           <div id="quiz-builder-area" class="hidden">
             <div id="quiz-questions-builder-list"></div>
 
-            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.15rem;">
               <button type="button" id="add-question-block-btn" class="btn btn-outline">➕ പുതിയ ചോദ്യം ചേർക്കുക</button>
               <button type="button" id="save-quiz-btn" class="btn btn-primary">💾 ക്വിസ് Firestore-ലേക്ക് സേവ് ചെയ്യുക</button>
               <button type="button" id="delete-quiz-btn" class="btn btn-danger">🗑️ ഈ ലെസണിന്റെ ക്വിസ് നീക്കം ചെയ്യുക</button>
@@ -440,8 +767,20 @@
     </section>
   </main>
 
+  <!-- Custom Confirmation Dialog Modal -->
+  <div id="custom-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h3 id="confirm-modal-title" style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.55rem;">ഉറപ്പുവരുത്തുക</h3>
+      <p id="confirm-modal-message" class="text-muted" style="font-size: 0.95rem; margin-bottom: 1.35rem;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-outline btn-sm">റദ്ദാക്കുക</button>
+        <button type="button" id="confirm-proceed-btn" class="btn btn-danger btn-sm">നീക്കം ചെയ്യുക</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
-    <p>© 2026 വിസ്ഡം ഓൺലൈൻ അക്കാദമി • അഡ്മിൻ കൺട്രോളർ പാനൽ</p>
+    <p>© 2026 NM SOLUTION Academy • Admin Controller Panel</p>
   </footer>
 
   <script type="module">
@@ -469,6 +808,32 @@
     const loginErrorAlert = document.getElementById("login-error-alert");
     const workspace = document.getElementById("controller-workspace");
     const logoutBtn = document.getElementById("controller-logout-btn");
+
+    // Custom non-blocking confirmation modal helper
+    const confirmModal = document.getElementById("custom-confirm-modal");
+    const confirmMessageEl = document.getElementById("confirm-modal-message");
+    const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+    const confirmProceedBtn = document.getElementById("confirm-proceed-btn");
+
+    function askConfirmation(message) {
+      return new Promise((resolve) => {
+        confirmMessageEl.textContent = message;
+        confirmModal.classList.remove("hidden");
+
+        const cleanup = (result) => {
+          confirmModal.classList.add("hidden");
+          confirmCancelBtn.removeEventListener("click", onCancel);
+          confirmProceedBtn.removeEventListener("click", onProceed);
+          resolve(result);
+        };
+
+        const onCancel = () => cleanup(false);
+        const onProceed = () => cleanup(true);
+
+        confirmCancelBtn.addEventListener("click", onCancel);
+        confirmProceedBtn.addEventListener("click", onProceed);
+      });
+    }
 
     function unlockController() {
       sessionStorage.setItem("controller_authenticated", "true");
@@ -655,7 +1020,9 @@
     }
 
     async function deleteEnrollmentRecord(docId, name) {
-      if (!confirm(`"${name}" എന്ന വിദ്യാർത്ഥിയുടെ രജിസ്ട്രേഷൻ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`)) return;
+      const confirmed = await askConfirmation(`"${name}" എന്ന വിദ്യാർത്ഥിയുടെ രജിസ്ട്രേഷൻ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`);
+      if (!confirmed) return;
+
       try {
         await deleteDoc(doc(db, "enrollments", docId));
         showToast("രജിസ്ട്രേഷൻ നീക്കം ചെയ്തു.");
@@ -688,7 +1055,7 @@
       editLessonIdInput.value = "";
       lessonForm.reset();
       document.getElementById("lesson-order").value = "1";
-      document.getElementById("lesson-duration").value = "15 മിനിറ്റ്";
+      document.getElementById("lesson-duration").value = "15 mins";
       lessonFormHeading.textContent = "➕ പുതിയ ലെസൺ ചേർക്കുക";
       resetLessonFormBtn.classList.add("hidden");
     }
@@ -702,7 +1069,7 @@
       const lessonId = editLessonIdInput.value.trim();
       const payload = {
         order: Number(document.getElementById("lesson-order").value) || 1,
-        duration: document.getElementById("lesson-duration").value.trim() || "15 മിനിറ്റ്",
+        duration: document.getElementById("lesson-duration").value.trim() || "15 mins",
         title: document.getElementById("lesson-title").value.trim(),
         videoUrl: document.getElementById("lesson-video-url").value.trim(),
         description: document.getElementById("lesson-description").value.trim(),
@@ -768,20 +1135,24 @@
 
           const badge = document.createElement("span");
           badge.className = lesson.hasQuiz ? "badge badge-success" : "badge badge-info";
-          badge.textContent = lesson.hasQuiz ? "ക്വിസ് ഉണ്ട്" : lesson.duration || "15 മിനിറ്റ്";
+          badge.textContent = lesson.hasQuiz ? "ക്വിസ് ഉണ്ട്" : lesson.duration || "15 mins";
 
           topRow.append(titleStrong, badge);
 
           const urlSmall = document.createElement("div");
-          urlSmall.className = "text-muted";
+          urlSmall.className = "text-muted mt-1";
           urlSmall.style.fontSize = "0.82rem";
           urlSmall.style.wordBreak = "break-all";
-          urlSmall.textContent = `വീഡിയോ: ${lesson.videoUrl}`;
+
+          const isVimeo = /vimeo\.com/i.test(lesson.videoUrl || "");
+          const isYouTube = /youtube\.com|youtu\.be/i.test(lesson.videoUrl || "");
+          const sourceTag = isVimeo ? "[Vimeo]" : isYouTube ? "[YouTube]" : "[Direct Video]";
+          urlSmall.textContent = `${sourceTag} ${lesson.videoUrl}`;
 
           const btnRow = document.createElement("div");
           btnRow.style.display = "flex";
           btnRow.style.gap = "0.5rem";
-          btnRow.style.marginTop = "0.6rem";
+          btnRow.style.marginTop = "0.7rem";
 
           const editBtn = document.createElement("button");
           editBtn.type = "button";
@@ -790,7 +1161,7 @@
           editBtn.addEventListener("click", () => {
             editLessonIdInput.value = lesson.id;
             document.getElementById("lesson-order").value = lesson.order || 1;
-            document.getElementById("lesson-duration").value = lesson.duration || "15 മിനിറ്റ്";
+            document.getElementById("lesson-duration").value = lesson.duration || "15 mins";
             document.getElementById("lesson-title").value = lesson.title || "";
             document.getElementById("lesson-video-url").value = lesson.videoUrl || "";
             document.getElementById("lesson-description").value = lesson.description || "";
@@ -804,7 +1175,8 @@
           delBtn.className = "btn btn-danger btn-sm";
           delBtn.textContent = "🗑️ നീക്കം ചെയ്യുക";
           delBtn.addEventListener("click", async () => {
-            if (!confirm(`"${lesson.title}" എന്ന ലെസൺ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`)) return;
+            const confirmed = await askConfirmation(`"${lesson.title}" എന്ന ലെസൺ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?`);
+            if (!confirmed) return;
             try {
               await deleteDoc(doc(db, "lessons", lesson.id));
               showToast("ലെസൺ നീക്കം ചെയ്തു.");
@@ -863,11 +1235,13 @@
 
       const optionsGrid = document.createElement("div");
       optionsGrid.className = "grid-2";
+      optionsGrid.style.gap = "0.75rem";
+      optionsGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(220px, 1fr))";
 
       for (let i = 0; i < 4; i++) {
         const fg = document.createElement("div");
         fg.className = "form-group";
-        fg.style.marginBottom = "0.5rem";
+        fg.style.marginBottom = "0.4rem";
 
         const optLbl = document.createElement("label");
         optLbl.className = "form-label";
@@ -886,6 +1260,8 @@
 
       const bottomGrid = document.createElement("div");
       bottomGrid.className = "grid-2 mt-1";
+      bottomGrid.style.gap = "0.75rem";
+      bottomGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(220px, 1fr))";
 
       const correctFg = document.createElement("div");
       correctFg.className = "form-group";
@@ -1008,7 +1384,9 @@
     deleteQuizBtn.addEventListener("click", async () => {
       const lessonId = quizTargetLessonSelect.value;
       if (!lessonId) return;
-      if (!confirm("ഈ ലെസണിന്റെ ക്വിസ് പൂർണ്ണമായും നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) return;
+
+      const confirmed = await askConfirmation("ഈ ലെസണിന്റെ ക്വിസ് പൂർണ്ണമായും നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?");
+      if (!confirmed) return;
 
       try {
         await deleteDoc(doc(db, "quizzes", `quiz_${lessonId}`));
