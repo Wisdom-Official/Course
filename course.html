@@ -525,7 +525,7 @@
       color: var(--text-secondary);
     }
 
-    /* Universal Video Player Frame (Supports Direct MP4, Vimeo & YouTube) */
+    /* Universal Video Player Frame (Supports Google Drive, Direct MP4, Vimeo & YouTube) */
     .video-wrapper {
       width: 100%;
       background: #020617;
@@ -558,6 +558,18 @@
 
     .video-wrapper video {
       object-fit: contain;
+    }
+
+    /* Invisible shield blocking Google Drive's top-right popout/new-tab button */
+    .drive-popout-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 64px;
+      z-index: 25;
+      background: transparent;
+      cursor: default;
     }
 
     .video-toolbar {
@@ -594,10 +606,6 @@
     .btn-fullscreen:hover {
       background: linear-gradient(135deg, #1e293b, #334155);
       transform: translateY(-1px);
-    }
-
-    .video-wrapper video {
-      object-fit: contain;
     }
 
     /* Lesson Notes Panel */
@@ -860,18 +868,6 @@
       }
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 1.25rem 0.9rem 2rem;
-      }
-      .nav-link {
-        flex: 1 1 auto;
-        justify-content: center;
-        font-size: 0.86rem;
-        padding: 0.5rem 0.7rem;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -999,7 +995,7 @@
               <span id="lesson-completed-pill" class="badge badge-success hidden">✓ Completed</span>
             </div>
 
-            <!-- Universal Video Player Wrapper (Handles MP4, Vimeo & YouTube seamlessly) -->
+            <!-- Universal Video Player Wrapper (Handles Google Drive, Direct MP4, Vimeo & YouTube) -->
             <div id="video-player-wrapper" class="video-wrapper" oncontextmenu="return false;">
               <video
                 id="lesson-video-player"
@@ -1019,6 +1015,8 @@
                 mozallowfullscreen
                 title="Lesson Video Player"
               ></iframe>
+              <!-- Blocks Google Drive's top-right Pop-out / External Link icon -->
+              <div id="drive-popout-shield" class="drive-popout-shield hidden" title="Protected Lecture Player"></div>
             </div>
 
             <div class="video-toolbar">
@@ -1069,7 +1067,7 @@
     <p>© 2026 NM SOLUTION Academy. All rights reserved.</p>
   </footer>
 
-  <!-- Vimeo Player SDK for automatic video completion tracking -->
+  <!-- Vimeo Player SDK for automatic video completion tracking (if Vimeo links are ever used) -->
   <script src="https://player.vimeo.com/api/player.js"></script>
 
   <script type="module">
@@ -1085,6 +1083,9 @@
       fetchQuizForLesson,
       showToast
     } from "./db-helpers.js";
+
+    // Default fallback Google Drive video link if a lesson in Firebase has no videoUrl yet
+    const DEFAULT_DRIVE_VIDEO_URL = "https://drive.google.com/file/d/1DGd-O3qV_hdXaAklX9UFolHHacEYJRkU/view?usp=drivesdk";
 
     const gateSection = document.getElementById("access-gate-section");
     const gateForm = document.getElementById("gate-form");
@@ -1107,6 +1108,7 @@
     const videoPlayerWrapper = document.getElementById("video-player-wrapper");
     const videoPlayer = document.getElementById("lesson-video-player");
     const embedPlayer = document.getElementById("lesson-embed-player");
+    const drivePopoutShield = document.getElementById("drive-popout-shield");
     const toggleFullscreenBtn = document.getElementById("toggle-fullscreen-btn");
     const fullscreenBtnLabel = document.getElementById("fullscreen-btn-label");
     const videoStatusEl = document.getElementById("video-loading-status");
@@ -1122,6 +1124,7 @@
     let lessonsMeta = [];
     let currentLessonId = null;
     let activeVimeoPlayer = null;
+    let driveWatchTimer = null;
     let maxWatchedTime = 0;
     let isCurrentVideoFinished = false;
     let lastWarnedAt = 0;
@@ -1141,27 +1144,47 @@
         completeLessonBtn.textContent = "Start Lesson Assessment →";
         completionHintText.textContent = "✅ Video verified! You can now take the lesson assessment.";
         antiSkipBadge.className = "badge badge-success";
-        antiSkipBadge.textContent = "✓ Video Completed";
+        antiSkipBadge.textContent = "✓ Video Ready • Assessment Unlocked";
       } else {
         completeLessonBtn.disabled = true;
-        completeLessonBtn.textContent = "🔒 Watch Full Video to Unlock Quiz";
-        completionHintText.textContent = "🔒 Complete watching the entire lecture video to unlock the lesson assessment.";
+        completeLessonBtn.textContent = "🔒 Watch Lecture to Unlock Quiz";
+        completionHintText.textContent = "🔒 Watch the lecture video to unlock the lesson assessment.";
         antiSkipBadge.className = "badge badge-warning";
-        antiSkipBadge.textContent = "🔒 Fast-Forward Disabled • Watch Full Video";
+        antiSkipBadge.textContent = "⏳ Watch Lecture to Unlock Quiz";
       }
     }
 
     /**
-     * Parses any video URL (Vimeo share links, Vimeo player links, YouTube links, or direct MP4/WebM files)
-     * and returns the exact playback configuration so every format works seamlessly.
+     * Parses any video URL from Firebase (Google Drive share links, Vimeo, YouTube, or direct MP4)
+     * and converts it into a clean, working embed or video source.
      */
     function resolveVideoSource(rawUrl) {
       const cleanUrl = (rawUrl || "").trim();
       if (!cleanUrl) {
-        return { type: "direct", src: STARTER_VIDEO_URL, label: "Default Lecture Video" };
+        const fallback = STARTER_VIDEO_URL || DEFAULT_DRIVE_VIDEO_URL;
+        return fallback !== cleanUrl
+          ? resolveVideoSource(fallback)
+          : { type: "direct", src: fallback, label: "Default Lecture Video" };
       }
 
-      // 1. Match Vimeo URLs (e.g., https://vimeo.com/1252871815?fl=ip&fe=ec&share=copy or https://vimeo.com/1252871815/hash)
+      // 1. Match Google Drive URLs:
+      // - https://drive.google.com/file/d/FILE_ID/view?usp=drivesdk
+      // - https://drive.google.com/file/d/FILE_ID/preview
+      // - https://drive.google.com/open?id=FILE_ID
+      // - https://drive.google.com/uc?id=FILE_ID
+      const driveMatch = cleanUrl.match(
+        /(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=))([a-zA-Z0-9_-]+)/
+      );
+      if (driveMatch && driveMatch[1]) {
+        const fileId = driveMatch[1];
+        return {
+          type: "gdrive",
+          src: `https://drive.google.com/file/d/${fileId}/preview`,
+          label: "Google Drive HD Lecture"
+        };
+      }
+
+      // 2. Match Vimeo URLs
       const vimeoMatch = cleanUrl.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)(?:\/([a-zA-Z0-9]+))?/);
       if (vimeoMatch) {
         const videoId = vimeoMatch[1];
@@ -1172,7 +1195,7 @@
         return { type: "vimeo", src: embedUrl, label: "Vimeo HD Stream" };
       }
 
-      // 2. Match YouTube URLs (watch?v=, youtu.be/, embed/, shorts/)
+      // 3. Match YouTube URLs
       const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
         const ytId = ytMatch[1];
@@ -1183,12 +1206,18 @@
         };
       }
 
-      // 3. Direct MP4 / WebM / Firebase Storage Video URL
+      // 4. Direct MP4 / WebM / Firebase Storage Video URL
       return { type: "direct", src: cleanUrl, label: "Direct HD Video" };
     }
 
     function resetAllVideoPlayers() {
       maxWatchedTime = 0;
+
+      if (driveWatchTimer) {
+        clearInterval(driveWatchTimer);
+        driveWatchTimer = null;
+      }
+
       if (activeVimeoPlayer) {
         try {
           activeVimeoPlayer.destroy();
@@ -1205,14 +1234,75 @@
 
       embedPlayer.removeAttribute("src");
       embedPlayer.classList.add("hidden");
+      drivePopoutShield.classList.add("hidden");
     }
 
-    function mountVideoSource(rawUrl, alreadyCompleted = false) {
+    /**
+     * Parses duration text like "15 mins", "10:30", or "1 hr 20 mins" into seconds
+     * to calculate an appropriate watch threshold for Google Drive iframe videos.
+     */
+    function parseDurationToSeconds(durationStr) {
+      if (!durationStr) return 0;
+      const text = String(durationStr).toLowerCase().trim();
+
+      // Match MM:SS or HH:MM:SS
+      if (text.includes(":")) {
+        const parts = text.split(":").map((n) => parseInt(n, 10) || 0);
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+
+      let totalSeconds = 0;
+      const hrMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:hr|hour)/);
+      const minMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:min|m\b)/);
+      const secMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:sec|s\b)/);
+
+      if (hrMatch) totalSeconds += parseFloat(hrMatch[1]) * 3600;
+      if (minMatch) totalSeconds += parseFloat(minMatch[1]) * 60;
+      if (secMatch) totalSeconds += parseFloat(secMatch[1]);
+
+      return Math.round(totalSeconds);
+    }
+
+    function mountVideoSource(rawUrl, alreadyCompleted = false, durationText = "") {
       resetAllVideoPlayers();
       updateQuizUnlockState(alreadyCompleted);
       const resolved = resolveVideoSource(rawUrl);
 
-      if (resolved.type === "vimeo" || resolved.type === "youtube") {
+      if (resolved.type === "gdrive") {
+        embedPlayer.src = resolved.src;
+        embedPlayer.classList.remove("hidden");
+        drivePopoutShield.classList.remove("hidden");
+        videoStatusEl.textContent = `${resolved.label} ready. Press play to watch the lecture.`;
+
+        // Since Google Drive cross-origin iframes do not emit playback events,
+        // track active watch time on the page before unlocking the assessment.
+        if (!alreadyCompleted) {
+          const parsedSec = parseDurationToSeconds(durationText);
+          // Require watching at least 80% of listed duration (capped between 20s and 25 mins, or 25s default)
+          const requiredSeconds = parsedSec > 0
+            ? Math.min(Math.max(Math.round(parsedSec * 0.8), 20), 1500)
+            : 25;
+
+          let elapsedActiveSeconds = 0;
+          antiSkipBadge.textContent = `⏳ Watching Lecture (${requiredSeconds}s remaining)`;
+
+          driveWatchTimer = setInterval(() => {
+            if (document.hidden) return; // Pause timer if student switches browser tabs
+            elapsedActiveSeconds++;
+            const remaining = Math.max(0, requiredSeconds - elapsedActiveSeconds);
+
+            if (remaining > 0) {
+              antiSkipBadge.textContent = `⏳ Watching Lecture (${remaining}s remaining)`;
+            } else {
+              clearInterval(driveWatchTimer);
+              driveWatchTimer = null;
+              updateQuizUnlockState(true);
+              showToast("✅ Lecture verified! Assessment unlocked.");
+            }
+          }, 1000);
+        }
+      } else if (resolved.type === "vimeo" || resolved.type === "youtube") {
         embedPlayer.src = resolved.src;
         embedPlayer.classList.remove("hidden");
         videoStatusEl.textContent = `${resolved.label} ready. Watch the full lecture without skipping.`;
@@ -1221,7 +1311,6 @@
           try {
             activeVimeoPlayer = new window.Vimeo.Player(embedPlayer);
 
-            // Prevent fast-forwarding on Vimeo videos unless already completed
             activeVimeoPlayer.on("timeupdate", (data) => {
               if (alreadyCompleted || isCurrentVideoFinished) return;
               if (data.seconds > maxWatchedTime + 1.8) {
@@ -1240,7 +1329,6 @@
               }
             });
 
-            // Enforce strict 1x playback speed on Vimeo player
             activeVimeoPlayer.on("playbackratechange", (data) => {
               if (data.playbackRate !== 1) {
                 activeVimeoPlayer.setPlaybackRate(1).catch(() => {});
@@ -1302,13 +1390,11 @@
           } else if (videoPlayerWrapper.webkitRequestFullscreen) {
             await videoPlayerWrapper.webkitRequestFullscreen();
           } else if (!videoPlayer.classList.contains("hidden") && videoPlayer.webkitEnterFullscreen) {
-            // iOS Safari native video fallback
             videoPlayer.webkitEnterFullscreen();
           } else if (activeVimeoPlayer && activeVimeoPlayer.requestFullscreen) {
             await activeVimeoPlayer.requestFullscreen();
           }
 
-          // Automatically lock landscape orientation on mobile devices if supported
           if (screen.orientation && screen.orientation.lock) {
             screen.orientation.lock("landscape").catch(() => {});
           }
@@ -1539,8 +1625,8 @@
             id: "starter_cls001",
             order: 1,
             title: "Introduction to Complete Web Development & HTML Foundations",
-            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Review this introductory session carefully and select Mark Complete & Start Quiz below to begin your assessment.",
-            videoUrl: STARTER_VIDEO_URL
+            description: "Welcome to the Complete Web Development program at NM SOLUTION Academy. In this program, you will progress sequentially through HTML, CSS, JavaScript, and React. Review this introductory session carefully and select Start Lesson Assessment below to begin your quiz.",
+            videoUrl: DEFAULT_DRIVE_VIDEO_URL
           };
         } else {
           fullLesson = await fetchLessonDetailById(lessonMeta.id);
@@ -1553,7 +1639,8 @@
         }
 
         activeLessonDesc.textContent = fullLesson.description || "No supplementary notes have been provided for this lesson.";
-        mountVideoSource(fullLesson.videoUrl || STARTER_VIDEO_URL, alreadyCompleted);
+        const chosenVideoUrl = fullLesson.videoUrl || STARTER_VIDEO_URL || DEFAULT_DRIVE_VIDEO_URL;
+        mountVideoSource(chosenVideoUrl, alreadyCompleted, lessonMeta.duration || fullLesson.duration);
       } catch (err) {
         console.error("Lazy video load error:", err);
         activeLessonDesc.textContent = "An error occurred while loading the lesson content.";
@@ -1565,7 +1652,7 @@
       if (!currentLessonId || !currentStudent) return;
 
       if (!isCurrentVideoFinished) {
-        showToast("🔒 Please watch the full lesson video before starting the assessment.");
+        showToast("🔒 Please watch the lecture video before starting the assessment.");
         return;
       }
 
